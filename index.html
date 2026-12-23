@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rights of the People of India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans Telugu', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7f9;
+      color: #0f172a;
+    }
+    .font-en {
+      font-family: 'Inter', 'Noto Sans Telugu', system-ui, sans-serif;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0b3558 0%, #0d5c63 55%, #117a65 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    #state-select option, #lang-select option { color: #0f172a; background-color: #ffffff; }
+    .card-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(11, 53, 88, 0.18);
+      border-color: #99cfd0;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeInUp 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header / Hero -->
+  <header class="hero-gradient text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/20 shrink-0">
+            <i data-lucide="landmark" class="w-6 h-6 text-amber-300"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 id="app-title" class="text-lg sm:text-2xl font-bold tracking-tight leading-snug">
+              Rights of the People of India
+            </h1>
+            <p id="app-subtitle" class="text-xs sm:text-sm text-teal-100 leading-relaxed">
+              All Indian State Government Websites &amp; Officer Contacts in One Place
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="primary-add-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold text-xs sm:text-sm transition shadow-sm"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span id="primary-add-label">కొత్త సైట్</span>
+          </button>
+
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">
+            <i data-lucide="languages" class="w-4 h-4 text-amber-300 shrink-0"></i>
+            <select
+              id="lang-select"
+              class="bg-transparent text-white font-semibold text-xs sm:text-sm focus:outline-none cursor-pointer"
+              aria-label="Select Language"
+            >
+              <option value="te">తెలుగు</option>
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="ta">தமிழ்</option>
+              <option value="kn">ಕನ್ನಡ</option>
+              <option value="ml">മലയാളം</option>
+              <option value="mr">मराठी</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main View Switcher & State Selector -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-2xl px-3 py-1.5 backdrop-blur">
+          <i data-lucide="map" class="w-4 h-4 text-amber-300 shrink-0"></i>
+          <label for="state-select" id="state-select-label" class="text-[11px] sm:text-xs font-semibold text-teal-100 whitespace-nowrap">రాష్ట్రం:</label>
+          <select
+            id="state-select"
+            class="bg-transparent text-white font-bold text-xs sm:text-sm focus:outline-none cursor-pointer pr-1"
+            aria-label="Select State or UT"
+          ></select>
+        </div>
+
+        <div class="inline-flex p-1 rounded-2xl bg-black/20 border border-white/15 gap-1">
+        <button
+          id="mode-portals-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-teal-900 shadow-sm"
+        >
+          <i data-lucide="globe" class="w-4 h-4"></i>
+          <span id="mode-portals-label">వెబ్‌సైట్లు</span>
+        </button>
+        <button
+          id="mode-officers-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-teal-50 hover:bg-white/15"
+        >
+          <i data-lucide="contact" class="w-4 h-4"></i>
+          <span id="mode-officers-label">అధికారుల కాంటాక్ట్స్</span>
+        </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="mt-4 relative">
+        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          id="search-input"
+          type="text"
+          autocomplete="off"
+          class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white text-slate-900 placeholder-slate-400 shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-300 text-sm sm:text-base"
+          placeholder="వెబ్‌సైట్ పేరు లేదా సేవ కోసం వెతకండి (ఉదా: మీభూమి, PGRS, APSRTC, IRCTC)..."
+        />
+        <button
+          id="clear-search-btn"
+          type="button"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+          aria-label="Clear search"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Verified Stats & Helplines Strip -->
+      <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 border border-white/15 text-teal-50">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+          <span id="stat-total-label">41 అధికారిక వెబ్‌సైట్లు</span>
+        </span>
+        <a href="tel:1902" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-teal-50 transition">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span id="helpline-pgrs" data-ap-only="true">PGRS: 1902</span>
+        </a>
+        <a href="tel:14400" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-teal-50 transition">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span id="helpline-meebhoomi" data-ap-only="true">మీభూమి: 14400</span>
+        </a>
+        <a href="tel:1912" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-teal-50 transition">
+          <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span id="helpline-power" data-ap-only="true">విద్యుత్: 1912</span>
+        </a>
+        <a href="tel:112" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-600/40 hover:bg-rose-600/60 border border-rose-300/50 text-white font-semibold transition">
+          <i data-lucide="siren" class="w-3.5 h-3.5 text-rose-200"></i>
+          <span id="helpline-112">ఎమర్జెన్సీ: 112</span>
+        </a>
+        <a href="tel:108" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/30 hover:bg-rose-500/50 border border-rose-300/40 text-white transition">
+          <i data-lucide="ambulance" class="w-3.5 h-3.5 text-rose-200"></i>
+          <span id="helpline-108">అంబులెన్స్: 108</span>
+        </a>
+        <a href="tel:1930" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-teal-50 transition">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span id="helpline-1930">సైబర్ క్రైమ్: 1930</span>
+        </a>
+        <a href="tel:155257" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/25 hover:bg-amber-400/40 border border-amber-300/40 text-white transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-200"></i>
+          <span id="helpline-ttd" data-ap-only="true">TTD: 155257</span>
+        </a>
+        <a href="tel:14646" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-teal-50 transition">
+          <i data-lucide="train-front" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span id="helpline-irctc">IRCTC: 14646</span>
+        </a>
+        <button
+          id="manamitra-quick-btn" data-ap-only-btn="true"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-300/30 text-white transition"
+        >
+          <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-200"></i>
+          <span id="helpline-manamitra">మన మిత్ర WhatsApp: 9552300009</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Category Bar -->
+  <nav class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5">
+      <div id="category-tabs" class="flex items-center lg:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <!-- Status Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <p id="results-count" class="text-xs sm:text-sm text-slate-600 font-medium"></p>
+      <div id="active-filter-chip" class="hidden items-center gap-1.5">
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 rounded-full transition"
+        >
+          <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+          <span id="reset-filters-label">అన్నీ చూపించు</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Portals Grid -->
+    <div id="portal-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Officers Contacts Grid -->
+    <div id="officers-grid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-dashed border-slate-300 mt-2">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center mb-3">
+        <i data-lucide="search-x" class="w-6 h-6 text-slate-400"></i>
+      </div>
+      <h2 id="empty-title" class="text-base font-semibold text-slate-800">సరిపోలే ఫలితాలు కనుగొనబడలేదు</h2>
+      <p id="empty-desc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">వేరే పదం ఉపయోగించి వెతకండి లేదా కొత్త వివరాలు స్వయంగా జోడించండి.</p>
+      <button
+        id="empty-reset-btn"
+        type="button"
+        class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-medium transition"
+      >
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        <span id="empty-reset-label">అన్నీ చూడండి</span>
+      </button>
+    </div>
+
+    <!-- Helpful Security / Usage Tip Box -->
+    <section class="mt-8 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+      <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+        <i data-lucide="info" class="w-5 h-5"></i>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p id="tip-title" class="font-semibold text-slate-800 mb-1">యాప్ లోపలే వెబ్‌సైట్లు & అధికారుల నంబర్లు</p>
+        <p id="tip-body">
+          ఏ వెబ్‌సైట్ అయినా "తెరవండి" నొక్కితే ఇదే యాప్ లోపల ఓపెన్ అవుతుంది. కొన్ని ప్రభుత్వ లేదా టికెట్ సైట్లు భద్రతా నిబంధనల వల్ల లోపల చూపించడానికి అనుమతించకపోతే, పై బార్‌లో ఉన్న "బ్రౌజర్" బటన్‌ను నొక్కి చూడవచ్చు. మీ మండల/జిల్లా అధికారుల ఫోన్ నంబర్లు & మెయిల్ ఐడీలను "అధికారుల కాంటాక్ట్స్" ట్యాబ్‌లో "+ కొత్త అధికారి" ద్వారా జత చేయవచ్చు.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span id="footer-note">గమనిక: ఇది అధికారిక ఆంధ్రప్రదేశ్ ప్రభుత్వ సేవలు & కాంటాక్ట్స్ సహాయక డైరెక్టరీ యాప్.</span>
+      <span id="footer-copy" class="font-en">Rights of the People of India</span>
+    </div>
+  </footer>
+
+  <!-- Full-Screen In-App Web Viewer -->
+  <div id="inapp-viewer" class="hidden fixed inset-0 z-50 bg-white flex flex-col" role="dialog" aria-modal="true">
+    <div class="hero-gradient text-white px-3 sm:px-4 py-2.5 flex items-center gap-2 shadow-md shrink-0">
+      <button
+        id="viewer-back-btn"
+        type="button"
+        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-semibold transition shrink-0"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span id="viewer-back-label">వెనుకకు</span>
+      </button>
+
+      <div class="flex-1 min-w-0 px-2">
+        <p id="viewer-title" class="text-xs sm:text-sm font-bold truncate leading-tight"></p>
+        <p id="viewer-url" class="text-[11px] text-teal-100 font-en truncate leading-tight"></p>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="viewer-reload-btn"
+          type="button"
+          class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition"
+          title="Reload"
+          aria-label="Reload"
+        >
+          <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+        </button>
+        <button
+          id="viewer-copy-btn"
+          type="button"
+          class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition"
+          title="Copy link"
+          aria-label="Copy link"
+        >
+          <i data-lucide="copy" class="w-4 h-4"></i>
+        </button>
+        <a
+          id="viewer-external-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-semibold transition"
+        >
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span id="viewer-ext-label" class="hidden sm:inline">బ్రౌజర్</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="viewer-banner" class="bg-amber-50 border-b border-amber-200 px-3 sm:px-4 py-2 text-[11px] sm:text-xs text-amber-900 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
+        <span id="viewer-banner-text" class="truncate">కొన్ని ప్రభుత్వ/రైల్వే సైట్లు భద్రతా కారణాల వల్ల లోపల తెరుచుకోవు. ఖాళీగా కనిపిస్తే "బ్రౌజర్" నొక్కండి.</span>
+      </div>
+      <button id="viewer-banner-close" type="button" class="p-1 text-amber-700 hover:text-amber-950 shrink-0" aria-label="Dismiss">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+
+    <div class="relative flex-1 bg-slate-100">
+      <div id="viewer-loading" class="absolute inset-0 flex flex-col items-center justify-center bg-white/95 z-10 text-center p-6">
+        <div class="w-10 h-10 rounded-full border-4 border-teal-200 border-t-teal-700 animate-spin mb-3"></div>
+        <p id="viewer-loading-text" class="text-sm font-medium text-slate-700">వెబ్‌సైట్ లోడ్ అవుతోంది...</p>
+        <p id="viewer-loading-sub" class="text-xs text-slate-500 mt-1 max-w-sm">
+          లోడ్ కాకపోతే పైనున్న పసుపు రంగు "బ్రౌజర్" బటన్‌ను నొక్కండి.
+        </p>
+      </div>
+      <iframe
+        id="viewer-iframe"
+        title="In-app portal viewer"
+        class="w-full h-full border-0 bg-white"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Detail Modal (Portals) -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden animate-fade border border-slate-200">
+      <div class="p-5 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modal-icon-wrap" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"></div>
+          <div class="min-w-0">
+            <span id="modal-cat-badge" class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full mb-1"></span>
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900 leading-tight"></h3>
+          </div>
+        </div>
+        <button id="modal-close-btn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div>
+          <p id="modal-services-heading" class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">అందుబాటులో ఉన్న ముఖ్య సేవలు</p>
+          <ul id="modal-services-list" class="space-y-1.5 text-sm text-slate-700"></ul>
+        </div>
+        <div id="modal-helpline-row" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 flex items-center gap-2">
+          <i data-lucide="phone" class="w-4 h-4 text-amber-700 shrink-0"></i>
+          <span id="modal-helpline-text"></span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p id="modal-url-label" class="text-[11px] font-medium text-slate-500 mb-0.5">అధికారిక లింక్</p>
+          <p id="modal-url" class="text-xs font-en text-teal-800 break-all"></p>
+        </div>
+      </div>
+      <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+        <button id="modal-delete-btn" type="button" class="hidden mr-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span id="modal-delete-label">తొలగించు</span>
+        </button>
+        <button id="modal-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span id="modal-copy-label">లింక్ కాపీ</span>
+        </button>
+        <button id="modal-open-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition shadow-sm">
+          <i data-lucide="panel-top" class="w-4 h-4"></i>
+          <span id="modal-open-label">యాప్ లోపల తెరవండి</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Website Modal -->
+  <div id="add-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-fade border border-slate-200">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="add-modal-title" class="text-lg font-bold text-slate-900">కొత్త వెబ్‌సైట్ జోడించండి</h3>
+        <button id="add-modal-close-btn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="add-site-form" class="p-5 space-y-3.5">
+        <div>
+          <label for="input-name-te" id="label-name-te" class="block text-xs font-semibold text-slate-700 mb-1">వెబ్‌సైట్ పేరు (తెలుగులో)</label>
+          <input id="input-name-te" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="ఉదా: కర్నూలు జిల్లా పోర్టల్" />
+        </div>
+        <div>
+          <label for="input-name-en" id="label-name-en" class="block text-xs font-semibold text-slate-700 mb-1">పేరు (English - ఐచ్ఛికం)</label>
+          <input id="input-name-en" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="e.g. Kurnool District Portal" />
+        </div>
+        <div>
+          <label for="input-url" id="label-url" class="block text-xs font-semibold text-slate-700 mb-1">వెబ్‌సైట్ లింక్ (URL)</label>
+          <input id="input-url" type="url" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-en focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="https://example.ap.gov.in/" />
+        </div>
+        <div>
+          <label for="input-cat" id="label-cat" class="block text-xs font-semibold text-slate-700 mb-1">విభాగం</label>
+          <select id="input-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+        </div>
+        <div>
+          <label for="input-desc" id="label-desc" class="block text-xs font-semibold text-slate-700 mb-1">చిన్న వివరణ</label>
+          <input id="input-desc" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="ఈ వెబ్‌సైట్ ద్వారా ఏ సేవలు దొరుకుతాయి" />
+        </div>
+        <div id="add-form-error" class="hidden text-xs text-rose-600 font-medium"></div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="add-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">రద్దు</button>
+          <button id="add-save-btn" type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition shadow-sm">సేవ్ చేయండి</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Custom Officer Modal -->
+  <div id="add-officer-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-fade border border-slate-200">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="officer-modal-title" class="text-lg font-bold text-slate-900">కొత్త అధికారి కాంటాక్ట్ జోడించండి</h3>
+        <button id="officer-modal-close-btn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="add-officer-form" class="p-5 space-y-3.5">
+        <div>
+          <label for="off-role" id="label-off-role" class="block text-xs font-semibold text-slate-700 mb-1">హోదా / పేరు</label>
+          <input id="off-role" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="ఉదా: తాహసీల్దార్, కల్లూరు" />
+        </div>
+        <div>
+          <label for="off-dept" id="label-off-dept" class="block text-xs font-semibold text-slate-700 mb-1">విభాగం</label>
+          <select id="off-dept" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+        </div>
+        <div>
+          <label for="off-phone" id="label-off-phone" class="block text-xs font-semibold text-slate-700 mb-1">మొబైల్ / ఫోన్ నంబర్</label>
+          <input id="off-phone" type="tel" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-en focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="ఉదా: 9848012345" />
+        </div>
+        <div>
+          <label for="off-email" id="label-off-email" class="block text-xs font-semibold text-slate-700 mb-1">మెయిల్ ఐడీ (Email)</label>
+          <input id="off-email" type="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-en focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="officer@ap.gov.in" />
+        </div>
+        <div id="off-form-error" class="hidden text-xs text-rose-600 font-medium"></div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="off-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">రద్దు</button>
+          <button id="off-save-btn" type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition shadow-sm">సేవ్ చేయండి</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const UI_TEXT = {
+      te: {
+        appTitle: 'Rights of the People of India',
+        appSubtitle: 'All Indian State Government Websites & Officer Contacts in One Place',
+        addSite: 'కొత్త సైట్',
+        addOfficer: 'కొత్త అధికారి',
+        switchLang: 'English',
+        modePortals: 'వెబ్‌సైట్లు',
+        modeOfficers: 'అధికారుల కాంటాక్ట్స్',
+        searchPortalPlaceholder: 'వెబ్‌సైట్ పేరు లేదా సేవ కోసం వెతకండి (ఉదా: మీభూమి, PGRS, APSRTC, IRCTC)...',
+        searchOfficerPlaceholder: 'అధికారి పేరు, హోదా, నంబర్ లేదా మెయిల్ కోసం వెతకండి (ఉదా: PGRS, APSRTC, CEO)...',
+        statTotalPortals: (n) => `${n} వెబ్‌సైట్లు అందుబాటులో`,
+        statTotalOfficers: (n) => `${n} అధికారిక కాంటాక్ట్స్`,
+        helplinePgrs: 'PGRS: 1902',
+        helplineMeebhoomi: 'మీభూమి: 14400',
+        helplinePower: 'విద్యుత్: 1912',
+        helpline112: 'ఎమర్జెన్సీ: 112',
+        helpline108: 'అంబులెన్స్: 108',
+        helpline1930: 'సైబర్ క్రైమ్: 1930',
+        helplineTtd: 'TTD: 155257',
+        helplineIrctc: 'IRCTC: 14646',
+        helplineManamitra: 'మన మిత్ర WhatsApp: 9552300009',
+        allTab: 'అన్నీ',
+        favTab: 'ఇష్టమైనవి',
+        resultsPortals: (shown, total) => `${total} లో ${shown} వెబ్‌సైట్లు చూపుతున్నాం`,
+        resultsOfficers: (shown, total) => `${total} లో ${shown} అధికారుల కాంటాక్ట్స్ చూపుతున్నాం`,
+        resetFilters: 'అన్నీ చూపించు',
+        emptyTitle: 'సరిపోలే ఫలితాలు కనుగొనబడలేదు',
+        emptyDesc: 'వేరే పదం ఉపయోగించి వెతకండి లేదా కొత్త వివరాలు స్వయంగా జోడించండి.',
+        emptyReset: 'అన్నీ చూడండి',
+        openBtn: 'తెరవండి',
+        copyBtn: 'కాపీ',
+        infoBtn: 'వివరాలు',
+        callBtn: 'కాల్',
+        mailBtn: 'మెయిల్',
+        customBadge: 'మీరు జోడించినది',
+        tipTitle: 'యాప్ లోపలే వెబ్‌సైట్లు & అధికారుల నంబర్లు',
+        tipBody: 'ప్రభుత్వ వెబ్‌సైట్లు (PGRS, మీభూమి, IRCTC మొదలైనవి) భద్రతా నిబంధనల (X-Frame-Options) వల్ల వెబ్ యాప్ లోపల నేరుగా లోడ్ అవ్వడానికి అనుమతించవు. అందుకే "తెరవండి" బటన్ ప్రతిసారీ పనిచేసేలా నేరుగా అధికారిక సైట్‌ను ఓపెన్ చేస్తుంది. పూర్తిగా యాప్ లోపలే తెరుచుకోవాలంటే Android APK (WebView) గా తయారు చేసుకోవాలి.',
+        footerNote: 'గమనిక: ఇది అధికారిక ఆంధ్రప్రదేశ్ ప్రభుత్వ సేవలు & కాంటాక్ట్స్ సహాయక డైరెక్టరీ యాప్.',
+        viewerBack: 'వెనుకకు',
+        viewerExt: 'బ్రౌజర్',
+        viewerBanner: 'కొన్ని ప్రభుత్వ/రైల్వే సైట్లు భద్రతా కారణాల వల్ల లోపల తెరుచుకోవు. ఖాళీగా కనిపిస్తే "బ్రౌజర్" నొక్కండి.',
+        viewerLoading: 'వెబ్‌సైట్ లోడ్ అవుతోంది...',
+        viewerLoadingSub: 'లోడ్ కాకపోతే పైనున్న పసుపు రంగు "బ్రౌజర్" బటన్‌ను నొక్కండి.',
+        modalServicesHeading: 'అందుబాటులో ఉన్న ముఖ్య సేవలు',
+        modalUrlLabel: 'అధికారిక లింక్',
+        modalOpenLabel: 'యాప్ లోపల తెరవండి',
+        modalCopyLabel: 'లింక్ కాపీ',
+        modalDeleteLabel: 'తొలగించు',
+        addModalTitle: 'కొత్త వెబ్‌సైట్ జోడించండి',
+        labelNameTe: 'వెబ్‌సైట్ పేరు (తెలుగులో)',
+        labelNameEn: 'పేరు (English - ఐచ్ఛికం)',
+        labelUrl: 'వెబ్‌సైట్ లింక్ (URL)',
+        labelCat: 'విభాగం',
+        labelDesc: 'చిన్న వివరణ',
+        officerModalTitle: 'కొత్త అధికారి కాంటాక్ట్ జోడించండి',
+        labelOffRole: 'హోదా / పేరు',
+        labelOffDept: 'విభాగం',
+        labelOffPhone: 'మొబైల్ / ఫోన్ నంబర్',
+        labelOffEmail: 'మెయిల్ ఐడీ (Email)',
+        cancel: 'రద్దు',
+        save: 'సేవ్ చేయండి',
+        copiedToast: 'కాపీ అయింది!',
+        addedFavToast: 'ఇష్టమైన వాటిలో చేర్చబడింది',
+        removedFavToast: 'ఇష్టమైన వాటి నుండి తొలగించబడింది',
+        siteAddedToast: 'కొత్త వెబ్‌సైట్ జోడించబడింది!',
+        siteDeletedToast: 'వెబ్‌సైట్ తొలగించబడింది',
+        officerAddedToast: 'కొత్త అధికారి కాంటాక్ట్ జోడించబడింది!',
+        officerDeletedToast: 'కాంటాక్ట్ తొలగించబడింది',
+        urlError: 'దయచేసి https:// తో మొదలయ్యే సరైన URL ఇవ్వండి.',
+        officerError: 'దయచేసి కనీసం ఫోన్ నంబర్ లేదా మెయిల్ ఐడీ ఇవ్వండి.',
+        helplinePrefix: 'హెల్ప్‌లైన్: ',
+        deleteLabel: 'తొలగించు'
+      },
+      en: {
+        appTitle: 'Rights of the People of India',
+        appSubtitle: 'All Indian State Government Websites & Officer Contacts in One Place',
+        addSite: 'Add Site',
+        addOfficer: 'Add Officer',
+        switchLang: 'తెలుగు',
+        modePortals: 'Websites',
+        modeOfficers: 'Officer Contacts',
+        searchPortalPlaceholder: 'Search portal or service (e.g. Meebhoomi, PGRS, APSRTC, IRCTC)...',
+        searchOfficerPlaceholder: 'Search officer, role, phone or email (e.g. PGRS, APSRTC, CEO)...',
+        statTotalPortals: (n) => `${n} portals available`,
+        statTotalOfficers: (n) => `${n} official contacts`,
+        helplinePgrs: 'PGRS: 1902',
+        helplineMeebhoomi: 'MeeBhoomi: 14400',
+        helplinePower: 'Power: 1912',
+        helpline112: 'Emergency: 112',
+        helpline108: 'Ambulance: 108',
+        helpline1930: 'Cyber Crime: 1930',
+        helplineTtd: 'TTD: 155257',
+        helplineIrctc: 'IRCTC: 14646',
+        helplineManamitra: 'Mana Mitra WhatsApp: 9552300009',
+        allTab: 'All',
+        favTab: 'Favorites',
+        resultsPortals: (shown, total) => `Showing ${shown} of ${total} portals`,
+        resultsOfficers: (shown, total) => `Showing ${shown} of ${total} officer contacts`,
+        resetFilters: 'Show All',
+        emptyTitle: 'No matching results found',
+        emptyDesc: 'Try a different keyword or add your own custom entry.',
+        emptyReset: 'View All',
+        openBtn: 'Open Site',
+        copyBtn: 'Copy',
+        infoBtn: 'Details',
+        callBtn: 'Call',
+        mailBtn: 'Email',
+        customBadge: 'Custom',
+        tipTitle: 'In-App Viewer & Officer Contacts',
+        tipBody: 'Government portals (PGRS, MeeBhoomi, IRCTC, etc.) block embedding inside web app frames for security (X-Frame-Options). The Open button launches each official site reliably without blank screens. For true in-app browsing, convert this hub into an Android APK using WebView.',
+        footerNote: 'Note: Helpful directory app aggregating official AP government services & public contacts.',
+        viewerBack: 'Back',
+        viewerExt: 'Browser',
+        viewerBanner: 'Some govt/railway sites block in-app display for security. If blank, tap "Browser".',
+        viewerLoading: 'Loading website...',
+        viewerLoadingSub: 'If it does not load, tap the yellow "Browser" button above.',
+        modalServicesHeading: 'Key Services Available',
+        modalUrlLabel: 'Official URL',
+        modalOpenLabel: 'Open Inside App',
+        modalCopyLabel: 'Copy Link',
+        modalDeleteLabel: 'Remove',
+        addModalTitle: 'Add Custom Website',
+        labelNameTe: 'Website Name (Telugu)',
+        labelNameEn: 'Website Name (English - Optional)',
+        labelUrl: 'Website Link (URL)',
+        labelCat: 'Category',
+        labelDesc: 'Short Description',
+        officerModalTitle: 'Add Officer Contact',
+        labelOffRole: 'Role / Officer Name',
+        labelOffDept: 'Department',
+        labelOffPhone: 'Mobile / Phone Number',
+        labelOffEmail: 'Email Address',
+        cancel: 'Cancel',
+        save: 'Save',
+        copiedToast: 'Copied to clipboard!',
+        addedFavToast: 'Added to Favorites',
+        removedFavToast: 'Removed from Favorites',
+        siteAddedToast: 'Custom website added!',
+        siteDeletedToast: 'Website removed',
+        officerAddedToast: 'Officer contact added!',
+        officerDeletedToast: 'Contact removed',
+        urlError: 'Please enter a valid URL starting with https:// or http://',
+        officerError: 'Please enter at least a phone number or email address.',
+        helplinePrefix: 'Helpline: ',
+        deleteLabel: 'Remove'
+      }
+    };
+
+    Object.assign(UI_TEXT, {
+      hi: { ...UI_TEXT.en,
+        appTitle: 'सरकारी सेवा ऐप',
+        appSubtitle: 'भारत के सभी राज्यों की सरकारी वेबसाइटें व अधिकारी संपर्क एक ही जगह',
+        addSite: 'नई साइट', addOfficer: 'नया अधिकारी',
+        modePortals: 'वेबसाइटें', modeOfficers: 'अधिकारी संपर्क',
+        searchPortalPlaceholder: 'वेबसाइट या सेवा खोजें (उदा: आधार, पुलिस, चुनाव, IRCTC)...',
+        searchOfficerPlaceholder: 'अधिकारी, पद, फ़ोन या ईमेल खोजें...',
+        statTotalPortals: (n) => `${n} पोर्टल उपलब्ध`,
+        statTotalOfficers: (n) => `${n} आधिकारिक संपर्क`,
+        allTab: 'सभी', favTab: 'पसंदीदा',
+        resultsPortals: (a, b) => `${b} में से ${a} वेबसाइटें दिख रही हैं`,
+        resultsOfficers: (a, b) => `${b} में से ${a} संपर्क दिख रहे हैं`,
+        resetFilters: 'सभी दिखाएं', openBtn: 'खोलें', copyBtn: 'कॉपी', infoBtn: 'विवरण',
+        callBtn: 'कॉल', mailBtn: 'ईमेल', emptyTitle: 'कोई परिणाम नहीं मिला',
+        emptyDesc: 'कोई दूसरा शब्द खोजें या नई साइट/संपर्क जोड़ें।', emptyReset: 'सभी देखें',
+        stateLabel: 'राज्य:', deptContactsBtn: 'विभाग संपर्क', copiedToast: 'कॉपी हो गया!'
+      },
+      ta: { ...UI_TEXT.en,
+        appTitle: 'அரசு சேவைகள் செயலி',
+        appSubtitle: 'இந்தியாவின் அனைத்து மாநில அரசு இணையதளங்களும் ஒரே இடத்தில்',
+        addSite: 'புதிய தளம்', addOfficer: 'புதிய அதிகாரி',
+        modePortals: 'இணையதளங்கள்', modeOfficers: 'அதிகாரி தொடர்புகள்',
+        searchPortalPlaceholder: 'இணையதளம் அல்லது சேவையைத் தேடுங்கள்...',
+        searchOfficerPlaceholder: 'அதிகாரி, எண் அல்லது மின்னஞ்சல் தேடுங்கள்...',
+        statTotalPortals: (n) => `${n} தளங்கள் உள்ளன`,
+        statTotalOfficers: (n) => `${n} தொடர்புகள் உள்ளன`,
+        allTab: 'அனைத்தும்', favTab: 'பிடித்தவை',
+        resultsPortals: (a, b) => `${b}-இல் ${a} தளங்கள் காட்டப்படுகின்றன`,
+        resultsOfficers: (a, b) => `${b}-இல் ${a} தொடர்புகள் காட்டப்படுகின்றன`,
+        resetFilters: 'அனைத்தும் காட்டு', openBtn: 'திற', copyBtn: 'நகல்', infoBtn: 'விவரம்',
+        callBtn: 'அழை', mailBtn: 'மின்னஞ்சல்', emptyTitle: 'பொருந்தும் முடிவுகள் இல்லை',
+        emptyDesc: 'வேறு வார்த்தையால் தேடவும்.', emptyReset: 'அனைத்தும் பார்',
+        stateLabel: 'மாநிலம்:', deptContactsBtn: 'துறை தொடர்புகள்', copiedToast: 'நகலெடுக்கப்பட்டது!'
+      },
+      kn: { ...UI_TEXT.en,
+        appTitle: 'ಸರ್ಕಾರಿ ಸೇವೆಗಳ ಆ್ಯಪ್',
+        appSubtitle: 'ಭಾರತದ ಎಲ್ಲಾ ರಾಜ್ಯಗಳ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್‌ಗಳು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ',
+        addSite: 'ಹೊಸ ತಾಣ', addOfficer: 'ಹೊಸ ಅಧಿಕಾರಿ',
+        modePortals: 'ವೆಬ್‌ಸೈಟ್‌ಗಳು', modeOfficers: 'ಅಧಿಕಾರಿ ಸಂಪರ್ಕಗಳು',
+        searchPortalPlaceholder: 'ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಸೇವೆಯನ್ನು ಹುಡುಕಿ...',
+        searchOfficerPlaceholder: 'ಅಧಿಕಾರಿ, ಸಂಖ್ಯೆ ಅಥವಾ ಇಮೇಲ್ ಹುಡುಕಿ...',
+        statTotalPortals: (n) => `${n} ವೆಬ್‌ಸೈಟ್‌ಗಳು ಲಭ್ಯ`,
+        statTotalOfficers: (n) => `${n} ಸಂಪರ್ಕಗಳು ಲಭ್ಯ`,
+        allTab: 'ಎಲ್ಲಾ', favTab: 'ಮೆಚ್ಚಿನವು',
+        resultsPortals: (a, b) => `${b} ರಲ್ಲಿ ${a} ವೆಬ್‌ಸೈಟ್‌ಗಳು`,
+        resultsOfficers: (a, b) => `${b} ರಲ್ಲಿ ${a} ಸಂಪರ್ಕಗಳು`,
+        resetFilters: 'ಎಲ್ಲಾ ತೋರಿಸಿ', openBtn: 'ತೆರೆಯಿರಿ', copyBtn: 'ನಕಲು', infoBtn: 'ವಿವರ',
+        callBtn: 'ಕರೆ', mailBtn: 'ಇಮೇಲ್', emptyTitle: 'ಯಾವುದೇ ಫಲಿತಾಂಶ ಕಂಡುಬಂದಿಲ್ಲ',
+        emptyDesc: 'ಬೇರೆ ಪದ ಬಳಸಿ ಹುಡುಕಿ.', emptyReset: 'ಎಲ್ಲಾ ನೋಡಿ',
+        stateLabel: 'ರಾಜ್ಯ:', deptContactsBtn: 'ವಿಭಾಗದ ಸಂಪರ್ಕಗಳು', copiedToast: 'ನಕಲಿಸಲಾಗಿದೆ!'
+      },
+      ml: { ...UI_TEXT.en,
+        appTitle: 'സർക്കാർ സേവന ആപ്പ്',
+        appSubtitle: 'ഇന്ത്യയിലെ എല്ലാ സംസ്ഥാന സർക്കാർ വെബ്‌സൈറ്റുകളും ഒരിടത്ത്',
+        addSite: 'പുതിയ സൈറ്റ്', addOfficer: 'പുതിയ ഉദ്യോഗസ്ഥൻ',
+        modePortals: 'വെബ്‌സൈറ്റുകൾ', modeOfficers: 'ഉദ്യോഗസ്ഥർ',
+        searchPortalPlaceholder: 'വെബ്‌സൈറ്റ് അല്ലെങ്കിൽ സേവനം തിരയുക...',
+        searchOfficerPlaceholder: 'ഉദ്യോഗസ്ഥൻ, ഫോൺ അല്ലെങ്കിൽ ഇമെയിൽ തിരയുക...',
+        statTotalPortals: (n) => `${n} സൈറ്റുകൾ ലഭ്യം`,
+        statTotalOfficers: (n) => `${n} കോൺടാക്റ്റുകൾ ലഭ്യം`,
+        allTab: 'എല്ലാം', favTab: 'പ്രിയപ്പെട്ടവ',
+        resultsPortals: (a, b) => `${b}-ൽ ${a} വെബ്‌സൈറ്റുകൾ`,
+        resultsOfficers: (a, b) => `${b}-ൽ ${a} കോൺടാക്റ്റുകൾ`,
+        resetFilters: 'എല്ലാം കാണിക്കുക', openBtn: 'തുറക്കുക', copyBtn: 'കോപ്പി', infoBtn: 'വിവരം',
+        callBtn: 'വിളിക്കുക', mailBtn: 'ഇമെയിൽ', emptyTitle: 'ഫലങ്ങളൊന്നും കണ്ടില്ല',
+        emptyDesc: 'മറ്റൊരു വാക്ക് തിരയുക.', emptyReset: 'എല്ലാം കാണുക',
+        stateLabel: 'സംസ്ഥാനം:', deptContactsBtn: 'വകുപ്പ് കോൺടാക്റ്റുകൾ', copiedToast: 'കോപ്പി ചെയ്തു!'
+      },
+      mr: { ...UI_TEXT.en,
+        appTitle: 'सरकारी सेवा अॅप',
+        appSubtitle: 'भारतातील सर्व राज्यांच्या सरकारी वेबसाइट्स व संपर्क एकाच ठिकाणी',
+        addSite: 'नवीन साइट', addOfficer: 'नवीन अधिकारी',
+        modePortals: 'वेबसाइट्स', modeOfficers: 'अधिकारी संपर्क',
+        searchPortalPlaceholder: 'वेबसाइट किंवा सेवा शोधा...',
+        searchOfficerPlaceholder: 'अधिकारी, फोन किंवा ईमेल शोधा...',
+        statTotalPortals: (n) => `${n} पोर्टल्स उपलब्ध`,
+        statTotalOfficers: (n) => `${n} अधिकृत संपर्क`,
+        allTab: 'सर्व', favTab: 'आवडते',
+        resultsPortals: (a, b) => `${b} पैकी ${a} वेबसाइट्स`,
+        resultsOfficers: (a, b) => `${b} पैकी ${a} संपर्क`,
+        resetFilters: 'सर्व दाखवा', openBtn: 'उघडा', copyBtn: 'कॉपी', infoBtn: 'माहिती',
+        callBtn: 'कॉल', mailBtn: 'ईमेल', emptyTitle: 'कोणतेही निकाल आढळले नाहीत',
+        emptyDesc: 'दुसरा शब्द वापरून शोधा.', emptyReset: 'सर्व पहा',
+        stateLabel: 'राज्य:', deptContactsBtn: 'विभाग संपर्क', copiedToast: 'कॉपी झाले!'
+      }
+    });
+
+    const CATEGORIES = [
+      { id: 'land', icon: 'map-pin', te: 'భూమి & రిజిస్ట్రేషన్', en: 'Land & Registration', officerDept: 'depts', badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200', iconBg: 'bg-emerald-100 text-emerald-700' },
+      { id: 'meeseva', icon: 'file-check-2', te: 'మీసేవ, సచివాలయం & PGRS', en: 'MeeSeva, GSWS & PGRS', officerDept: 'pgrs', badgeClass: 'bg-sky-50 text-sky-800 border-sky-200', iconBg: 'bg-sky-100 text-sky-700' },
+      { id: 'local_bodies', icon: 'building', te: 'మున్సిపల్ & పంచాయితీ', en: 'Municipal & Panchayat', officerDept: 'local', badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-200', iconBg: 'bg-cyan-100 text-cyan-700' },
+      { id: 'welfare_rural', icon: 'heart-handshake', te: 'రేషన్, పెన్షన్లు & ఉపాధి హామీ', en: 'Ration, Pensions & NREGA', officerDept: 'depts', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', iconBg: 'bg-amber-100 text-amber-700' },
+      { id: 'agriculture', icon: 'sprout', te: 'వ్యవసాయ శాఖ', en: 'Agriculture Dept', officerDept: 'pgrs', badgeClass: 'bg-lime-50 text-lime-800 border-lime-200', iconBg: 'bg-lime-100 text-lime-700' },
+      { id: 'health', icon: 'hospital', te: 'ఆరోగ్యం, హాస్పిటల్స్ & బ్లడ్ బ్యాంకు', en: 'Health, Hospitals & Blood', officerDept: 'health', badgeClass: 'bg-rose-50 text-rose-800 border-rose-200', iconBg: 'bg-rose-100 text-rose-700' },
+      { id: 'power', icon: 'zap', te: 'విద్యుత్ శాఖ', en: 'Power / Energy Dept', officerDept: 'power', badgeClass: 'bg-amber-50 text-amber-900 border-amber-300', iconBg: 'bg-amber-100 text-amber-700' },
+      { id: 'transport_roads', icon: 'bus', te: 'రోడ్లు, రవాణా, బస్ & రైలు', en: 'Roads, RTA, Bus & Rail', officerDept: 'apsrtc', badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200', iconBg: 'bg-indigo-100 text-indigo-700' },
+      { id: 'education', icon: 'graduation-cap', te: 'విద్యా శాఖ', en: 'Education Dept', officerDept: 'depts', badgeClass: 'bg-violet-50 text-violet-800 border-violet-200', iconBg: 'bg-violet-100 text-violet-700' },
+      { id: 'temples', icon: 'sparkles', te: 'దేవాలయాలు & తిరుపతి (TTD)', en: 'Temples & Tirupati (TTD)', officerDept: 'temples_off', badgeClass: 'bg-yellow-50 text-yellow-900 border-yellow-300', iconBg: 'bg-yellow-100 text-yellow-700' },
+      { id: 'police', icon: 'shield', te: 'పోలీస్ శాఖ (State & National)', en: 'Police Dept (State & National)', officerDept: 'emergency_sos', badgeClass: 'bg-slate-800 text-white border-slate-700', iconBg: 'bg-slate-800 text-amber-300' },
+      { id: 'emergency_id', icon: 'shield-alert', te: 'అత్యవసర, విపత్తు & ఆధార్', en: 'Emergency, Disaster & ID', officerDept: 'emergency_sos', badgeClass: 'bg-orange-50 text-orange-800 border-orange-200', iconBg: 'bg-orange-100 text-orange-700' },
+      { id: 'elections', icon: 'vote', te: 'ఎన్నికలు & ఓటర్ సేవలు (ECI)', en: 'Elections & Voter ID (ECI)', officerDept: 'elections_off', badgeClass: 'bg-teal-50 text-teal-900 border-teal-300', iconBg: 'bg-teal-100 text-teal-700' },
+      { id: 'finance_courts', icon: 'scale', te: 'ఫైనాన్స్, CFMS & కోర్టులు', en: 'Finance, CFMS & Courts', officerDept: 'depts', badgeClass: 'bg-slate-100 text-slate-800 border-slate-300', iconBg: 'bg-slate-200 text-slate-700' }
+    ];
+
+    const OFFICER_DEPTS = [
+      { id: 'pgrs', icon: 'megaphone', te: 'PGRS / CMO / హెల్ప్‌లైన్', en: 'PGRS / CMO / Helplines', badgeClass: 'bg-rose-50 text-rose-800 border-rose-200', iconBg: 'bg-rose-100 text-rose-700' },
+      { id: 'local', icon: 'building', te: 'మున్సిపల్ / పంచాయితీ (CDMA)', en: 'Municipal / Local Bodies', badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-200', iconBg: 'bg-cyan-100 text-cyan-700' },
+      { id: 'health', icon: 'stethoscope', te: 'ఆరోగ్యశాఖ, DMHO & వైద్యసేవ', en: 'Health Dept, DMHO & Vaidya Seva', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', iconBg: 'bg-amber-100 text-amber-700' },
+      { id: 'power', icon: 'zap', te: 'విద్యుత్ శాఖ (APSPDCL)', en: 'Power Dept (APSPDCL)', badgeClass: 'bg-amber-50 text-amber-900 border-amber-300', iconBg: 'bg-amber-100 text-amber-700' },
+      { id: 'apsrtc', icon: 'bus', te: 'APSRTC / రవాణా అధికారులు', en: 'APSRTC / Transport Officials', badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200', iconBg: 'bg-indigo-100 text-indigo-700' },
+      { id: 'rail', icon: 'train-front', te: 'IRCTC / రైల్వే సహాయం', en: 'IRCTC / Railway Support', badgeClass: 'bg-sky-50 text-sky-800 border-sky-200', iconBg: 'bg-sky-100 text-sky-700' },
+      { id: 'temples_off', icon: 'sparkles', te: 'TTD / తిరుపతి & దేవాలయాలు', en: 'TTD / Tirupati & Temples', badgeClass: 'bg-yellow-50 text-yellow-900 border-yellow-300', iconBg: 'bg-yellow-100 text-yellow-700' },
+      { id: 'emergency_sos', icon: 'siren', te: 'పోలీస్, ఫైర్, సైబర్ & విపత్తు', en: 'Police, Fire, Cyber & Disaster', badgeClass: 'bg-orange-50 text-orange-800 border-orange-200', iconBg: 'bg-orange-100 text-orange-700' },
+      { id: 'elections_off', icon: 'vote', te: 'ఎన్నికల కమిషన్ (ECI / CEO)', en: 'Election Commission (ECI / CEO)', badgeClass: 'bg-teal-50 text-teal-900 border-teal-300', iconBg: 'bg-teal-100 text-teal-700' },
+      { id: 'depts', icon: 'landmark', te: 'రెవెన్యూ, ఉపాధి హామీ & ఇతర శాఖలు', en: 'Revenue, NREGA & Other Depts', badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200', iconBg: 'bg-emerald-100 text-emerald-700' }
+    ];
+
+    const DEFAULT_PORTALS = [
+      {
+        id: 'pgrs',
+        cat: 'meeseva',
+        icon: 'megaphone',
+        te: 'AP PGRS (ప్రజా సమస్యల వేదిక)',
+        en: 'AP PGRS (Grievance Portal)',
+        url: 'https://pgrs.ap.gov.in/',
+        descTe: 'ప్రభుత్వ శాఖలకు సంబంధించిన ప్రజా సమస్యలు, ఫిర్యాదుల నమోదు మరియు స్టేటస్ ట్రాకింగ్ పోర్టల్.',
+        descEn: 'Official Andhra Pradesh Public Grievance Redressal System for filing & tracking complaints.',
+        servicesTe: ['ఆన్‌లైన్ ఫిర్యాదు నమోదు', 'గ్రీవెన్స్ నంబర్‌తో స్టేటస్ చెక్', 'సచివాలయం / కలెక్టరేట్ ఫిర్యాదుల ట్రాకింగ్'],
+        servicesEn: ['Register Grievance Online', 'Track Grievance Status', 'CMGRS & Collectorate Escalation'],
+        helpline: '1902'
+      },
+      {
+        id: 'meebhoomi',
+        cat: 'land',
+        icon: 'map',
+        te: 'మీభూమి (MeeBhoomi)',
+        en: 'MeeBhoomi AP',
+        url: 'https://meebhoomi.ap.gov.in/',
+        descTe: 'అడంగల్, ROR-1B, ఈ-పాస్‌బుక్, FMB మరియు గ్రామ పటాలు చూడటానికి.',
+        descEn: 'Public land records portal for Adangal, ROR-1B, e-Passbook, FMB & village maps.',
+        servicesTe: ['వ్యక్తిగత / గ్రామ అడంగల్', 'ROR-1B (గ్రామ 1-B)', 'ఈ-పట్టాదారు పాస్‌బుక్', 'FMB / LP మ్యాప్స్', 'మ్యుటేషన్ స్టేటస్'],
+        servicesEn: ['Personal & Village Adangal', 'ROR-1B Record of Rights', 'e-Pattadar Passbook', 'FMB / LP Boundary Maps', 'Mutation Status'],
+        helpline: '14400'
+      },
+      {
+        id: 'igrs',
+        cat: 'land',
+        icon: 'stamp',
+        te: 'రిజిస్ట్రేషన్ & స్టాంప్స్ (IGRS)',
+        en: 'IGRS AP (Registration)',
+        url: 'https://registration.ap.gov.in/',
+        descTe: 'ఎన్‌కంబరెన్స్ సర్టిఫికెట్ (EC), మార్కెట్ విలువ మరియు ఆస్తి రిజిస్ట్రేషన్ సేవలు.',
+        descEn: 'Encumbrance Certificate (EC), market guideline values and deed registration services.',
+        servicesTe: ['ఎన్‌కంబరెన్స్ సర్టిఫికెట్ (EC)', 'భూమి మార్కెట్ విలువ', 'సేల్ డీడ్ / డాక్యుమెంట్ వివరాలు'],
+        servicesEn: ['Encumbrance Certificate (EC)', 'Market / Guideline Values', 'Sale Deed Filing Info']
+      },
+      {
+        id: 'igrs_pp',
+        cat: 'land',
+        icon: 'ban',
+        te: 'నిషేధిత భూముల జాబితా (22-A)',
+        en: 'IGRS Prohibited Properties (22-A)',
+        url: 'https://registration.ap.gov.in/igrs/ppProperty',
+        descTe: 'భూమి కొనుగోలు/రిజిస్ట్రేషన్‌కు ముందు సర్వే నంబర్ లేదా ఇంటి నంబర్ సెక్షన్ 22-A నిషేధిత జాబితాలో ఉందో తనిఖీ చేయండి.',
+        descEn: 'Check if a rural survey number or urban door number is on AP Section 22-A prohibited list before registration.',
+        servicesTe: ['గ్రామీణ భూమి (సర్వే నంబర్ సెర్చ్)', 'పట్టణ ఆస్తి (డోర్ నంబర్ సెర్చ్)', '22-A నోటిఫికేషన్ వివరాలు'],
+        servicesEn: ['Rural Land (Survey No. Search)', 'Urban Property (Door No. Search)', 'Section 22-A Notification Details']
+      },
+      {
+        id: 'webland',
+        cat: 'land',
+        icon: 'database',
+        te: 'వెబ్‌ల్యాండ్ (Webland AP)',
+        en: 'Webland AP',
+        url: 'https://webland.ap.gov.in/',
+        descTe: 'డిజిటల్ భూ రికార్డుల నిర్వహణ, ల్యాండ్ డిస్ట్రిబ్యూషన్ రిపోర్టులు మరియు మ్యుటేషన్లు.',
+        descEn: 'Digital land records management system, land distribution reports and mutations.',
+        servicesTe: ['ల్యాండ్ డిస్ట్రిబ్యూషన్ రిపోర్ట్', 'ఖాతా / ఆధార్ గణాంకాలు', 'మ్యుటేషన్ సారాంశం'],
+        servicesEn: ['Land Distribution Reports', 'District/Mandal Statistics', 'Mutation Summaries']
+      },
+      {
+        id: 'webland2',
+        cat: 'land',
+        icon: 'layers',
+        te: 'వెబ్‌ల్యాండ్ 2.0 (POLR)',
+        en: 'Webland 2.0 (POLR)',
+        url: 'https://webland2.ap.gov.in/polr/',
+        descTe: 'రీ-సర్వే ఆధారిత భూ రికార్డులు మరియు రెవెన్యూ అధికారుల POLR లాగిన్ పోర్టల్.',
+        descEn: 'Resurvey-linked Webland 2.0 POLR login portal for revenue workflows.',
+        servicesTe: ['POLR లాగిన్', 'రీ-సర్వే LPM రికార్డుల నిర్వహణ', 'ఆటో-మ్యుటేషన్ వ్యవస్థ'],
+        servicesEn: ['POLR Login Portal', 'Resurvey LPM Records', 'Auto-Mutation Workflows']
+      },
+      {
+        id: 'apseva',
+        cat: 'meeseva',
+        icon: 'building-2',
+        te: 'ఏపీ సేవ / సచివాలయం (GSWS)',
+        en: 'AP Seva (GSWS Portal)',
+        url: 'https://apseva.ap.gov.in/',
+        descTe: 'స్వర్ణ గ్రామం - స్వర్ణ వార్డు (గ్రామ/వార్డు సచివాలయం) పౌర సేవల పోర్టల్.',
+        descEn: 'Swarna Gramam Swarna Wardu / Grama Ward Sachivalayam citizen services portal.',
+        servicesTe: ['రెవెన్యూ CCLA సేవలు', 'సర్టిఫికెట్ దరఖాస్తు & స్థితి', 'రశీదులు & డిజిటల్ సర్టిఫికెట్లు'],
+        servicesEn: ['Revenue CCLA Services', 'Certificate Applications', 'Receipts & Status Tracking']
+      },
+      {
+        id: 'meeseva',
+        cat: 'meeseva',
+        icon: 'file-badge-2',
+        te: 'ఏపీ మీసేవ (MeeSeva)',
+        en: 'AP MeeSeva Portal',
+        url: 'https://ap.meeseva.gov.in/DeptPortal/UserInterface/Services.html',
+        descTe: 'కుల, ఆదాయ, నివాస, జనన/మరణ మరియు పౌర సరఫరాల సర్టిఫికెట్ల సేవలు.',
+        descEn: 'Citizen portal for caste, income, birth/death and civil supplies certificates.',
+        servicesTe: ['కుల / ఆదాయ / నివాస సర్టిఫికెట్లు', 'పౌర సరఫరాల సేవలు', 'మునిసిపల్ & రెవెన్యూ సేవలు'],
+        servicesEn: ['Caste, Income & Residence', 'Civil Supplies Services', 'Revenue & Municipal Services']
+      },
+      {
+        id: 'manamitra',
+        cat: 'meeseva',
+        icon: 'message-circle',
+        te: 'మన మిత్ర (WhatsApp గవర్నెన్స్)',
+        en: 'AP Mana Mitra (WhatsApp)',
+        url: 'https://wa.me/919552300009',
+        descTe: 'వాట్సాప్ ద్వారా నేరుగా ఆంధ్రప్రదేశ్ ప్రభుత్వ సేవలు పొందే అధికారిక నంబర్.',
+        descEn: 'Official Andhra Pradesh WhatsApp governance service on 9552300009.',
+        servicesTe: ['వాట్సాప్ ద్వారా సర్టిఫికెట్లు & వివరాలు', 'రేషన్ / సంక్షేమ సమాచారం', '24x7 డిజిటల్ సహాయం'],
+        servicesEn: ['Citizen Services on WhatsApp', 'Ration & Scheme Updates', '24x7 Digital Assistance'],
+        helpline: '9552300009'
+      },
+      {
+        id: 'apsrtc',
+        cat: 'transport_roads',
+        icon: 'bus',
+        te: 'APSRTC (బస్ టికెట్ బుకింగ్)',
+        en: 'APSRTC Online Booking',
+        url: 'https://www.apsrtconline.in/eticket/',
+        descTe: 'ఆంధ్రప్రదేశ్ ఆర్టీసీ బస్ టికెట్ బుకింగ్, క్యాన్సిల్ మరియు బస్ ట్రాకింగ్ సేవలు.',
+        descEn: 'Official APSRTC online bus ticket booking, cancellation & live bus tracking.',
+        servicesTe: ['ఆన్‌లైన్ టికెట్ బుకింగ్', 'టికెట్ స్టేటస్ & రద్దు', 'బస్ ట్రాకింగ్ & వాలెట్'],
+        servicesEn: ['Online Bus Ticket Booking', 'Ticket Status & Cancel', 'Live Service Tracking'],
+        helpline: '0866 2570005 / 149'
+      },
+      {
+        id: 'irctc',
+        cat: 'transport_roads',
+        icon: 'train-front',
+        te: 'IRCTC (రైలు టికెట్ బుకింగ్)',
+        en: 'IRCTC Rail eTicketing',
+        url: 'https://www.irctc.co.in/',
+        descTe: 'భారతీయ రైల్వే టికెట్ బుకింగ్, PNR, రద్దు మరియు eQuery కస్టమర్ సహాయ పోర్టల్.',
+        descEn: 'Official Indian Railways e-ticket booking, cancellation & customer support portal.',
+        servicesTe: ['రైలు టికెట్ బుకింగ్ & తత్కాల్', 'TDR & క్యాన్సిలేషన్ సేవలు', 'IRCTC కస్టమర్ సపోర్ట్ (తెలుగుతో కలిపి)'],
+        servicesEn: ['Train & Tatkal eTicketing', 'Cancellation & TDR Filing', '24x7 Support (incl. Telugu)'],
+        helpline: '14646'
+      },
+      {
+        id: 'epds',
+        cat: 'welfare_rural',
+        icon: 'wheat',
+        te: 'ఏపీ రేషన్ కార్డు (AEPDS)',
+        en: 'AP AEPDS (Ration Card)',
+        url: 'https://epdsap.ap.gov.in/epdsAP/epds',
+        descTe: 'రైస్ కార్డు / రేషన్ కార్డు వివరాలు, స్టేటస్ మరియు పౌర సరఫరాల సమాచారం.',
+        descEn: 'Check AP Ration/Rice card status, member details and PDS distribution info.',
+        servicesTe: ['రేషన్ కార్డు స్థితి తనిఖీ', 'కుటుంబ సభ్యుల వివరాలు', 'రేషన్ షాప్ వివరాలు'],
+        servicesEn: ['Ration Card Status Check', 'Family Member Details', 'Fair Price Shop Info']
+      },
+      {
+        id: 'epos',
+        cat: 'welfare_rural',
+        icon: 'flame',
+        te: 'ఈ-పోస్ & దీపం (ePoS AP)',
+        en: 'AP ePoS / Deepam',
+        url: 'https://epos.ap.gov.in/ePos/',
+        descTe: 'నెలవారీ రేషన్ పంపిణీ వివరాలు మరియు దీపం గ్యాస్ కనెక్షన్ సమాచారం.',
+        descEn: 'Monthly electronic point-of-sale ration distribution and Deepam gas portal.',
+        servicesTe: ['రేషన్ లావాదేవీల వివరాలు', 'షాప్ వారీ స్టాక్ & పంపిణీ', 'దీపం సేవలు'],
+        servicesEn: ['Ration Transaction Details', 'Shop Stock & Distribution', 'Deepam Gas Info']
+      },
+      {
+        id: 'sspensions',
+        cat: 'welfare_rural',
+        icon: 'users',
+        te: 'ఎన్టీఆర్ భరోసా పెన్షన్లు',
+        en: 'NTR Bharosa Pensions',
+        url: 'https://sspensions.ap.gov.in/SSP',
+        descTe: 'వృద్ధాప్య, వితంతు, దివ్యాంగ మరియు ఇతర సామాజిక భద్రతా పింఛన్ల పోర్టల్ (SERP).',
+        descEn: 'Andhra Pradesh social security pensions portal managed by SERP.',
+        servicesTe: ['వృద్ధాప్య / వితంతు / దివ్యాంగ పింఛన్లు', 'పింఛన్ పథకం మార్గదర్శకాలు', 'అధికారుల SSP లాగిన్'],
+        servicesEn: ['Old Age, Widow & Disability Pensions', 'Enhanced Scale Info', 'SSP Official Login']
+      },
+      {
+        id: 'eraktkosh_stock',
+        cat: 'health',
+        icon: 'droplets',
+        te: 'e-RaktKosh (రక్త నిల్వలు / బ్లడ్ బ్యాంకు)',
+        en: 'e-RaktKosh Blood Stock',
+        url: 'https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt',
+        descTe: 'రాష్ట్రం & జిల్లా వారీగా ప్రభుత్వ మరియు ప్రైవేట్ బ్లడ్ బ్యాంకుల్లో రక్త లభ్యతను వెంటనే తనిఖీ చేయండి.',
+        descEn: 'Real-time blood group availability across registered government & private blood banks in AP.',
+        servicesTe: ['జిల్లా వారీ బ్లడ్ స్టాక్ సెర్చ్', 'బ్లడ్ గ్రూప్ & కంపోనెంట్ (PRBC/Platelets)', 'ప్రభుత్వ & ఇతర బ్లడ్ బ్యాంకులు'],
+        servicesEn: ['District Blood Stock Search', 'Blood Group & Component Filter', 'Govt & Private Blood Banks']
+      },
+      {
+        id: 'eraktkosh_dir',
+        cat: 'health',
+        icon: 'heart-pulse',
+        te: 'e-RaktKosh (బ్లడ్ బ్యాంక్ డైరెక్టరీ)',
+        en: 'e-RaktKosh Blood Portal',
+        url: 'https://eraktkosh.mohfw.gov.in/',
+        descTe: 'సమీప బ్లడ్ బ్యాంకుల జాబితా, రక్తదాన శిబిరాలు మరియు రక్తదాత లాగిన్ పోర్టల్.',
+        descEn: 'Centralized blood center directory, blood donation camps and donor registration.',
+        servicesTe: ['బ్లడ్ సెంటర్ డైరెక్టరీ', 'రక్తదాన శిబిరాల వివరాలు', 'డోనర్ లాగిన్ & అర్హత తనిఖీ'],
+        servicesEn: ['Blood Center Directory', 'Donation Camp Schedule', 'Donor Login & Eligibility']
+      },
+      {
+        id: 'aarogya_ratham_104',
+        cat: 'health',
+        icon: 'ambulance',
+        te: '104 ఆరోగ్య రథం (AP Health)',
+        en: '104 Aarogya Ratham AP',
+        url: 'https://clinozen.ap.gov.in/',
+        descTe: 'ఆంధ్రప్రదేశ్ 104 ఆరోగ్య సమాచారం, సేవల మార్గదర్శకత్వం మరియు స్థానిక సందర్శన షెడ్యూల్.',
+        descEn: 'Andhra Pradesh 104 mobile health information, guidance and local visit schedule.',
+        servicesTe: ['ఆరోగ్య సేవల సమాచారం', 'స్థానిక 104 సందర్శన షెడ్యూల్', 'అత్యవసర పరిస్థితుల్లో 108 సహాయం'],
+        servicesEn: ['Health Service Guidance', 'Local Visit Schedule', 'Emergency Referral (108)'],
+        helpline: '104 / 108'
+      },
+      {
+        id: 'ntruhs',
+        cat: 'health',
+        icon: 'graduation-cap',
+        te: 'డా. ఎన్టీఆర్ హెల్త్ యూనివర్సిటీ',
+        en: 'Dr. NTR Univ. of Health Sciences',
+        url: 'https://drntr.uhsap.in/',
+        descTe: 'ఆంధ్రప్రదేశ్ వైద్య కళాశాలలు, కోర్సులు మరియు వైద్య విశ్వవిద్యాలయ అధికారిక పోర్టల్.',
+        descEn: 'Official portal of Dr. NTR University of Health Sciences, Vijayawada, AP.',
+        servicesTe: ['వైద్య విద్య & కళాశాలల వివరాలు', 'పరీక్షలు & ఫలితాలు', 'అధికారిక నోటిఫికేషన్లు'],
+        servicesEn: ['Medical College & Course Info', 'Exams & Notifications', 'Official University Portal']
+      },
+      {
+        id: 'vaidyaseva',
+        cat: 'health',
+        icon: 'stethoscope',
+        te: 'డా. ఎన్టీఆర్ వైద్యసేవ (ఆరోగ్యశ్రీ)',
+        en: 'Dr. NTR Vaidya Seva',
+        url: 'https://drntrvaidyaseva.ap.gov.in/',
+        descTe: 'ఆరోగ్యశ్రీ హెల్త్ కార్డు, ఆసుపత్రుల జాబితా మరియు ఆరోగ్య రికార్డుల సేవలు.',
+        descEn: 'Official Aarogyasri / Dr. NTR Vaidya Seva health card and hospital services portal.',
+        servicesTe: ['హెల్త్ కార్డు సేవలు', 'నెట్‌వర్క్ ఆసుపత్రుల వివరాలు', 'ఆరోగ్య రికార్డుల సమాచారం'],
+        servicesEn: ['Health Card Services', 'Empanelled Hospital Info', 'Health Records Portal'],
+        helpline: '104'
+      },
+      {
+        id: 'apspdcl',
+        cat: 'power',
+        icon: 'zap',
+        te: 'APSPDCL (దక్షిణ విద్యుత్ సంస్థ)',
+        en: 'APSPDCL Electricity',
+        url: 'https://www.apspdcl.in/',
+        descTe: 'రాయలసీమ & దక్షిణ కోస్తా కరెంట్ బిల్లు చెల్లింపు, కొత్త కనెక్షన్ మరియు ఫిర్యాదులు.',
+        descEn: 'Southern AP electricity bill viewing, online payment, new connection & complaints.',
+        servicesTe: ['కరెంట్ బిల్లు చూడండి / చెల్లించండి', 'కొత్త కనెక్షన్ స్టేటస్', 'విద్యుత్ ఫిర్యాదులు'],
+        servicesEn: ['View & Pay Power Bill', 'New Connection Status', 'Supply Complaints'],
+        helpline: '1912'
+      },
+      {
+        id: 'apcpdcl',
+        cat: 'power',
+        icon: 'lightbulb',
+        te: 'APCPDCL (మధ్య విద్యుత్ సంస్థ)',
+        en: 'APCPDCL Electricity',
+        url: 'https://www.apcpdcl.in/',
+        descTe: 'మధ్య ఆంధ్రప్రదేశ్ కరెంట్ బిల్లులు, స్మార్ట్ మీటర్ పోర్టల్ మరియు సోలార్ సేవలు.',
+        descEn: 'Central AP power bill payments, smart meter consumer portal and solar services.',
+        servicesTe: ['Know & Pay Your Bill', 'కొత్త కనెక్షన్ రిజిస్ట్రేషన్', 'ఫిర్యాదుల నమోదు'],
+        servicesEn: ['Know & Pay Your Bill', 'New Connection Request', 'Complaint Registration']
+      },
+      {
+        id: 'aptransport',
+        cat: 'transport_roads',
+        icon: 'car',
+        te: 'ఏపీ రవాణా శాఖ (RTA)',
+        en: 'AP Transport (RTA)',
+        url: 'https://www.aptransport.org/',
+        descTe: 'డ్రైవింగ్ లైసెన్స్, వాహన రిజిస్ట్రేషన్, పర్మిట్లు మరియు రోడ్డు పన్నుల సేవలు.',
+        descEn: 'Driving licence, vehicle registration (RC), permits and quarterly/life tax services.',
+        servicesTe: ['లెర్నర్ / పర్మనెంట్ లైసెన్స్', 'వాహన రిజిస్ట్రేషన్ & RC', 'ట్యాక్స్ & పర్మిట్లు'],
+        servicesEn: ['Learner & Permanent Licence', 'Registration & RC Services', 'Vehicle Taxes & Permits']
+      },
+      {
+        id: 'vahan',
+        cat: 'transport_roads',
+        icon: 'shield',
+        te: 'వాహన్ (జాతీయ వాహన పోర్టల్)',
+        en: 'Vahan NR Services',
+        url: 'https://vahan.parivahan.gov.in/nrservices/',
+        descTe: 'వాహన నంబర్ ద్వారా ఆన్‌లైన్‌లో యజమాని మరియు రిజిస్ట్రేషన్ వివరాలు తెలుసుకోండి.',
+        descEn: 'National Register of Vehicles portal to verify vehicle registration details online.',
+        servicesTe: ['వాహన నంబర్ సెర్చ్', 'RC / ఫిట్‌నెస్ వివరాలు', 'నేషనల్ పర్మిట్ లింకులు'],
+        servicesEn: ['Vehicle Number Search', 'RC & Registration Details', 'National Permit Access']
+      },
+      {
+        id: 'jnanabhumi',
+        cat: 'education',
+        icon: 'graduation-cap',
+        te: 'జ్ఞానభూమి (స్కాలర్‌షిప్‌లు)',
+        en: 'JnanaBhumi AP',
+        url: 'https://jnanabhumi.ap.gov.in/',
+        descTe: 'విద్యార్థుల స్కాలర్‌షిప్‌లు, ఫీజు రీయింబర్స్‌మెంట్ మరియు హాస్టల్ (NIVAS) సేవలు.',
+        descEn: 'Pre/Post-Matric scholarships, fee reimbursement and NIVAS hostel management portal.',
+        servicesTe: ['ప్రీ/పోస్ట్ మెట్రిక్ స్కాలర్‌షిప్‌లు', 'ఫీజు రీయింబర్స్‌మెంట్', 'దరఖాస్తు & DBT స్థితి'],
+        servicesEn: ['Pre/Post-Matric Scholarships', 'Fee Reimbursement', 'Application & DBT Status']
+      },
+      {
+        id: 'cfms',
+        cat: 'finance_courts',
+        icon: 'landmark',
+        te: 'CFMS / APCFSS (ఆర్థిక సేవలు)',
+        en: 'APCFSS / CFMS',
+        url: 'https://apcfss.in/',
+        descTe: 'ఆంధ్రప్రదేశ్ ప్రభుత్వ ఆర్థిక నిర్వహణ వ్యవస్థ, బడ్జెట్ మరియు బిల్లుల పోర్టల్.',
+        descEn: 'AP Centre for Financial Systems & Services (Comprehensive Financial Management System).',
+        servicesTe: ['బడ్జెట్ & రెవెన్యూ మాడ్యూల్స్', 'బిల్లుల / వ్యయ నిర్వహణ', 'ప్రభుత్వ e-Governance సేవలు'],
+        servicesEn: ['Budget & Revenue Management', 'Expenditure & Works Modules', 'AP e-Governance Solutions']
+      },
+      {
+        id: 'ecourts',
+        cat: 'finance_courts',
+        icon: 'gavel',
+        te: 'ఏపీ జిల్లా కోర్టులు (eCourts)',
+        en: 'AP District eCourts',
+        url: 'https://ecourts.gov.in/ecourts2.0//?p=dist_court/ap',
+        descTe: 'ఆంధ్రప్రదేశ్ జిల్లా కోర్టుల కేసు స్టేటస్, కాజ్ లిస్ట్ మరియు కోర్టు ఆర్డర్లు.',
+        descEn: 'Track AP district court case status, cause lists and daily court orders online.',
+        servicesTe: ['కేసు స్టేటస్ తనిఖీ', 'రోజువారీ కాజ్ లిస్ట్', 'కోర్టు ఆర్డర్ల డౌన్‌లోడ్'],
+        servicesEn: ['Case Status Lookup', 'Daily Cause Lists', 'Court Orders & Judgements']
+      },
+      {
+        id: 'highcourt',
+        cat: 'finance_courts',
+        icon: 'scale',
+        te: 'ఏపీ హైకోర్టు సేవలు',
+        en: 'AP High Court Services',
+        url: 'https://hcservices.ecourts.gov.in/ecourtindiaHC/cases/case_no.php?state_cd=2&dist_cd=1&court_code=1&stateNm=Andhra%20Pradesh',
+        descTe: 'కేసు నంబర్ ఆధారంగా ఆంధ్రప్రదేశ్ హైకోర్టు కేసు స్థితి మరియు ఆర్డర్లు చూడండి.',
+        descEn: 'Search Andhra Pradesh High Court case status and orders by case number.',
+        servicesTe: ['పాత/కొత్త కేసు నంబర్ సెర్చ్', 'కేసు రకం వారీగా వివరాలు', 'ఆర్డర్ కాపీలు'],
+        servicesEn: ['Old/New Case Number Search', 'Case Type Filtering', 'High Court Order Copies']
+      },
+      {
+        id: 'appolice',
+        cat: 'police',
+        icon: 'shield',
+        te: 'ఆంధ్రప్రదేశ్ పోలీస్ (AP Police)',
+        en: 'Andhra Pradesh Police',
+        url: 'https://www.appolice.gov.in/',
+        descTe: 'ఆంధ్రప్రదేశ్ పోలీస్ శాఖ అధికారిక వెబ్‌సైట్ — ఫిర్యాదులు, FIR వివరాలు మరియు పౌర భద్రతా సేవలు.',
+        descEn: 'Official Andhra Pradesh Police portal for citizen complaints, FIR lookup & safety services.',
+        servicesTe: ['ఆన్‌లైన్ ఫిర్యాదు & స్టేటస్', 'FIR కాపీ & పోయిన వస్తువుల నివేదిక', 'సమీప పోలీస్ స్టేషన్ వివరాలు'],
+        servicesEn: ['Lodge Complaint & Status', 'View FIR / Lost Reports', 'Nearest Police Station'],
+        helpline: '100 / 112'
+      },
+      {
+        id: 'digital_police',
+        cat: 'police',
+        icon: 'fingerprint',
+        te: 'డిజిటల్ పోలీస్ (CCTNS - జాతీయ పోర్టల్)',
+        en: 'Digital Police Portal (India)',
+        url: 'https://digitalpolice.gov.in/',
+        descTe: 'భారత ప్రభుత్వ హోం శాఖ పోర్టల్ — అన్ని రాష్ట్రాల పోలీస్ ఫిర్యాదులు, మిస్సింగ్ పర్సన్స్ & దొంగిలించిన వాహనాల తనిఖీ.',
+        descEn: 'Ministry of Home Affairs CCTNS portal for missing persons, stolen vehicle NOC & state police links.',
+        servicesTe: ['అన్ని రాష్ట్రాల పోలీస్ పోర్టళ్లకు కనెక్షన్', 'కనిపించని వ్యక్తుల శోధన (Missing Persons)', 'వాహన దొంగతనం / NOC తనిఖీ'],
+        servicesEn: ['State Police Citizen Portals', 'Missing Persons Search', 'Stolen Vehicle NOC Check'],
+        helpline: '112'
+      },
+      {
+        id: 'ncrb_police_dir',
+        cat: 'police',
+        icon: 'list',
+        te: 'అన్ని రాష్ట్రాల పోలీస్ డైరెక్టరీ (NCRB)',
+        en: 'All State Police Links (NCRB)',
+        url: 'https://www.ncrb.mha.gov.in/state-policecpo-links.html',
+        descTe: 'భారతదేశంలోని అన్ని 28 రాష్ట్రాలు, 8 UTల పోలీస్ వెబ్‌సైట్లు & CBI, CRPF, BSF, NIA లింకుల అధికారిక జాబితా.',
+        descEn: 'Official NCRB directory of all State/UT Police websites plus CBI, CRPF, BSF, NIA & CISF.',
+        servicesTe: ['అన్ని రాష్ట్రాల పోలీస్ వెబ్‌సైట్లు', 'కేంద్రపాలిత ప్రాంతాల పోలీస్ లింకులు', 'CBI, NIA, CRPF, BSF పోర్టళ్లు'],
+        servicesEn: ['All State Police Websites', 'UT Police Links', 'Central Police Organizations']
+      },
+      {
+        id: 'cybercrime',
+        cat: 'police',
+        icon: 'shield-alert',
+        te: 'సైబర్ క్రైమ్ పోర్టల్ (1930)',
+        en: 'National Cyber Crime Portal',
+        url: 'https://www.cybercrime.gov.in/',
+        descTe: 'ఆన్‌లైన్ బ్యాంకింగ్ మోసాలు, UPI స్కామ్‌లు మరియు సైబర్ నేరాలపై తక్షణ ఫిర్యాదు పోర్టల్.',
+        descEn: 'Official portal to report online financial fraud, UPI scams and cyber crimes.',
+        servicesTe: ['ఆన్‌లైన్ మోసాలపై తక్షణ ఫిర్యాదు', 'సైబర్ హెల్ప్‌లైన్ 1930', 'ఫిర్యాదు స్థితి ట్రాకింగ్'],
+        servicesEn: ['Report Financial Cyber Fraud', '24x7 Helpline 1930', 'Track Complaint Status'],
+        helpline: '1930'
+      },
+      {
+        id: 'apsdma',
+        cat: 'emergency_id',
+        icon: 'cloud-lightning',
+        te: 'APSDMA (విపత్తు & వాతావరణ హెచ్చరికలు)',
+        en: 'APSDMA Disaster Alerts',
+        url: 'https://apsdmagis.ap.gov.in/',
+        descTe: 'తుఫానులు, వరదలు, పిడుగుల హెచ్చరికలు మరియు ఆంధ్రప్రదేశ్ విపత్తు నిర్వహణ సేవలు.',
+        descEn: 'Andhra Pradesh State Disaster Management Authority alerts, lightning & flood updates.',
+        servicesTe: ['రియల్-టైమ్ పిడుగుల హెచ్చరికలు', 'జలాశయాలు & వరద సమాచారం', 'విపత్తు అత్యవసర సహాయం'],
+        servicesEn: ['Real-time Lightning Alerts', 'Reservoir & Flood Tracking', 'Disaster Helpline 1070'],
+        helpline: '1070 / 1800-425-0101'
+      },
+      {
+        id: 'myaadhaar',
+        cat: 'emergency_id',
+        icon: 'fingerprint',
+        te: 'myAadhaar (ఆధార్ సేవలు)',
+        en: 'myAadhaar (UIDAI)',
+        url: 'https://myaadhaar.uidai.gov.in/',
+        descTe: 'ఆధార్ కార్డు డౌన్‌లోడ్, అడ్రస్ అప్‌డేట్, PVC కార్డు మరియు బయోమెట్రిక్ లాక్ సేవలు.',
+        descEn: 'Download e-Aadhaar, update address, order PVC card and manage biometric lock.',
+        servicesTe: ['ఈ-ఆధార్ డౌన్‌లోడ్', 'అడ్రస్ & డాక్యుమెంట్ అప్‌డేట్', 'ఆధార్ PVC కార్డు ఆర్డర్'],
+        servicesEn: ['Download e-Aadhaar', 'Update Address Online', 'Order PVC Aadhaar Card']
+      },
+      {
+        id: 'digilocker',
+        cat: 'emergency_id',
+        icon: 'folder-lock',
+        te: 'DigiLocker (డిజిటల్ డాక్యుమెంట్లు)',
+        en: 'DigiLocker Digital Wallet',
+        url: 'https://www.digilocker.gov.in/',
+        descTe: 'ఆధార్, పాన్, డ్రైవింగ్ లైసెన్స్, RC, మార్క్‌షీట్లు సురక్షితంగా దాచుకునే అధికారిక యాప్.',
+        descEn: 'Official digital document wallet for Aadhaar, PAN, Driving Licence, RC & certificates.',
+        servicesTe: ['డ్రైవింగ్ లైసెన్స్ & వాహన RC', 'పాన్ & ఆధార్ డిజిటల్ కాపీలు', 'చదువు సర్టిఫికెట్లు'],
+        servicesEn: ['Driving Licence & RC Wallet', 'PAN & Aadhaar Verification', 'Education Certificates']
+      },
+      {
+        id: 'pmkisan',
+        cat: 'agriculture',
+        icon: 'sprout',
+        te: 'PM-KISAN (రైతు సమ్మాన్ నిధి)',
+        en: 'PM-KISAN Samman Nidhi',
+        url: 'https://pmkisan.gov.in/',
+        descTe: 'రైతులకు ఏడాదికి రూ. 6,000 ఆర్థిక సహాయం స్టేటస్, e-KYC మరియు కొత్త నమోదు సేవలు.',
+        descEn: 'Check PM-KISAN beneficiary status, installments, e-KYC & farmer registration.',
+        servicesTe: ['బెనిఫిషియరీ స్టేటస్ చెక్', 'ఆన్‌లైన్ e-KYC', 'కొత్త రైతు నమోదు'],
+        servicesEn: ['Know Your Status (KYS)', 'Online e-KYC Verification', 'New Farmer Registration']
+      },
+      {
+        id: 'ttd_booking',
+        cat: 'temples',
+        icon: 'sparkles',
+        te: 'తిరుమల తిరుపతి (TTD బుకింగ్)',
+        en: 'TTD Official Booking Portal',
+        url: 'https://ttdevasthanams.ap.gov.in/',
+        descTe: 'తిరుమల శ్రీవారి ప్రత్యేక ప్రవేశ దర్శనం (₹300), ఆర్జిత సేవలు, గదులు మరియు విరాళాల అధికారిక బుకింగ్ పోర్టల్.',
+        descEn: 'Official TTD portal for Tirumala Darshan, Arjitha Sevas, Accommodation & Hundi donations.',
+        servicesTe: ['ప్రత్యేక ప్రవేశ దర్శనం (₹300)', 'ఆర్జిత సేవలు & కళ్యాణోత్సవం', 'తిరుమల/తిరుపతి గదుల బుకింగ్', 'ఈ-హుండీ & విరాళాలు'],
+        servicesEn: ['Special Entry Darshan (₹300)', 'Arjitha Sevas Booking', 'Accommodation / Rooms', 'e-Hundi & Donations'],
+        helpline: '155257'
+      },
+      {
+        id: 'ttd_info',
+        cat: 'temples',
+        icon: 'landmark',
+        te: 'TTD అధికారిక సమాచారం (tirumala.org)',
+        en: 'Tirumala Official Info',
+        url: 'https://www.tirumala.org/',
+        descTe: 'తిరుమల దేవస్థానం వార్తలు, ఉత్సవాలు, డ్రెస్ కోడ్, శ్రీవారి సేవ మరియు ఆలయ వివరాల అధికారిక వెబ్‌సైట్.',
+        descEn: 'Official Tirumala temple timings, festivals, dress code, local temples & pilgrim info.',
+        servicesTe: ['తిరుమల & అనుబంధ ఆలయాల వివరాలు', 'బ్రహ్మోత్సవాలు & వార్తలు', 'డ్రెస్ కోడ్ & యాత్రికుల సూచనలు'],
+        servicesEn: ['Temple Legends & Timings', 'Festivals & News', 'Dress Code & Pilgrim Guide'],
+        helpline: '155257'
+      },
+      {
+        id: 'ap_temples_tms',
+        cat: 'temples',
+        icon: 'sun',
+        te: 'ఏపీ దేవాలయాలు (TMS - శ్రీశైలం & ఇతరములు)',
+        en: 'AP Temples Booking (TMS)',
+        url: 'https://tms.ap.gov.in/',
+        descTe: 'శ్రీశైలం సహా ఆంధ్రప్రదేశ్ దేవాదాయ శాఖలోని దాదాపు 170 ప్రముఖ దేవాలయాల దర్శనం, సేవ & గదుల ఆన్‌లైన్ బుకింగ్.',
+        descEn: 'Book darshan, sevas, accommodation & donations across ~170 AP Endowments temples incl. Srisailam.',
+        servicesTe: ['శ్రీశైలం శీఘ్ర / స్పర్శ దర్శనం', 'ఆన్‌లైన్ సేవలు & వసతి బుకింగ్', 'మన మిత్ర WhatsApp (9552300009) ద్వారా కూడా బుకింగ్'],
+        servicesEn: ['Srisailam Seeghra / Sparsha Darshan', 'Seva & Room Booking', 'Also via Mana Mitra WhatsApp']
+      },
+      {
+        id: 'apnrts_temple',
+        cat: 'temples',
+        icon: 'globe',
+        te: 'APNRTS NRI దేవాలయ దర్శనం',
+        en: 'APNRTS NRI Temple Darshan',
+        url: 'https://apnrts.ap.gov.in/temple',
+        descTe: 'ప్రవాసాంధ్ర (NRI) భక్తుల కోసం తిరుమల, కనకదుర్గ, శ్రీకాళహస్తి మరియు ఇతర ఆలయాల దర్శన స్లాట్ సహాయం.',
+        descEn: 'NRI devotee darshan slot assistance for Tirumala, Kanaka Durga, Srikalahasti & more.',
+        servicesTe: ['NRI దర్శన స్లాట్ సహాయం', 'బ్లాక్ డేట్స్ తనిఖీ', 'ప్రధాన ఆలయాల మార్గదర్శకం'],
+        servicesEn: ['NRI Darshan Slot Support', 'Block Dates Check', 'Major AP Shrines']
+      },
+      {
+        id: 'cdma_ap',
+        cat: 'local_bodies',
+        icon: 'building',
+        te: 'మున్సిపల్ / పురపాలక శాఖ (CDMA)',
+        en: 'AP Municipal Admin (CDMA)',
+        url: 'https://cdma.ap.gov.in/',
+        descTe: 'ఆంధ్రప్రదేశ్ మున్సిపాలిటీలు & నగరపాలక సంస్థల ప్రాపర్టీ ట్యాక్స్, వాటర్ ట్యాక్స్ మరియు పౌర సేవలు.',
+        descEn: 'Commissioner & Director of Municipal Administration AP — property tax & municipal services.',
+        servicesTe: ['ప్రాపర్టీ & వాటర్ ట్యాక్స్', 'పురపాలక పౌర సేవలు', 'అధికారుల సంప్రదింపు వివరాలు'],
+        servicesEn: ['Property & Water Tax Info', 'Municipal Citizen Services', 'Head Office Contacts'],
+        helpline: '0863-2000443'
+      },
+      {
+        id: 'egramswaraj',
+        cat: 'local_bodies',
+        icon: 'home',
+        te: 'గ్రామ పంచాయితీ (e-GramSwaraj)',
+        en: 'e-GramSwaraj (Panchayat)',
+        url: 'https://egramswaraj.gov.in/',
+        descTe: 'గ్రామ పంచాయితీ నిధులు, అభివృద్ధి పనులు, బడ్జెట్, ఖర్చుల వివరాలు మరియు పంచాయితీ ప్రొఫైల్.',
+        descEn: 'View Gram Panchayat profiles, development plans, fund allocation, accounts & payment reports.',
+        servicesTe: ['గ్రామ పంచాయితీ ప్రొఫైల్', 'నిధులు & ఖర్చుల నివేదికలు', 'అభివృద్ధి పనుల పురోగతి'],
+        servicesEn: ['Gram Panchayat Profile', 'Fund & Expenditure Reports', 'Development Works Tracking']
+      },
+      {
+        id: 'mgnregs',
+        cat: 'welfare_rural',
+        icon: 'shovel',
+        te: 'కరువు పని / ఉపాధి హామీ (MGNREGS)',
+        en: 'MGNREGS (Karuvu Pani)',
+        url: 'https://nrega.nic.in/',
+        descTe: 'ఉపాధి హామీ జాబ్ కార్డు జాబితా, పని దినాలు మరియు కూలీ డబ్బులు (DBT పేమెంట్ స్టేటస్) తనిఖీ.',
+        descEn: 'Check MGNREGS job card list, work days, attendance and wage DBT payment status.',
+        servicesTe: ['జాబ్ కార్డు జాబితా (జిల్లా/మండలం/గ్రామం)', 'పని దినాలు & హాజరు వివరాలు', 'వేతన చెల్లింపు (DBT) స్థితి'],
+        servicesEn: ['Job Card List Search', 'Work Days & Muster Details', 'Wage DBT Payment Status'],
+        helpline: '1800-111-555'
+      },
+      {
+        id: 'ap_randb',
+        cat: 'transport_roads',
+        icon: 'route',
+        te: 'రోడ్లు & భవనాల శాఖ (AP R&B)',
+        en: 'AP Roads & Buildings (R&B)',
+        url: 'https://randb.ap.gov.in/',
+        descTe: 'ఆంధ్రప్రదేశ్ రాష్ట్ర రోడ్లు, వంతెనలు మరియు ప్రభుత్వ భవనాల నిర్వహణ & అభివృద్ధి శాఖ పోర్టల్.',
+        descEn: 'Official portal of Andhra Pradesh Roads & Buildings Department.',
+        servicesTe: ['రాష్ట్ర రోడ్లు & వంతెనల వివరాలు', 'రోడ్ల నిర్వహణ & ప్రాజెక్టులు', 'శాఖాధికారుల సమాచారం'],
+        servicesEn: ['State Roads & Bridges Info', 'Maintenance & Projects', 'Department Updates']
+      },
+      {
+        id: 'voters_eci',
+        cat: 'elections',
+        icon: 'vote',
+        te: 'ఓటర్ సేవల పోర్టల్ (Voters ECI)',
+        en: 'Voter Services Portal (ECI)',
+        url: 'https://voters.eci.gov.in/',
+        descTe: 'కొత్త ఓటర్ నమోదు, ఓటర్ లిస్ట్‌లో పేరు తనిఖీ, అడ్రస్ మార్పు మరియు e-EPIC ఓటర్ కార్డు డౌన్‌లోడ్.',
+        descEn: 'Official ECI portal for new voter registration, corrections, electoral roll search & e-EPIC download.',
+        servicesTe: ['కొత్త ఓటర్ నమోదు (Form 6)', 'ఓటర్ కార్డు మార్పులు / సవరణలు (Form 8)', 'e-EPIC డిజిటల్ ఓటర్ కార్డు డౌన్‌లోడ్'],
+        servicesEn: ['New Voter Registration (Form 6)', 'Corrections & Shifting (Form 8)', 'Download e-EPIC Voter Card']
+      },
+      {
+        id: 'eci_main',
+        cat: 'elections',
+        icon: 'landmark',
+        te: 'భారత ఎన్నికల కమిషన్ (ECI)',
+        en: 'Election Commission of India',
+        url: 'https://eci.gov.in/',
+        descTe: 'దేశవ్యాప్తంగా ఎన్నికల షెడ్యూల్, ఫలితాలు, అభ్యర్థుల వివరాలు మరియు అధికారిక ప్రకటనలు.',
+        descEn: 'Official Election Commission of India website for schedules, instructions, updates & state CEO links.',
+        servicesTe: ['ఎన్నికల షెడ్యూల్ & ప్రకటనలు', 'రాష్ట్రాల వారీ CEO లింకులు', 'cVIGIL & ఓటర్ ఎడ్యుకేషన్'],
+        servicesEn: ['Election Schedules & Orders', 'State CEO Website Links', 'cVIGIL & Voter Resources']
+      },
+      {
+        id: 'ceo_ap',
+        cat: 'elections',
+        icon: 'user-check',
+        te: 'CEO ఆంధ్రప్రదేశ్ (ఎన్నికల వెబ్‌సైట్)',
+        en: 'CEO Andhra Pradesh',
+        url: 'https://ceoandhra.nic.in/',
+        descTe: 'ఆంధ్రప్రదేశ్ ముఖ్య ఎన్నికల అధికారి అధికారిక వెబ్‌సైట్ — ఓటర్ల జాబితా & రాష్ట్ర ఎన్నికల వివరాలు.',
+        descEn: 'Official Chief Electoral Officer portal for Andhra Pradesh electoral rolls & election updates.',
+        servicesTe: ['AP ఓటర్ల జాబితా', 'పోలింగ్ స్టేషన్ వివరాలు', 'రాష్ట్ర ఎన్నికల నోటిఫికేషన్లు'],
+        servicesEn: ['AP Electoral Rolls', 'Polling Station Details', 'State Election Updates']
+      },
+      {
+        id: 'eci_ceo_contacts',
+        cat: 'elections',
+        icon: 'contact',
+        te: 'అన్ని రాష్ట్రాల CEO వివరాలు & లింకులు',
+        en: 'All State CEOs Directory (ECI)',
+        url: 'https://www.eci.gov.in/ceo-contact-details',
+        descTe: 'భారతదేశంలోని అన్ని 28 రాష్ట్రాలు & UTల ముఖ్య ఎన్నికల అధికారుల (CEO) ఫోన్ నంబర్లు, మెయిల్ ఐడీలు & వెబ్‌సైట్లు.',
+        descEn: 'Official ECI directory listing contact details, emails & websites of all State/UT Chief Electoral Officers.',
+        servicesTe: ['అన్ని రాష్ట్రాల CEO వెబ్‌సైట్లు', 'అధికారుల మెయిల్ ఐడీలు & ఫోన్లు', 'కేంద్రపాలిత ప్రాంతాల జాబితా'],
+        servicesEn: ['All State/UT CEO Websites', 'Official CEO Emails & Phones', 'ECI Contact Directory']
+      },
+      {
+        id: 'swarnandhra',
+        cat: 'finance_courts',
+        icon: 'sparkles',
+        te: 'స్వర్ణ ఆంధ్ర @2047',
+        en: 'Swarna Andhra @2047',
+        url: 'https://swarnandhra.ap.gov.in/Suggestions',
+        descTe: 'రాష్ట్ర అభివృద్ధి ప్రణాళికపై పౌరుల సూచనలు మరియు అభిప్రాయాల పోర్టల్.',
+        descEn: 'Official citizen suggestions portal for the Swarna Andhra @2047 vision plan.',
+        servicesTe: ['పౌర సూచనల నమోదు', 'అభివృద్ధి విజన్ అభిప్రాయాలు'],
+        servicesEn: ['Submit Citizen Suggestions', 'Vision Plan Feedback']
+      }
+    ];
+
+    // Verified official contacts retrieved from government portals
+    const DEFAULT_OFFICERS = [
+      // --- ANDHRA PRADESH (AP) ONLY ---
+      { id: 'off_pgrs_nodal', stateCode: 'AP', dept: 'pgrs', roleTe: 'Chinna Rao (CGO-CMO), PGRS నోడల్ అధికారి', roleEn: 'Chinna Rao (CGO-CMO), Nodal PG Officer', phone: '09154267973', email: 'pgrs-helpdesk@ap.gov.in' },
+      { id: 'off_pgrs_helpline', stateCode: 'AP', dept: 'pgrs', roleTe: 'AP PGRS / ప్రజా సమస్యల కాల్ సెంటర్', roleEn: 'AP PGRS General Grievance Helpline', phone: '1902', email: 'pgrs-helpdesk@ap.gov.in' },
+      { id: 'off_agri_help', stateCode: 'AP', dept: 'pgrs', roleTe: 'AP వ్యవసాయ & రైతు సంక్షేమ హెల్ప్‌లైన్', roleEn: 'AP Agriculture & Farmer Helpline', phone: '1907', email: '' },
+      { id: 'off_corruption_help', stateCode: 'AP', dept: 'pgrs', roleTe: 'AP అవినీతి ఫిర్యాదులు / మీభూమి హెల్ప్‌లైన్', roleEn: 'AP Anti-Corruption / MeeBhoomi Helpline', phone: '14400', email: 'meebhoomi-ap@gov.in' },
+      { id: 'off_excise_help', stateCode: 'AP', dept: 'pgrs', roleTe: 'AP ఇసుక & ఎక్సైజ్ ఫిర్యాదుల హెల్ప్‌లైన్', roleEn: 'AP Sand Mining & Excise Helpline', phone: '14500', email: '' },
+      { id: 'off_edu_help', stateCode: 'AP', dept: 'pgrs', roleTe: 'AP పాఠశాల విద్యా శాఖ హెల్ప్‌లైన్', roleEn: 'AP School Education Helpline', phone: '14417', email: '' },
+
+      { id: 'off_rtc_cc', stateCode: 'AP', dept: 'apsrtc', roleTe: 'APSRTC 24/7 కస్టమర్ సపోర్ట్', roleEn: 'APSRTC 24/7 Customer Support', phone: '08662570005', email: 'customercare@apsrtconline.in' },
+      { id: 'off_rtc_vcmd', stateCode: 'AP', dept: 'apsrtc', roleTe: 'వైస్ చైర్మన్ & MD, APSRTC', roleEn: 'Vice Chairman & MD, APSRTC', phone: '08662524233', email: 'vcnmd@apsrtc.ap.gov.in' },
+      { id: 'off_rtc_jmd', stateCode: 'AP', dept: 'apsrtc', roleTe: 'జాయింట్ మేనేజింగ్ డైరెక్టర్, APSRTC', roleEn: 'Joint Managing Director, APSRTC', phone: '08662429345', email: 'jmd@apsrtc.ap.gov.in' },
+      { id: 'off_rtc_eda', stateCode: 'AP', dept: 'apsrtc', roleTe: 'ఎగ్జిక్యూటివ్ డైరెక్టర్ (A), APSRTC', roleEn: 'Executive Director (Admin), APSRTC', phone: '9154104409', email: 'eda@apsrtc.ap.gov.in' },
+      { id: 'off_rtc_edo', stateCode: 'AP', dept: 'apsrtc', roleTe: 'ఎగ్జిక్యూటివ్ డైరెక్టర్ (O), APSRTC', roleEn: 'Executive Director (Ops), APSRTC', phone: '7674014170', email: 'edonmis@apsrtc.ap.gov.in' },
+      { id: 'off_rtc_ctm', stateCode: 'AP', dept: 'apsrtc', roleTe: 'చీఫ్ ట్రాఫిక్ మేనేజర్ (Operations)', roleEn: 'Chief Traffic Manager (Operations)', phone: '9959224666', email: 'ctm@apsrtc.ap.gov.in' },
+      { id: 'off_rtc_pro', stateCode: 'AP', dept: 'apsrtc', roleTe: 'పబ్లిక్ రిలేషన్స్ ఆఫీసర్ (PRO), APSRTC', roleEn: 'Public Relations Officer (PRO), APSRTC', phone: '9100948654', email: 'pro@apsrtc.ap.gov.in' },
+
+      { id: 'off_ntrvs_ceo', stateCode: 'AP', dept: 'health', roleTe: 'CEO, డా. ఎన్టీఆర్ వైద్యసేవ ట్రస్ట్', roleEn: 'CEO, Dr. NTR Vaidya Seva Trust', phone: '08632259861', email: 'ceo@ntrvs.ap.gov.in' },
+      { id: 'off_ntrvs_addl', stateCode: 'AP', dept: 'health', roleTe: 'Addnl CEO, ఎన్టీఆర్ వైద్యసేవ', roleEn: 'Addnl CEO, Dr. NTR Vaidya Seva', phone: '9281074744', email: 'addlceo@ntrvs.ap.gov.in' },
+      { id: 'off_ntrvs_griev', stateCode: 'AP', dept: 'health', roleTe: 'చీఫ్ గ్రీవెన్స్ అధికారి (హాస్పిటల్ సెల్)', roleEn: 'Chief Grievance Officer (Hospital Cell)', phone: '9281072717', email: 'sdc@ntrvs.ap.gov.in' },
+      { id: 'off_ntrvs_help', stateCode: 'AP', dept: 'health', roleTe: 'ఆరోగ్యశ్రీ / హెల్త్ కార్డు ఫిర్యాదులు', roleEn: 'Health Card & EHS Grievances', phone: '104', email: 'ehs@ntrvs.ap.gov.in' },
+      { id: 'off_hmfw_sec', stateCode: 'AP', dept: 'health', roleTe: 'కార్యదర్శి, వైద్య & ఆరోగ్య శాఖ (AP)', roleEn: 'Secretary, Health & Family Welfare AP', phone: '', email: 'prlsecy_hmfw@ap.gov.in' },
+      { id: 'off_hmfw_comm', stateCode: 'AP', dept: 'health', roleTe: 'కమిషనర్, హెల్త్ & ఫ్యామిలీ వెల్ఫేర్ (AP)', roleEn: 'Commissioner, Health & Family Welfare AP', phone: '08662410968', email: 'peshichfw@gmail.com' },
+      { id: 'off_dmho_kurnool', stateCode: 'AP', dept: 'health', roleTe: 'DMHO కర్నూలు - Dr B Ramagiddaiah', roleEn: 'DMHO Kurnool - Dr B Ramagiddaiah', phone: '9849902409', email: 'dmho2kurnool@gmail.com' },
+      { id: 'off_dmho_nandyal', stateCode: 'AP', dept: 'health', roleTe: 'DMHO నంద్యాల - Dr R Venkata Ramana', roleEn: 'DMHO Nandyal - Dr R Venkata Ramana', phone: '9182470684', email: 'dmhonandyal@gmail.com' },
+      { id: 'off_dmho_atp', stateCode: 'AP', dept: 'health', roleTe: 'DMHO అనంతపురం - Dr B Viswanathaiah', roleEn: 'DMHO Anantapur - Dr B Viswanathaiah', phone: '9849112546', email: 'dmhoapr@yahoo.com' },
+      { id: 'off_dmho_tpt', stateCode: 'AP', dept: 'health', roleTe: 'DMHO తిరుపతి - Dr U Srihari', roleEn: 'DMHO Tirupati - Dr U Srihari', phone: '9849902373', email: 'dmhotpt@gmail.com' },
+      { id: 'off_dmho_ntr', stateCode: 'AP', dept: 'health', roleTe: 'DMHO NTR (విజయవాడ) - Dr Suhasini', roleEn: 'DMHO NTR District - Dr Suhasini', phone: '9849902325', email: 'dmhontrdistrict@gmail.com' },
+      { id: 'off_dmho_guntur', stateCode: 'AP', dept: 'health', roleTe: 'DMHO గుంటూరు - Dr A Sravana Babu', roleEn: 'DMHO Guntur - Dr A Sravana Babu', phone: '9704040124', email: 'dmhoguntur@yahoo.co.in' },
+      { id: 'off_dmho_vsp', stateCode: 'AP', dept: 'health', roleTe: 'DMHO విశాఖపట్నం - Dr P Jagadhiswara Rao', roleEn: 'DMHO Visakhapatnam - Dr P Jagadhiswara Rao', phone: '9849902299', email: 'dmhovsp@yahoo.co.in' },
+      { id: 'off_dmho_nlr', stateCode: 'AP', dept: 'health', roleTe: 'DMHO నెల్లూరు - Dr M Penchalaiah', roleEn: 'DMHO Nellore - Dr M Penchalaiah', phone: '9849032344', email: 'nlrdmho@yahoo.com' },
+      { id: 'off_dmho_kdp', stateCode: 'AP', dept: 'health', roleTe: 'DMHO కడప - Dr K Nagaraju', roleEn: 'DMHO Kadapa - Dr K Nagaraju', phone: '9849902385', email: 'health_cud@yahoo.com' },
+      { id: 'off_dmho_ctr', stateCode: 'AP', dept: 'health', roleTe: 'DMHO చిత్తూరు - Dr Prakasam', roleEn: 'DMHO Chittoor - Dr Prakasam', phone: '9849902374', email: 'dmhoctr@yahoo.com' },
+
+      { id: 'off_apspdcl', stateCode: 'AP', dept: 'power', roleTe: 'APSPDCL విద్యుత్ కస్టమర్ కేర్', roleEn: 'APSPDCL Customer Care', phone: '1912', email: 'customercare@apspdcl.in' },
+      { id: 'off_gsws', stateCode: 'AP', dept: 'depts', roleTe: 'సచివాలయం / AP Seva (GSWS) సపోర్ట్', roleEn: 'GSWS / AP Seva Support Desk', phone: '', email: 'support@gsws.ap.gov.in' },
+      { id: 'off_ccla', stateCode: 'AP', dept: 'depts', roleTe: 'CCLA / మీభూమి అధికారిక మెయిల్', roleEn: 'CCLA / MeeBhoomi Official Desk', phone: '14400', email: 'ccla-as-cmro@ap.gov.in' },
+      { id: 'off_sw', stateCode: 'AP', dept: 'depts', roleTe: 'AP సాంఘిక సంక్షేమ శాఖ (జ్ఞానభూమి)', roleEn: 'AP Social Welfare Dir. (JnanaBhumi)', phone: '', email: 'swcommissioner@gmail.com' },
+      { id: 'off_manamitra', stateCode: 'AP', dept: 'pgrs', roleTe: 'AP మన మిత్ర WhatsApp గవర్నెన్స్', roleEn: 'AP Mana Mitra WhatsApp Governance', phone: '9552300009', email: '' },
+      { id: 'off_apsdma_1070', stateCode: 'AP', dept: 'emergency_sos', roleTe: 'APSDMA విపత్తు నిర్వహణ (Toll Free)', roleEn: 'APSDMA Disaster Helpline', phone: '1070', email: 'seoc-apsdma@ap.gov.in' },
+      { id: 'off_apsdma_eoc', stateCode: 'AP', dept: 'emergency_sos', roleTe: 'APSDMA స్టేట్ కంట్రోల్ రూమ్ (SEOC)', roleEn: 'APSDMA State Control Room (SEOC)', phone: '08632340104', email: 'seoc-apsdma@ap.gov.in' },
+      { id: 'off_ttd_toll', stateCode: 'AP', dept: 'temples_off', roleTe: 'TTD 24/7 కాల్ సెంటర్ & హెల్ప్‌డెస్క్', roleEn: 'TTD 24/7 Call Centre & Helpdesk', phone: '155257', email: 'helpdesk.ttd@tirumala.org' },
+      { id: 'off_ttd_pay', stateCode: 'AP', dept: 'temples_off', roleTe: 'TTD టోల్-ఫ్రీ & పేమెంట్ సహాయం', roleEn: 'TTD Toll-Free & Support', phone: '18004254141', email: 'helpdesk@tirumala.org' },
+      { id: 'off_ttd_eo', stateCode: 'AP', dept: 'temples_off', roleTe: 'ఎగ్జిక్యూటివ్ ఆఫీసర్ (EO), TTD', roleEn: 'Executive Officer (EO), TTD', phone: '08772233333', email: 'eottd@tirumala.org' },
+      { id: 'off_ttd_vig', stateCode: 'AP', dept: 'temples_off', roleTe: 'TTD విజిలెన్స్ & సెక్యూరిటీ (CVSO)', roleEn: 'TTD Vigilance & Security (CVSO)', phone: '08772264390', email: 'cvso@tirumala.org' },
+      { id: 'off_cdma_comm', stateCode: 'AP', dept: 'local', roleTe: 'కమిషనర్ & డైరెక్టర్ (మున్సిపల్ / CDMA AP)', roleEn: 'Commissioner & Director (CDMA AP)', phone: '08632000443', email: 'cdma_ap@cdma.gov.in' },
+      { id: 'off_cdma_ad', stateCode: 'AP', dept: 'local', roleTe: 'అదనపు డైరెక్టర్, CDMA (AP మున్సిపల్)', roleEn: 'Additional Director, CDMA AP', phone: '9849905777', email: 'adma@cdma.gov.in' },
+      { id: 'off_cdma_ptb', stateCode: 'AP', dept: 'local', roleTe: 'AP ప్రాపర్టీ ట్యాక్స్ బోర్డ్ సెక్రటరీ', roleEn: 'Member Secretary, AP Property Tax Board', phone: '8008795522', email: 'adptb@cdma.gov.in' },
+
+      // --- OTHER STATES & UTs (Verified ECI Chief Electoral Officers) ---
+      { id: 'off_ceo_ts', stateCode: 'TS', dept: 'elections_off', roleTe: 'CEO తెలంగాణ (Sh. C. Sudharsan Reddy IAS)', roleEn: 'CEO Telangana (C. Sudharsan Reddy IAS)', phone: '', email: 'ceo-telangana@eci.gov.in' },
+      { id: 'off_ceo_br', stateCode: 'BR', dept: 'elections_off', roleTe: 'CEO Bihar (Sh. Vinod Singh Gunjiyal IAS)', roleEn: 'CEO Bihar (Vinod Singh Gunjiyal IAS)', phone: '', email: 'ceo_bihar@eci.gov.in' },
+      { id: 'off_ceo_cg', stateCode: 'CG', dept: 'elections_off', roleTe: 'CEO Chhattisgarh (Shri Yaswant Kumar IAS)', roleEn: 'CEO Chhattisgarh (Yaswant Kumar IAS)', phone: '', email: 'ceo_chhattisgarh@eci.gov.in' },
+      { id: 'off_ceo_ga', stateCode: 'GA', dept: 'elections_off', roleTe: 'CEO Goa (Dr. Sanjay Goel IAS)', roleEn: 'CEO Goa (Dr. Sanjay Goel IAS)', phone: '', email: 'ceo_goa@eci.gov.in' },
+      { id: 'off_ceo_hr', stateCode: 'HR', dept: 'elections_off', roleTe: 'CEO Haryana (A. Sreenivas IAS)', roleEn: 'CEO Haryana (A. Sreenivas IAS)', phone: '01722701200', email: 'ceo_haryana@eci.gov.in' },
+      { id: 'off_ceo_jh', stateCode: 'JH', dept: 'elections_off', roleTe: 'CEO Jharkhand (K. Ravi Kumar IAS)', roleEn: 'CEO Jharkhand (K. Ravi Kumar IAS)', phone: '', email: 'ceo_jharkhand@eci.gov.in' },
+      { id: 'off_ceo_ka', stateCode: 'KA', dept: 'elections_off', roleTe: 'CEO Karnataka (Sh. V Anbukkumar IAS)', roleEn: 'CEO Karnataka (V Anbukkumar IAS)', phone: '', email: 'ceo_karnataka@eci.gov.in' },
+      { id: 'off_ceo_kl', stateCode: 'KL', dept: 'elections_off', roleTe: 'CEO Kerala (D. Sajith Babu IAS)', roleEn: 'CEO Kerala (D. Sajith Babu IAS)', phone: '', email: 'ceo_kerala@eci.gov.in' },
+      { id: 'off_ceo_mp', stateCode: 'MP', dept: 'elections_off', roleTe: 'CEO Madhya Pradesh (Sh. Sanjeev Kumar Jha IAS)', roleEn: 'CEO Madhya Pradesh (Sanjeev Kumar Jha IAS)', phone: '', email: 'ceo_madhyapradesh@eci.gov.in' },
+      { id: 'off_ceo_mh', stateCode: 'MH', dept: 'elections_off', roleTe: 'CEO Maharashtra (Sh. S Chockalingam IAS)', roleEn: 'CEO Maharashtra (S Chockalingam IAS)', phone: '', email: 'ceo_maharashtra@eci.gov.in' },
+      { id: 'off_ceo_ml', stateCode: 'ML', dept: 'elections_off', roleTe: 'CEO Meghalaya (Sh. B.D.R Tiwari IAS)', roleEn: 'CEO Meghalaya (B.D.R Tiwari IAS)', phone: '', email: 'ceo.meghalaya@eci.gov.in' },
+      { id: 'off_ceo_mz', stateCode: 'MZ', dept: 'elections_off', roleTe: 'CEO Mizoram (Smt Garima Gupta IAS)', roleEn: 'CEO Mizoram (Garima Gupta IAS)', phone: '03892336646', email: 'ceo_mizoram@eci.gov.in' },
+      { id: 'off_ceo_pb', stateCode: 'PB', dept: 'elections_off', roleTe: 'CEO Punjab (Smt. Anindia Mitra IAS)', roleEn: 'CEO Punjab (Anindia Mitra IAS)', phone: '', email: 'ceo_punjab@eci.gov.in' },
+      { id: 'off_ceo_rj', stateCode: 'RJ', dept: 'elections_off', roleTe: 'CEO Rajasthan (Shri Naveen Mahajan IAS)', roleEn: 'CEO Rajasthan (Naveen Mahajan IAS)', phone: '', email: 'ceo_rajasthan@eci.gov.in' },
+      { id: 'off_ceo_sk', stateCode: 'SK', dept: 'elections_off', roleTe: 'CEO Sikkim (Sh. Raj Kumar Yadav IAS)', roleEn: 'CEO Sikkim (Raj Kumar Yadav IAS)', phone: '', email: 'ceo_sikkim@eci.gov.in' },
+      { id: 'off_ceo_tn', stateCode: 'TN', dept: 'elections_off', roleTe: 'CEO Tamil Nadu (Archana Patnaik IAS)', roleEn: 'CEO Tamil Nadu (Archana Patnaik IAS)', phone: '', email: 'ceo@tn.gov.in' },
+      { id: 'off_ceo_tr', stateCode: 'TR', dept: 'elections_off', roleTe: 'CEO Tripura (Shri Brijesh Pandey IAS)', roleEn: 'CEO Tripura (Brijesh Pandey IAS)', phone: '', email: 'ceo_tripura@eci.gov.in' },
+      { id: 'off_ceo_up', stateCode: 'UP', dept: 'elections_off', roleTe: 'CEO Uttar Pradesh (Shri Navdeep Rinwa IAS)', roleEn: 'CEO Uttar Pradesh (Navdeep Rinwa IAS)', phone: '', email: 'ceo_uttarpradesh@eci.gov.in' },
+      { id: 'off_ceo_uk', stateCode: 'UK', dept: 'elections_off', roleTe: 'CEO Uttarakhand (Dr. B.V.R.C Purushottam IAS)', roleEn: 'CEO Uttarakhand (B.V.R.C Purushottam IAS)', phone: '', email: 'ceo_uttaranchal@eci.gov.in' },
+      { id: 'off_ceo_wb', stateCode: 'WB', dept: 'elections_off', roleTe: 'CEO West Bengal (Smt. Neelam Meena IAS)', roleEn: 'CEO West Bengal (Neelam Meena IAS)', phone: '', email: 'ceo_westbengal@eci.gov.in' },
+      { id: 'off_ceo_an', stateCode: 'AN', dept: 'elections_off', roleTe: 'CEO Andaman & Nicobar (L. Kumar IAS)', roleEn: 'CEO Andaman & Nicobar (L. Kumar IAS)', phone: '', email: 'ceo_andaman@eci.gov.in' },
+      { id: 'off_ceo_ch', stateCode: 'CH', dept: 'elections_off', roleTe: 'CEO Chandigarh (Ms. Prerna Puri IAS)', roleEn: 'CEO Chandigarh (Prerna Puri IAS)', phone: '01722740008', email: 'ceo_chandigarh@eci.gov.in' },
+      { id: 'off_ceo_dn', stateCode: 'DN', dept: 'elections_off', roleTe: 'CEO Dadra & Daman Diu', roleEn: 'CEO Dadra & Daman Diu', phone: '02602231803', email: 'Ceo_daman@eci.gov.in' },
+      { id: 'off_ceo_dl', stateCode: 'DL', dept: 'elections_off', roleTe: 'CEO Delhi (Sh. Ashok Kumar IAS)', roleEn: 'CEO Delhi (Ashok Kumar IAS)', phone: '01123977130', email: 'ceo_delhi@eci.gov.in' },
+      { id: 'off_ceo_ld', stateCode: 'LD', dept: 'elections_off', roleTe: 'CEO Lakshadweep (Sh. Awanish Kumar IAS)', roleEn: 'CEO Lakshadweep (Awanish Kumar IAS)', phone: '', email: 'ceo_lakshadweep@eci.gov.in' },
+
+      // --- NATIONAL / ALL INDIA HELPLINES ---
+      { id: 'off_sos_112', stateCode: 'NATIONAL', dept: 'emergency_sos', roleTe: 'జాతీయ అత్యవసర నంబర్ (All-in-One)', roleEn: 'National Emergency Helpline (112)', phone: '112', email: '' },
+      { id: 'off_police_100', stateCode: 'NATIONAL', dept: 'emergency_sos', roleTe: 'పోలీస్ అత్యవసర సహాయం', roleEn: 'Police Emergency', phone: '100', email: '' },
+      { id: 'off_fire_101', stateCode: 'NATIONAL', dept: 'emergency_sos', roleTe: 'అగ్నిమాపక సేవ (Fire Service)', roleEn: 'Fire & Rescue Emergency', phone: '101', email: '' },
+      { id: 'off_women_181', stateCode: 'NATIONAL', dept: 'emergency_sos', roleTe: 'మహిళా సహాయ హెల్ప్‌లైన్', roleEn: 'Women Helpline (181)', phone: '181', email: '' },
+      { id: 'off_cyber_1930', stateCode: 'NATIONAL', dept: 'emergency_sos', roleTe: 'సైబర్ క్రైమ్ / ఆన్‌లైన్ మోసాల హెల్ప్‌లైన్', roleEn: 'Cyber Crime Fraud Helpline', phone: '1930', email: '' },
+      { id: 'off_108_amb', stateCode: 'NATIONAL', dept: 'health', roleTe: '108 అత్యవసర అంబులెన్స్ సేవ', roleEn: '108 Emergency Ambulance Service', phone: '108', email: '' },
+      { id: 'off_102_mch', stateCode: 'NATIONAL', dept: 'health', roleTe: '102 గర్భిణీ స్త్రీల అంబులెన్స్ సేవ', roleEn: '102 Pregnant Women Call Centre', phone: '102', email: '' },
+      { id: 'off_irctc_support', stateCode: 'NATIONAL', dept: 'rail', roleTe: 'IRCTC కస్టమర్ సపోర్ట్ (తెలుగుతో కలిపి)', roleEn: 'IRCTC Customer Support (All Languages)', phone: '14646', email: 'etickets@irctc.co.in' },
+      { id: 'off_rly_139', stateCode: 'NATIONAL', dept: 'rail', roleTe: 'భారతీయ రైల్వే విచారణ (24x7)', roleEn: 'Indian Railways Enquiry (24x7)', phone: '139', email: '' },
+      { id: 'off_pmkisan', stateCode: 'NATIONAL', dept: 'depts', roleTe: 'PM-KISAN అధికారిక సపోర్ట్ మెయిల్', roleEn: 'PM-KISAN Official Helpdesk', phone: '', email: 'pmkisan-ict@gov.in' },
+      { id: 'off_mgnregs', stateCode: 'NATIONAL', dept: 'depts', roleTe: 'కరువు పని / ఉపాధి హామీ (MGNREGS Toll-Free)', roleEn: 'MGNREGS National Helpline (Toll-Free)', phone: '1800111555', email: '' },
+      { id: 'off_eci_cec', stateCode: 'NATIONAL', dept: 'elections_off', roleTe: 'చీఫ్ ఎలక్షన్ కమిషనర్ (ECI), న్యూఢిల్లీ', roleEn: 'Chief Election Commissioner (ECI)', phone: '01123052323', email: 'cec@eci.gov.in' },
+      { id: 'off_eci_gen', stateCode: 'NATIONAL', dept: 'elections_off', roleTe: 'భారత ఎన్నికల కమిషన్ (ECI అధికారిక మెయిల్)', roleEn: 'Election Commission of India (HQ)', phone: '01123052137', email: 'election@eci.gov.in' }
+    ];
+
+    const INDIA_STATES = [
+      { id: 'IN-ALL', te: 'భారతదేశం మొత్తం (కేంద్ర సేవలు)', en: 'All India (Central Govt)', regUrl: 'https://igod.gov.in/sg/states', policeUrl: 'https://digitalpolice.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'AP', te: 'ఆంధ్రప్రదేశ్ (Andhra Pradesh)', en: 'Andhra Pradesh', regUrl: 'https://registration.ap.gov.in/', policeUrl: 'https://www.appolice.gov.in/', ceoUrl: 'https://ceoandhra.nic.in/', extra: [] },
+      { id: 'TS', te: 'తెలంగాణ (Telangana)', en: 'Telangana', regUrl: 'https://registration.telangana.gov.in/', policeUrl: 'https://www.tspolice.gov.in/jsp/homePage?method=getHomePageElements', ceoUrl: 'https://ceotelangana.nic.in/', extra: [
+        { id: 'ts_bhubharati', cat: 'land', icon: 'map', te: 'భూ భారతి (Bhu Bharati Telangana)', en: 'Bhu Bharati Telangana', url: 'https://bhubharati.telangana.gov.in/', descTe: 'తెలంగాణ భూ రికార్డులు, పహాణి (ROR-1B), నిషేధిత భూములు మరియు సర్వే వివరాలు.', descEn: 'Telangana land details, Pahani (ROR-1B), prohibited lands and mutation services.', servicesTe: ['పహాణి / ROR-1B వివరాలు', 'సర్వే నంబర్ & పాస్‌బుక్ సెర్చ్', '22-A నిషేధిత భూముల తనిఖీ'], servicesEn: ['Pahani / ROR-1B View', 'Survey & Passbook Search', '22-A Prohibited List'] }
+      ]},
+      { id: 'AR', te: 'అరుణాచల్ ప్రదేశ్ (Arunachal Pradesh)', en: 'Arunachal Pradesh', regUrl: 'https://ngdrs.arunachal.gov.in/NGDRS_AR', policeUrl: 'https://arunpol.nic.in/', ceoUrl: 'http://ceoarunachal.nic.in/', extra: [] },
+      { id: 'AS', te: 'అస్సాం (Assam)', en: 'Assam', regUrl: 'https://ngdrs.assam.gov.in/', policeUrl: 'https://police.assam.gov.in/', ceoUrl: 'http://ceoassam.nic.in/', extra: [] },
+      { id: 'BR', te: 'బీహార్ (Bihar)', en: 'Bihar', regUrl: 'https://nibandhan.bihar.gov.in/', policeUrl: 'https://biharpolice.bih.nic.in/', ceoUrl: 'https://ceoelection.bihar.gov.in/', extra: [] },
+      { id: 'CG', te: 'ఛత్తీస్‌గఢ్ (Chhattisgarh)', en: 'Chhattisgarh', regUrl: 'https://www.ngdrs.cg.gov.in/NGDRS_CG', policeUrl: 'https://cgpolice.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'GA', te: 'గోవా (Goa)', en: 'Goa', regUrl: 'https://ngdrsgoa.gov.in/NGDRS_GA', policeUrl: 'https://www.goapolice.gov.in/', ceoUrl: 'https://ceogoa.nic.in/', extra: [] },
+      { id: 'GJ', te: 'గుజరాత్ (Gujarat)', en: 'Gujarat', regUrl: 'https://garvi.gujarat.gov.in/', policeUrl: 'https://digitalpolice.gov.in/', ceoUrl: 'https://ceo.gujarat.gov.in/', extra: [] },
+      { id: 'HR', te: 'హర్యానా (Haryana)', en: 'Haryana', regUrl: 'https://jamabandi.nic.in/', policeUrl: 'https://haryanapoliceonline.gov.in/', ceoUrl: 'https://ceoharyana.gov.in/', extra: [] },
+      { id: 'HP', te: 'హిమాచల్ ప్రదేశ్ (Himachal Pradesh)', en: 'Himachal Pradesh', regUrl: 'https://ngdrshp.gov.in/NGDRS_HP_LIVE', policeUrl: 'https://citizenportal.hppolice.gov.in:8080/citizen/login.html', ceoUrl: 'https://ceohimachal.hp.gov.in/', extra: [] },
+      { id: 'JH', te: 'జార్ఖండ్ (Jharkhand)', en: 'Jharkhand', regUrl: 'https://jharnibandhan.gov.in/', policeUrl: 'https://www.jhpolice.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'KA', te: 'కర్ణాటక (Karnataka)', en: 'Karnataka', regUrl: 'https://igr.karnataka.gov.in/', policeUrl: 'https://www.ksp.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'KL', te: 'కేరళ (Kerala)', en: 'Kerala', regUrl: 'https://keralaregistration.gov.in/', policeUrl: 'https://keralapolice.gov.in/', ceoUrl: 'http://www.ceo.kerala.gov.in/', extra: [] },
+      { id: 'MP', te: 'మధ్యప్రదేశ్ (Madhya Pradesh)', en: 'Madhya Pradesh', regUrl: 'https://www.mpigr.gov.in/', policeUrl: 'https://www.mppolice.gov.in/', ceoUrl: 'https://ceoelection.mp.gov.in/', extra: [] },
+      { id: 'MH', te: 'మహారాష్ట్ర (Maharashtra)', en: 'Maharashtra', regUrl: 'https://isarita.igrmaharashtra.gov.in/PDE_2_0', policeUrl: 'https://mahapolice.gov.in/', ceoUrl: 'https://ceo.maharashtra.gov.in/', extra: [] },
+      { id: 'MN', te: 'మణిపూర్ (Manipur)', en: 'Manipur', regUrl: 'https://ngdrsmanipur.nic.in/NGDRS_MN', policeUrl: 'https://www.manipurpolice.gov.in/', ceoUrl: 'https://ceomanipur.nic.in/', extra: [] },
+      { id: 'ML', te: 'మేఘాలయ (Meghalaya)', en: 'Meghalaya', regUrl: 'https://ngdrs.meghalaya.gov.in/', policeUrl: 'https://megpolice.gov.in/', ceoUrl: 'http://ceomeghalaya.nic.in/', extra: [] },
+      { id: 'MZ', te: 'మిజోరం (Mizoram)', en: 'Mizoram', regUrl: 'https://igr.mizoram.gov.in/', policeUrl: 'https://police.mizoram.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'NL', te: 'నాగాలాండ్ (Nagaland)', en: 'Nagaland', regUrl: 'https://igod.gov.in/sg/states', policeUrl: 'https://police.nagaland.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'OD', te: 'ఒడిశా (Odisha)', en: 'Odisha', regUrl: 'https://igrodisha.gov.in/', policeUrl: 'https://odishapolice.gov.in/', ceoUrl: 'http://ceoorissa.nic.in/', extra: [] },
+      { id: 'PB', te: 'పంజాబ్ (Punjab)', en: 'Punjab', regUrl: 'https://easyregistry.punjab.gov.in/', policeUrl: 'https://punjabpolice.gov.in/', ceoUrl: 'https://www.ceopunjab.gov.in/', extra: [] },
+      { id: 'RJ', te: 'రాజస్థాన్ (Rajasthan)', en: 'Rajasthan', regUrl: 'https://epanjiyan.rajasthan.gov.in/', policeUrl: 'https://police.rajasthan.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'SK', te: 'సిక్కిం (Sikkim)', en: 'Sikkim', regUrl: 'https://igod.gov.in/sg/states', policeUrl: 'https://sikkimpolice.nic.in/', ceoUrl: 'https://ceosikkim.nic.in/', extra: [] },
+      { id: 'TN', te: 'తమిళనాడు (Tamil Nadu)', en: 'Tamil Nadu', regUrl: 'https://tnreginet.gov.in/', policeUrl: 'https://eservices.tnpolice.gov.in/CCTNSNICSDC/Index?0', ceoUrl: 'https://www.elections.tn.gov.in/', extra: [] },
+      { id: 'TR', te: 'త్రిపుర (Tripura)', en: 'Tripura', regUrl: 'https://ngdrs.tripura.gov.in/NGDRS_TR', policeUrl: 'https://tripurapolice.gov.in/', ceoUrl: 'https://ceotripura.nic.in/', extra: [] },
+      { id: 'UP', te: 'ఉత్తరప్రదేశ్ (Uttar Pradesh)', en: 'Uttar Pradesh', regUrl: 'https://igrsup.gov.in/', policeUrl: 'https://uppolice.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'UK', te: 'ఉత్తరాఖండ్ (Uttarakhand)', en: 'Uttarakhand', regUrl: 'https://eregistrationukgov.in/', policeUrl: 'https://uttarakhandpolice.uk.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'WB', te: 'పశ్చిమ బెంగాల్ (West Bengal)', en: 'West Bengal', regUrl: 'https://wbregistration.gov.in/', policeUrl: 'https://wbpolice.gov.in/', ceoUrl: 'https://ceowestbengal.nic.in/', extra: [] },
+      { id: 'AN', te: 'అండమాన్ & నికోబార్ (UT)', en: 'Andaman & Nicobar Islands', regUrl: 'https://onlineregistrationani.gov.in/', policeUrl: 'https://police.andaman.gov.in/', ceoUrl: 'http://www.ceoandaman.nic.in/', extra: [] },
+      { id: 'CH', te: 'చండీగఢ్ (UT)', en: 'Chandigarh', regUrl: 'https://ngdrs.chd.gov.in/NGDRS_CH', policeUrl: 'https://chandigarhpolice.gov.in/', ceoUrl: 'https://ceochandigarh.gov.in/', extra: [] },
+      { id: 'DN', te: 'దాద్రా & నగర్ హవేలీ / డయ్యూ డామన్ (UT)', en: 'Dadra & Nagar Haveli and Daman & Diu', regUrl: 'https://ngdrs.dnh.gov.in/', policeUrl: 'https://dnhpolice.gov.in/', ceoUrl: 'http://ceodaman.nic.in/', extra: [] },
+      { id: 'DL', te: 'ఢిల్లీ (NCT Delhi)', en: 'Delhi (NCT)', regUrl: 'https://ngdrs.delhi.gov.in/NGDRS_DL', policeUrl: 'https://delhipolice.nic.in/', ceoUrl: 'https://www.ceodelhi.gov.in/', extra: [] },
+      { id: 'JK', te: 'జమ్మూ & కాశ్మీర్ (UT)', en: 'Jammu & Kashmir', regUrl: 'https://ngdrs.jk.gov.in/', policeUrl: 'https://www.jkpolice.gov.in/', ceoUrl: 'https://ceojk.nic.in/', extra: [] },
+      { id: 'LA', te: 'లడఖ్ (UT)', en: 'Ladakh', regUrl: 'https://ngdrs.ladakh.gov.in/', policeUrl: 'https://digitalpolice.gov.in/', ceoUrl: 'https://www.eci.gov.in/ceo-contact-details', extra: [] },
+      { id: 'LD', te: 'లక్షద్వీప్ (UT)', en: 'Lakshadweep', regUrl: 'https://lakshadweep.gov.in/', policeUrl: 'https://lakshadweeppolice.gov.in/', ceoUrl: 'https://ceolakshadweep.gov.in/', extra: [] },
+      { id: 'PY', te: 'పుదుచ్చేరి (UT)', en: 'Puducherry', regUrl: 'https://regnec.py.gov.in/', policeUrl: 'https://police.py.gov.in/', ceoUrl: 'https://ceopuducherry.py.gov.in/', extra: [] }
+    ];
+
+    const NATIONAL_SHARED_IDS = new Set([
+      'eraktkosh_stock', 'eraktkosh_dir', 'egramswaraj', 'mgnregs',
+      'pmkisan', 'vahan', 'irctc', 'digital_police', 'ncrb_police_dir', 'voters_eci', 'eci_main', 'eci_ceo_contacts', 'cybercrime', 'myaadhaar', 'digilocker'
+    ]);
+
+    const NATIONAL_DIRECTORY_PORTAL = {
+      id: 'india_igod',
+      cat: 'meeseva',
+      icon: 'globe',
+      te: 'భారత ప్రభుత్వ రాష్ట్ర/శాఖల డైరెక్టరీ (IGOD)',
+      en: 'India Govt Directory (IGOD)',
+      url: 'https://igod.gov.in/sg/states',
+      descTe: 'భారతదేశంలోని అన్ని 28 రాష్ట్రాలు & 8 కేంద్రపాలిత ప్రాంతాల అధికారిక ప్రభుత్వ వెబ్‌సైట్లు అన్నీ ఒకే చోట.',
+      descEn: 'Official Government of India directory linking all 28 States, 8 UTs and their departments.',
+      servicesTe: ['అన్ని రాష్ట్ర ప్రభుత్వ వెబ్‌సైట్లు', 'శాఖల వారీ అధికారిక లింకులు', 'జిల్లా & కేంద్ర ప్రభుత్వ పోర్టళ్లు'],
+      servicesEn: ['All State Govt Portals', 'Department-wise Links', 'District & Central Sites']
+    };
+
+    const STORAGE_KEYS = {
+      lang: 'ap_hub_lang_v1',
+      selectedState: 'ap_hub_state_v1',
+      favs: 'ap_hub_favs_v1',
+      custom: 'ap_hub_custom_v1',
+      customOfficers: 'ap_hub_custom_officers_v1'
+    };
+
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let state = {
+      lang: (UI_TEXT[safeGet(STORAGE_KEYS.lang, 'te')] ? safeGet(STORAGE_KEYS.lang, 'te') : 'te'),
+      selectedState: safeGet(STORAGE_KEYS.selectedState, 'AP'),
+      mode: 'portals', // 'portals' | 'officers'
+      activeCat: 'all',
+      activeOfficerDept: 'all',
+      search: '',
+      favs: new Set(safeGet(STORAGE_KEYS.favs, ['pgrs', 'meebhoomi', 'igrs', 'apsrtc', 'irctc'])),
+      customPortals: Array.isArray(safeGet(STORAGE_KEYS.custom, [])) ? safeGet(STORAGE_KEYS.custom, []) : [],
+      customOfficers: Array.isArray(safeGet(STORAGE_KEYS.customOfficers, [])) ? safeGet(STORAGE_KEYS.customOfficers, []) : [],
+      selectedPortalId: null,
+      viewerUrl: null
+    };
+
+    function getSelectedStateObj() {
+      return INDIA_STATES.find((st) => st.id === state.selectedState) || INDIA_STATES[1];
+    }
+
+    function getAllPortals() {
+      const st = getSelectedStateObj();
+      const customForState = state.customPortals.filter((p) => !p.stateCode || p.stateCode === st.id);
+      if (st.id === 'AP') {
+        return [...DEFAULT_PORTALS, NATIONAL_DIRECTORY_PORTAL, ...customForState];
+      }
+      const sharedNational = DEFAULT_PORTALS.filter((p) => NATIONAL_SHARED_IDS.has(p.id));
+      const stateRegPortal = {
+        id: 'reg_' + st.id.toLowerCase(),
+        cat: 'land',
+        icon: 'stamp',
+        te: st.id === 'IN-ALL' ? 'జాతీయ భూమి & రిజిస్ట్రేషన్ డైరెక్టరీ' : `${st.en} రిజిస్ట్రేషన్ & ల్యాండ్ పోర్టల్`,
+        en: st.id === 'IN-ALL' ? 'All India Land & Registration Directory' : `${st.en} Registration / Land Portal`,
+        url: st.regUrl,
+        descTe: `${st.te} అధికారిక రిజిస్ట్రేషన్ / ప్రభుత్వ పోర్టల్ (NGDRS / India.gov.in జాబితా నుండి).`,
+        descEn: `Official registration & land services portal for ${st.en}.`,
+        servicesTe: ['ఆస్తి రిజిస్ట్రేషన్ & EC వివరాలు', 'అధికారిక రాష్ట్ర పోర్టల్ లింక్'],
+        servicesEn: ['Property Registration Info', 'Official State Portal Link']
+      };
+      const statePolicePortal = st.id !== 'IN-ALL' ? [{
+        id: 'police_' + st.id.toLowerCase(),
+        cat: 'police',
+        icon: 'shield',
+        te: `${st.en} పోలీస్ శాఖ (Official Police)`,
+        en: `${st.en} State Police Portal`,
+        url: st.policeUrl || 'https://digitalpolice.gov.in/',
+        descTe: `${st.te} అధికారిక పోలీస్ శాఖ వెబ్‌సైట్ — ఫిర్యాదులు, FIR వివరాలు & పౌర సేవలు.`,
+        descEn: `Official Police Department portal for ${st.en} — complaints, FIR view & citizen services.`,
+        servicesTe: ['ఆన్‌లైన్ పోలీస్ ఫిర్యాదు', 'FIR / కంప్లైంట్ స్టేటస్', 'పోలీస్ స్టేషన్ వివరాలు'],
+        servicesEn: ['Online Police Complaint', 'FIR / Status View', 'Police Station Info'],
+        helpline: '100 / 112'
+      }] : [];
+      const stateCeoPortal = st.id !== 'IN-ALL' ? [{
+        id: 'ceo_' + st.id.toLowerCase(),
+        cat: 'elections',
+        icon: 'user-check',
+        te: `CEO ${st.en} (ఎన్నికల వెబ్‌సైట్)`,
+        en: `CEO ${st.en} (Elections)`,
+        url: st.ceoUrl || 'https://www.eci.gov.in/ceo-contact-details',
+        descTe: `${st.te} ముఖ్య ఎన్నికల అధికారి (CEO) అధికారిక వెబ్‌సైట్ — ఓటర్ల జాబితా & ఎన్నికల సమాచారం.`,
+        descEn: `Official Chief Electoral Officer portal for ${st.en} electoral rolls & election updates.`,
+        servicesTe: ['రాష్ట్ర ఓటర్ల జాబితా', 'పోలింగ్ స్టేషన్ వివరాలు', 'CEO అధికారిక ప్రకటనలు'],
+        servicesEn: ['State Electoral Rolls', 'Polling Station Details', 'Official CEO Updates']
+      }] : [];
+      return [
+        stateRegPortal,
+        ...statePolicePortal,
+        ...stateCeoPortal,
+        ...(st.extra || []),
+        NATIONAL_DIRECTORY_PORTAL,
+        ...sharedNational,
+        ...customForState
+      ];
+    }
+
+    function getAllOfficers() {
+      const st = getSelectedStateObj();
+      const customForState = state.customOfficers.filter((o) => !o.stateCode || o.stateCode === st.id);
+      if (st.id === 'IN-ALL') {
+        return [...DEFAULT_OFFICERS.filter((o) => o.stateCode === 'NATIONAL'), ...customForState];
+      }
+      return [
+        ...DEFAULT_OFFICERS.filter((o) => o.stateCode === st.id),
+        ...DEFAULT_OFFICERS.filter((o) => o.stateCode === 'NATIONAL'),
+        ...customForState
+      ];
+    }
+
+    function getCategory(catId) {
+      return CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+    }
+
+    function getOfficerDept(deptId) {
+      return OFFICER_DEPTS.find((d) => d.id === deptId) || OFFICER_DEPTS[0];
+    }
+
+    function getShortHost(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, '');
+      } catch {
+        return url;
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(UI_TEXT[state.lang].copiedToast);
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(UI_TEXT[state.lang].copiedToast);
+      } catch {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleFav(id) {
+      const t = UI_TEXT[state.lang];
+      if (state.favs.has(id)) {
+        state.favs.delete(id);
+        showToast(t.removedFavToast);
+      } else {
+        state.favs.add(id);
+        showToast(t.addedFavToast);
+      }
+      safeSet(STORAGE_KEYS.favs, [...state.favs]);
+      render();
+    }
+
+    // In-App Viewer Functions
+    let viewerLoadTimeout = null;
+    function openInAppViewer(portal) {
+      if (!portal) return;
+      state.viewerUrl = portal.url;
+      const viewer = document.getElementById('inapp-viewer');
+      const iframe = document.getElementById('viewer-iframe');
+      const loading = document.getElementById('viewer-loading');
+      const banner = document.getElementById('viewer-banner');
+
+      document.getElementById('viewer-title').textContent = state.lang === 'te' ? portal.te : portal.en;
+      document.getElementById('viewer-url').textContent = portal.url;
+      document.getElementById('viewer-external-link').href = portal.url;
+
+      banner.classList.remove('hidden');
+      loading.classList.remove('hidden');
+      viewer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      iframe.src = 'about:blank';
+      setTimeout(() => {
+        iframe.src = portal.url;
+      }, 30);
+
+      if (viewerLoadTimeout) clearTimeout(viewerLoadTimeout);
+      viewerLoadTimeout = setTimeout(() => {
+        loading.classList.add('hidden');
+      }, 3500);
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeInAppViewer() {
+      const viewer = document.getElementById('inapp-viewer');
+      const iframe = document.getElementById('viewer-iframe');
+      viewer.classList.add('hidden');
+      iframe.src = 'about:blank';
+      document.body.style.overflow = '';
+      if (viewerLoadTimeout) clearTimeout(viewerLoadTimeout);
+      state.viewerUrl = null;
+    }
+
+    document.getElementById('viewer-iframe').addEventListener('load', () => {
+      document.getElementById('viewer-loading').classList.add('hidden');
+      if (viewerLoadTimeout) clearTimeout(viewerLoadTimeout);
+    });
+
+    function getFilteredPortals() {
+      const q = state.search.trim().toLowerCase();
+      return getAllPortals().filter((p) => {
+        if (state.activeCat === 'fav' && !state.favs.has(p.id)) return false;
+        if (state.activeCat !== 'all' && state.activeCat !== 'fav' && p.cat !== state.activeCat) return false;
+        if (!q) return true;
+        const haystack = [
+          p.te, p.en, p.descTe, p.descEn, p.url,
+          ...(p.servicesTe || []), ...(p.servicesEn || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function getFilteredOfficers() {
+      const q = state.search.trim().toLowerCase();
+      return getAllOfficers().filter((o) => {
+        if (state.activeOfficerDept !== 'all' && o.dept !== state.activeOfficerDept) return false;
+        if (!q) return true;
+        const deptObj = getOfficerDept(o.dept);
+        const haystack = [
+          o.roleTe, o.roleEn, o.phone, o.email, deptObj.te, deptObj.en
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderStaticText() {
+      const t = UI_TEXT[state.lang];
+      document.documentElement.lang = state.lang;
+      const curState = getSelectedStateObj();
+      document.getElementById('app-title').textContent = t.appTitle;
+      const stSel = document.getElementById('state-select');
+      if (stSel) {
+        if (!stSel.options.length) {
+          stSel.innerHTML = INDIA_STATES.map((st) => `<option value="${st.id}">${escapeHtml(state.lang === 'te' ? st.te : st.en)}</option>`).join('');
+        } else {
+          Array.from(stSel.options).forEach((opt, i) => {
+            opt.textContent = state.lang === 'te' ? INDIA_STATES[i].te : INDIA_STATES[i].en;
+          });
+        }
+        stSel.value = state.selectedState;
+      }
+      const stLbl = document.getElementById('state-select-label');
+      if (stLbl) stLbl.textContent = t.stateLabel || (state.lang === 'te' ? 'రాష్ట్రం:' : 'State:');
+      document.getElementById('app-subtitle').textContent = `${state.lang === 'te' ? curState.te : curState.en} • ${t.appSubtitle}`;
+      document.getElementById('primary-add-label').textContent = state.mode === 'portals' ? t.addSite : t.addOfficer;
+      const langSel = document.getElementById('lang-select');
+      if (langSel) langSel.value = state.lang;
+      document.getElementById('mode-portals-label').textContent = t.modePortals;
+      document.getElementById('mode-officers-label').textContent = t.modeOfficers;
+      document.getElementById('search-input').placeholder = state.mode === 'portals' ? t.searchPortalPlaceholder : t.searchOfficerPlaceholder;
+      document.getElementById('stat-total-label').textContent = state.mode === 'portals'
+        ? t.statTotalPortals(getAllPortals().length)
+        : t.statTotalOfficers(getAllOfficers().length);
+      document.getElementById('helpline-pgrs').textContent = t.helplinePgrs;
+      document.getElementById('helpline-meebhoomi').textContent = t.helplineMeebhoomi;
+      document.getElementById('helpline-power').textContent = t.helplinePower;
+      document.getElementById('helpline-112').textContent = t.helpline112;
+      document.getElementById('helpline-108').textContent = t.helpline108;
+      document.getElementById('helpline-1930').textContent = t.helpline1930;
+      document.getElementById('helpline-ttd').textContent = t.helplineTtd;
+      document.getElementById('helpline-irctc').textContent = t.helplineIrctc;
+      document.getElementById('helpline-manamitra').textContent = t.helplineManamitra;
+      const isAP = state.selectedState === 'AP';
+      ['helpline-pgrs', 'helpline-meebhoomi', 'helpline-power', 'helpline-ttd'].forEach((hid) => {
+        const el = document.getElementById(hid);
+        if (el && el.parentElement) el.parentElement.classList.toggle('hidden', !isAP);
+      });
+      const mmBtn = document.getElementById('manamitra-quick-btn');
+      if (mmBtn) mmBtn.classList.toggle('hidden', !isAP);
+      document.getElementById('reset-filters-label').textContent = t.resetFilters;
+      document.getElementById('empty-title').textContent = t.emptyTitle;
+      document.getElementById('empty-desc').textContent = t.emptyDesc;
+      document.getElementById('empty-reset-label').textContent = t.emptyReset;
+      document.getElementById('tip-title').textContent = t.tipTitle;
+      document.getElementById('tip-body').textContent = t.tipBody;
+      document.getElementById('footer-note').textContent = t.footerNote;
+      document.getElementById('viewer-back-label').textContent = t.viewerBack;
+      document.getElementById('viewer-ext-label').textContent = t.viewerExt;
+      document.getElementById('viewer-banner-text').textContent = t.viewerBanner;
+      document.getElementById('viewer-loading-text').textContent = t.viewerLoading;
+      document.getElementById('viewer-loading-sub').textContent = t.viewerLoadingSub;
+      document.getElementById('modal-services-heading').textContent = t.modalServicesHeading;
+      document.getElementById('modal-url-label').textContent = t.modalUrlLabel;
+      document.getElementById('modal-open-label').textContent = t.modalOpenLabel;
+      document.getElementById('modal-copy-label').textContent = t.modalCopyLabel;
+      document.getElementById('modal-delete-label').textContent = t.modalDeleteLabel;
+      document.getElementById('add-modal-title').textContent = t.addModalTitle;
+      document.getElementById('label-name-te').textContent = t.labelNameTe;
+      document.getElementById('label-name-en').textContent = t.labelNameEn;
+      document.getElementById('label-url').textContent = t.labelUrl;
+      document.getElementById('label-cat').textContent = t.labelCat;
+      document.getElementById('label-desc').textContent = t.labelDesc;
+      document.getElementById('add-cancel-btn').textContent = t.cancel;
+      document.getElementById('add-save-btn').textContent = t.save;
+      document.getElementById('officer-modal-title').textContent = t.officerModalTitle;
+      document.getElementById('label-off-role').textContent = t.labelOffRole;
+      document.getElementById('label-off-dept').textContent = t.labelOffDept;
+      document.getElementById('label-off-phone').textContent = t.labelOffPhone;
+      document.getElementById('label-off-email').textContent = t.labelOffEmail;
+      document.getElementById('off-cancel-btn').textContent = t.cancel;
+      document.getElementById('off-save-btn').textContent = t.save;
+
+      // Mode buttons styling
+      const pBtn = document.getElementById('mode-portals-btn');
+      const oBtn = document.getElementById('mode-officers-btn');
+      if (state.mode === 'portals') {
+        pBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-teal-900 shadow-sm';
+        oBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-teal-50 hover:bg-white/15';
+      } else {
+        oBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-teal-900 shadow-sm';
+        pBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-teal-50 hover:bg-white/15';
+      }
+
+      // Populate modal selects
+      const catSel = document.getElementById('input-cat');
+      const prevCat = catSel.value;
+      catSel.innerHTML = CATEGORIES.map((c) =>
+        `<option value="${c.id}">${escapeHtml(state.lang === 'te' ? c.te : c.en)}</option>`
+      ).join('');
+      if (prevCat) catSel.value = prevCat;
+
+      const deptSel = document.getElementById('off-dept');
+      const prevDept = deptSel.value;
+      deptSel.innerHTML = OFFICER_DEPTS.map((d) =>
+        `<option value="${d.id}">${escapeHtml(state.lang === 'te' ? d.te : d.en)}</option>`
+      ).join('');
+      if (prevDept) deptSel.value = prevDept;
+    }
+
+    function renderTabs() {
+      const t = UI_TEXT[state.lang];
+      const container = document.getElementById('category-tabs');
+      let tabItems = [];
+      let activeId = 'all';
+
+      if (state.mode === 'portals') {
+        activeId = state.activeCat;
+        const all = getAllPortals();
+        tabItems = [
+          { id: 'all', label: t.allTab, icon: 'layout-grid', count: all.length },
+          { id: 'fav', label: t.favTab, icon: 'star', count: all.filter((p) => state.favs.has(p.id)).length },
+          ...CATEGORIES.map((c) => ({
+            id: c.id,
+            label: state.lang === 'te' ? c.te : c.en,
+            icon: c.icon,
+            count: all.filter((p) => p.cat === c.id).length
+          }))
+        ];
+      } else {
+        activeId = state.activeOfficerDept;
+        const all = getAllOfficers();
+        tabItems = [
+          { id: 'all', label: t.allTab, icon: 'layout-grid', count: all.length },
+          ...OFFICER_DEPTS.map((d) => ({
+            id: d.id,
+            label: state.lang === 'te' ? d.te : d.en,
+            icon: d.icon,
+            count: all.filter((o) => o.dept === d.id).length
+          }))
+        ];
+      }
+
+      container.innerHTML = tabItems.map((tab) => {
+        const active = activeId === tab.id;
+        const cls = active
+          ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
+          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        const badgeCls = active
+          ? 'bg-white/20 text-white'
+          : 'bg-white text-slate-500 border border-slate-200';
+        return `
+          <button
+            type="button"
+            data-tab="${tab.id}"
+            class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition ${cls}"
+          >
+            <i data-lucide="${tab.icon}" class="w-3.5 h-3.5"></i>
+            <span>${escapeHtml(tab.label)}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[11px] font-en leading-none ${badgeCls}">${tab.count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderContent() {
+      const t = UI_TEXT[state.lang];
+      const pGrid = document.getElementById('portal-grid');
+      const oGrid = document.getElementById('officers-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+      const chipEl = document.getElementById('active-filter-chip');
+      const clearBtn = document.getElementById('clear-search-btn');
+      clearBtn.classList.toggle('hidden', !state.search);
+
+      if (state.mode === 'portals') {
+        pGrid.classList.remove('hidden');
+        pGrid.classList.add('grid');
+        oGrid.classList.add('hidden');
+        oGrid.classList.remove('grid');
+
+        const all = getAllPortals();
+        const list = getFilteredPortals();
+        countEl.textContent = t.resultsPortals(list.length, all.length);
+        const hasFilter = state.activeCat !== 'all' || state.search.trim().length > 0;
+        chipEl.classList.toggle('hidden', !hasFilter);
+        chipEl.classList.toggle('flex', hasFilter);
+
+        if (list.length === 0) {
+          pGrid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        function renderPortalCard(p) {
+          const cat = getCategory(p.cat);
+          const isFav = state.favs.has(p.id);
+          const title = state.lang === 'te' ? p.te : p.en;
+          const subTitle = state.lang === 'te' ? p.en : p.te;
+          const desc = state.lang === 'te' ? p.descTe : p.descEn;
+          const host = getShortHost(p.url);
+          return `
+            <article class="card-hover bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl ${cat.iconBg} flex items-center justify-center shrink-0">
+                      <i data-lucide="${escapeHtml(p.icon || cat.icon)}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug truncate">${escapeHtml(title)}</h3>
+                      <p class="text-[11px] text-slate-500 font-en truncate">${escapeHtml(subTitle)}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-fav="${escapeHtml(p.id)}"
+                    class="fav-btn p-1.5 rounded-lg transition shrink-0 ${isFav ? 'text-amber-500 bg-amber-50 hover:bg-amber-100' : 'text-slate-300 hover:text-amber-500 hover:bg-slate-50'}"
+                    aria-label="Toggle favorite"
+                  >
+                    <i data-lucide="star" class="w-4 h-4 ${isFav ? 'fill-amber-400' : ''}"></i>
+                  </button>
+                </div>
+
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full border ${cat.badgeClass}">
+                    ${escapeHtml(state.lang === 'te' ? cat.te : cat.en)}
+                  </span>
+                  ${p.isCustom ? `<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">${escapeHtml(t.customBadge)}</span>` : ''}
+                  ${p.helpline ? `<span class="text-[10.5px] font-en font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">☎ ${escapeHtml(p.helpline)}</span>` : ''}
+                </div>
+
+                <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                  ${escapeHtml(desc)}
+                </p>
+                <p class="mt-1.5 text-[11px] font-en text-slate-400 truncate">${escapeHtml(host)}</p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+                <a
+                  href="${escapeHtml(p.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition"
+                >
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>${escapeHtml(t.openBtn)}</span>
+                </a>
+                <button
+                  type="button"
+                  data-copy="${escapeHtml(p.url)}"
+                  class="copy-btn inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium transition"
+                  title="${escapeHtml(t.copyBtn)}"
+                >
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+                <button
+                  type="button"
+                  data-info="${escapeHtml(p.id)}"
+                  class="info-btn inline-flex items-center justify-center px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium transition"
+                  title="${escapeHtml(t.infoBtn)}"
+                >
+                  <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </article>
+          `;
+        }
+
+        if (state.activeCat === 'all' && !state.search.trim()) {
+          pGrid.className = 'space-y-6';
+          pGrid.innerHTML = CATEGORIES.map((cat) => {
+            const deptItems = list.filter((p) => p.cat === cat.id);
+            if (deptItems.length === 0) return '';
+            const deptLabel = state.lang === 'te' ? cat.te : cat.en;
+            const contactsBtnText = t.deptContactsBtn || (state.lang === 'te' ? 'ఈ శాఖ కాంటాక్ట్స్' : 'Dept Contacts');
+            return `
+              <section class="bg-white/70 rounded-3xl border border-slate-200/80 p-3.5 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-slate-200/70">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl ${cat.iconBg} flex items-center justify-center shrink-0">
+                      <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(deptLabel)}</h2>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-en font-semibold bg-slate-100 text-slate-600">${deptItems.length}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-jump-dept="${escapeHtml(cat.officerDept || 'depts')}"
+                    class="jump-dept-btn inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 rounded-full transition"
+                  >
+                    <i data-lucide="phone-call" class="w-3 h-3"></i>
+                    <span>${escapeHtml(contactsBtnText)}</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${deptItems.map(renderPortalCard).join('')}
+                </div>
+              </section>
+            `;
+          }).join('');
+        } else {
+          pGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+          pGrid.innerHTML = list.map(renderPortalCard).join('');
+        }
+      } else {
+        // Officers Contacts View
+        pGrid.classList.add('hidden');
+        pGrid.classList.remove('grid');
+        oGrid.classList.remove('hidden');
+        oGrid.classList.add('grid');
+
+        const all = getAllOfficers();
+        const list = getFilteredOfficers();
+        countEl.textContent = t.resultsOfficers(list.length, all.length);
+        const hasFilter = state.activeOfficerDept !== 'all' || state.search.trim().length > 0;
+        chipEl.classList.toggle('hidden', !hasFilter);
+        chipEl.classList.toggle('flex', hasFilter);
+
+        if (list.length === 0) {
+          oGrid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        oGrid.innerHTML = list.map((o) => {
+          const dept = getOfficerDept(o.dept);
+          const roleTitle = state.lang === 'te' ? o.roleTe : o.roleEn;
+          const roleSub = state.lang === 'te' ? o.roleEn : o.roleTe;
+          return `
+            <article class="card-hover bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl ${dept.iconBg} flex items-center justify-center shrink-0">
+                      <i data-lucide="${dept.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(roleTitle)}</h3>
+                      <p class="text-[11px] text-slate-500 truncate">${escapeHtml(roleSub)}</p>
+                    </div>
+                  </div>
+                  ${o.isCustom ? `
+                    <button type="button" data-del-off="${escapeHtml(o.id)}" class="del-off-btn p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 shrink-0" title="${escapeHtml(t.deleteLabel)}">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  ` : ''}
+                </div>
+
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full border ${dept.badgeClass}">
+                    ${escapeHtml(state.lang === 'te' ? dept.te : dept.en)}
+                  </span>
+                  ${o.isCustom ? `<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">${escapeHtml(t.customBadge)}</span>` : ''}
+                </div>
+
+                <div class="mt-3 space-y-2 text-xs sm:text-sm">
+                  ${o.phone ? `
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
+                      <span class="font-en font-semibold text-slate-800 truncate">📞 ${escapeHtml(o.phone)}</span>
+                      <button type="button" data-copy="${escapeHtml(o.phone)}" class="copy-btn text-slate-400 hover:text-teal-700 p-1 shrink-0" title="${escapeHtml(t.copyBtn)}">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  ` : ''}
+                  ${o.email ? `
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
+                      <span class="font-en text-xs text-teal-800 truncate">✉ ${escapeHtml(o.email)}</span>
+                      <button type="button" data-copy="${escapeHtml(o.email)}" class="copy-btn text-slate-400 hover:text-teal-700 p-1 shrink-0" title="${escapeHtml(t.copyBtn)}">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+                ${o.phone ? `
+                  <a href="tel:${escapeHtml(o.phone)}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                    <span>${escapeHtml(t.callBtn)}</span>
+                  </a>
+                ` : ''}
+                ${o.email ? `
+                  <a href="mailto:${escapeHtml(o.email)}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-semibold transition">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>${escapeHtml(t.mailBtn)}</span>
+                  </a>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function openDetailModal(portalId) {
+      const p = getAllPortals().find((item) => item.id === portalId);
+      if (!p) return;
+      state.selectedPortalId = portalId;
+      const t = UI_TEXT[state.lang];
+      const cat = getCategory(p.cat);
+      const modal = document.getElementById('detail-modal');
+
+      const iconWrap = document.getElementById('modal-icon-wrap');
+      iconWrap.className = `w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${cat.iconBg}`;
+      iconWrap.innerHTML = `<i data-lucide="${escapeHtml(p.icon || cat.icon)}" class="w-5 h-5"></i>`;
+
+      const badge = document.getElementById('modal-cat-badge');
+      badge.className = `inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full border mb-1 ${cat.badgeClass}`;
+      badge.textContent = state.lang === 'te' ? cat.te : cat.en;
+
+      document.getElementById('modal-title').textContent = state.lang === 'te' ? p.te : p.en;
+      document.getElementById('modal-desc').textContent = state.lang === 'te' ? p.descTe : p.descEn;
+
+      const services = state.lang === 'te' ? (p.servicesTe || []) : (p.servicesEn || []);
+      document.getElementById('modal-services-list').innerHTML = (services.length ? services : [state.lang === 'te' ? 'అధికారిక ఆన్‌లైన్ సేవలు' : 'Official online portal services'])
+        .map((s) => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-600 shrink-0 mt-0.5"></i><span>${escapeHtml(s)}</span></li>`)
+        .join('');
+
+      const helpRow = document.getElementById('modal-helpline-row');
+      if (p.helpline) {
+        helpRow.classList.remove('hidden');
+        document.getElementById('modal-helpline-text').textContent = `${t.helplinePrefix}${p.helpline}`;
+      } else {
+        helpRow.classList.add('hidden');
+      }
+
+      document.getElementById('modal-url').textContent = p.url;
+      document.getElementById('modal-delete-btn').classList.toggle('hidden', !p.isCustom);
+
+      modal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      state.selectedPortalId = null;
+    }
+
+    function openAddModal() {
+      document.getElementById('add-form-error').classList.add('hidden');
+      document.getElementById('add-site-form').reset();
+      document.getElementById('add-modal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('add-modal').classList.add('hidden');
+    }
+
+    function openAddOfficerModal() {
+      document.getElementById('off-form-error').classList.add('hidden');
+      document.getElementById('add-officer-form').reset();
+      document.getElementById('add-officer-modal').classList.remove('hidden');
+    }
+
+    function closeAddOfficerModal() {
+      document.getElementById('add-officer-modal').classList.add('hidden');
+    }
+
+    function render() {
+      renderStaticText();
+      renderTabs();
+      renderContent();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event Bindings
+    document.getElementById('state-select').addEventListener('change', (e) => {
+      state.selectedState = e.target.value;
+      safeSet(STORAGE_KEYS.selectedState, state.selectedState);
+      state.activeCat = 'all';
+      state.activeOfficerDept = 'all';
+      render();
+      const st = getSelectedStateObj();
+      showToast(state.lang === 'te' ? `${st.en} సేవలు చూపుతున్నాం` : `Showing ${st.en} services`);
+    });
+
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      safeSet(STORAGE_KEYS.lang, state.lang);
+      render();
+    });
+
+    document.getElementById('mode-portals-btn').addEventListener('click', () => {
+      state.mode = 'portals';
+      render();
+    });
+
+    document.getElementById('mode-officers-btn').addEventListener('click', () => {
+      state.mode = 'officers';
+      render();
+    });
+
+    document.getElementById('primary-add-btn').addEventListener('click', () => {
+      if (state.mode === 'portals') openAddModal();
+      else openAddOfficerModal();
+    });
+
+    document.getElementById('manamitra-quick-btn').addEventListener('click', () => {
+      const mm = DEFAULT_PORTALS.find((p) => p.id === 'manamitra');
+      if (mm) openInAppViewer(mm);
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderContent();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('clear-search-btn').addEventListener('click', () => {
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      renderContent();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function resetAllFilters() {
+      if (state.mode === 'portals') state.activeCat = 'all';
+      else state.activeOfficerDept = 'all';
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      render();
+    }
+
+    document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+    document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+    document.getElementById('category-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      if (state.mode === 'portals') state.activeCat = btn.dataset.tab;
+      else state.activeOfficerDept = btn.dataset.tab;
+      render();
+    });
+
+    document.getElementById('portal-grid').addEventListener('click', (e) => {
+      const openBtn = e.target.closest('.open-btn');
+      if (openBtn) {
+        const portal = getAllPortals().find((p) => p.id === openBtn.dataset.open);
+        openInAppViewer(portal);
+        return;
+      }
+      const favBtn = e.target.closest('.fav-btn');
+      if (favBtn) {
+        toggleFav(favBtn.dataset.fav);
+        return;
+      }
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy);
+        return;
+      }
+      const infoBtn = e.target.closest('.info-btn');
+      if (infoBtn) {
+        openDetailModal(infoBtn.dataset.info);
+        return;
+      }
+      const jumpBtn = e.target.closest('.jump-dept-btn');
+      if (jumpBtn) {
+        state.mode = 'officers';
+        state.activeOfficerDept = jumpBtn.dataset.jumpDept || 'all';
+        state.search = '';
+        document.getElementById('search-input').value = '';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('officers-grid').addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy);
+        return;
+      }
+      const delBtn = e.target.closest('.del-off-btn');
+      if (delBtn) {
+        state.customOfficers = state.customOfficers.filter((o) => o.id !== delBtn.dataset.delOff);
+        safeSet(STORAGE_KEYS.customOfficers, state.customOfficers);
+        showToast(UI_TEXT[state.lang].officerDeletedToast);
+        render();
+      }
+    });
+
+    // In-App Viewer controls
+    document.getElementById('viewer-back-btn').addEventListener('click', closeInAppViewer);
+    document.getElementById('viewer-reload-btn').addEventListener('click', () => {
+      if (!state.viewerUrl) return;
+      document.getElementById('viewer-loading').classList.remove('hidden');
+      const iframe = document.getElementById('viewer-iframe');
+      iframe.src = 'about:blank';
+      setTimeout(() => { iframe.src = state.viewerUrl; }, 40);
+      if (viewerLoadTimeout) clearTimeout(viewerLoadTimeout);
+      viewerLoadTimeout = setTimeout(() => {
+        document.getElementById('viewer-loading').classList.add('hidden');
+      }, 3500);
+    });
+    document.getElementById('viewer-copy-btn').addEventListener('click', () => {
+      if (state.viewerUrl) copyText(state.viewerUrl);
+    });
+    document.getElementById('viewer-banner-close').addEventListener('click', () => {
+      document.getElementById('viewer-banner').classList.add('hidden');
+    });
+
+    // Detail Modal Events
+    document.getElementById('modal-close-btn').addEventListener('click', closeDetailModal);
+    document.getElementById('detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+    });
+    document.getElementById('modal-copy-btn').addEventListener('click', () => {
+      const url = document.getElementById('modal-url').textContent;
+      if (url) copyText(url);
+    });
+    document.getElementById('modal-open-btn').addEventListener('click', () => {
+      const portal = getAllPortals().find((p) => p.id === state.selectedPortalId);
+      closeDetailModal();
+      if (portal) openInAppViewer(portal);
+    });
+    document.getElementById('modal-delete-btn').addEventListener('click', () => {
+      if (!state.selectedPortalId) return;
+      state.customPortals = state.customPortals.filter((p) => p.id !== state.selectedPortalId);
+      state.favs.delete(state.selectedPortalId);
+      safeSet(STORAGE_KEYS.custom, state.customPortals);
+      safeSet(STORAGE_KEYS.favs, [...state.favs]);
+      closeDetailModal();
+      showToast(UI_TEXT[state.lang].siteDeletedToast);
+      render();
+    });
+
+    // Add Site Modal Events
+    document.getElementById('add-modal-close-btn').addEventListener('click', closeAddModal);
+    document.getElementById('add-cancel-btn').addEventListener('click', closeAddModal);
+    document.getElementById('add-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'add-modal') closeAddModal();
+    });
+
+    document.getElementById('add-site-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameTe = document.getElementById('input-name-te').value.trim();
+      const nameEn = document.getElementById('input-name-en').value.trim() || nameTe;
+      const url = document.getElementById('input-url').value.trim();
+      const cat = document.getElementById('input-cat').value;
+      const desc = document.getElementById('input-desc').value.trim();
+      const errEl = document.getElementById('add-form-error');
+
+      if (!/^https?:\/\/.+/i.test(url)) {
+        errEl.textContent = UI_TEXT[state.lang].urlError;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const newPortal = {
+        id: 'custom_' + Date.now(),
+        cat,
+        icon: 'globe',
+        te: nameTe,
+        en: nameEn,
+        url,
+        descTe: desc || 'మీరు స్వయంగా జోడించిన వెబ్‌సైట్.',
+        descEn: desc || 'Custom website added by you.',
+        servicesTe: ['యాప్ లోపల తెరవండి'],
+        servicesEn: ['Open inside app'],
+        stateCode: state.selectedState,
+        isCustom: true
+      };
+
+      state.customPortals.unshift(newPortal);
+      safeSet(STORAGE_KEYS.custom, state.customPortals);
+      closeAddModal();
+      showToast(UI_TEXT[state.lang].siteAddedToast);
+      state.mode = 'portals';
+      state.activeCat = 'all';
+      render();
+    });
+
+    // Add Officer Modal Events
+    document.getElementById('officer-modal-close-btn').addEventListener('click', closeAddOfficerModal);
+    document.getElementById('off-cancel-btn').addEventListener('click', closeAddOfficerModal);
+    document.getElementById('add-officer-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'add-officer-modal') closeAddOfficerModal();
+    });
+
+    document.getElementById('add-officer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = document.getElementById('off-role').value.trim();
+      const dept = document.getElementById('off-dept').value;
+      const phone = document.getElementById('off-phone').value.trim();
+      const email = document.getElementById('off-email').value.trim();
+      const errEl = document.getElementById('off-form-error');
+
+      if (!phone && !email) {
+        errEl.textContent = UI_TEXT[state.lang].officerError;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const newOfficer = {
+        id: 'off_custom_' + Date.now(),
+        dept,
+        roleTe: role,
+        roleEn: role,
+        stateCode: state.selectedState,
+        phone,
+        email,
+        isCustom: true
+      };
+
+      state.customOfficers.unshift(newOfficer);
+      safeSet(STORAGE_KEYS.customOfficers, state.customOfficers);
+      closeAddOfficerModal();
+      showToast(UI_TEXT[state.lang].officerAddedToast);
+      state.mode = 'officers';
+      state.activeOfficerDept = 'all';
+      render();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('inapp-viewer').classList.contains('hidden')) closeInAppViewer();
+        closeDetailModal();
+        closeAddModal();
+        closeAddOfficerModal();
+      }
+    });
+
+    // Initial Render
+    render();
+  </script>
+</body>
+</html>
