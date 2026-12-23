@@ -1,0 +1,175 @@
+package `in`.indiagovt.serviceshub
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.view.View
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.CookieManager
+import android.webkit.WebViewClient
+import android.widget.ProgressBar
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var webView: WebView
+    private lateinit var progressBar: ProgressBar
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        webView = findViewById(R.id.webView)
+        progressBar = findViewById(R.id.progressBar)
+
+        val settings = webView.settings
+        settings.javaScriptEnabled = true
+        settings.domStorageEnabled = true
+        settings.databaseEnabled = true
+        settings.loadWithOverviewMode = true
+        settings.useWideViewPort = true
+        settings.builtInZoomControls = true
+        settings.displayZoomControls = false
+        settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+        settings.setSupportMultipleWindows(false)
+        settings.allowFileAccess = true
+        settings.loadsImagesAutomatically = true
+        settings.javaScriptCanOpenWindowsAutomatically = true
+
+        // Enable cookies for Indian govt portals, APSRTC, IRCTC & MeeBhoomi
+        val cookieManager = CookieManager.getInstance()
+        cookieManager.setAcceptCookie(true)
+        cookieManager.setAcceptThirdPartyCookies(webView, true)
+
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                if (newProgress < 100) {
+                    progressBar.visibility = View.VISIBLE
+                    progressBar.progress = newProgress
+                } else {
+                    progressBar.visibility = View.GONE
+                }
+            }
+        }
+
+        val mobileUserAgent = settings.userAgentString
+        var preferDesktopView = true
+        val desktopUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+
+        fun applyViewModeForUrl(url: String) {
+            if (url.startsWith("file://")) {
+                settings.userAgentString = mobileUserAgent
+                settings.useWideViewPort = true
+                settings.loadWithOverviewMode = true
+            } else {
+                // Force Desktop View when enabled (default ON) for all external websites
+                settings.userAgentString = if (preferDesktopView) desktopUserAgent else mobileUserAgent
+                settings.useWideViewPort = true
+                settings.loadWithOverviewMode = true
+                settings.builtInZoomControls = true
+                settings.displayZoomControls = false
+            }
+        }
+
+        webView.webViewClient = object : WebViewClient() {
+            override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+                if (url != null) applyViewModeForUrl(url)
+                super.onPageStarted(view, url, favicon)
+            }
+
+            override fun shouldOverrideUrlLoading(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): Boolean {
+                val url = request?.url?.toString() ?: return false
+                // Open phone calls, emails, and WhatsApp in their native apps
+                if (url.startsWith("tel:") || url.startsWith("mailto:") || url.startsWith("https://wa.me/")) {
+                    return try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        true
+                    } catch (e: Exception) {
+                        false
+                    }
+                }
+                // Open all HTTP/HTTPS websites inside the app in Desktop View!
+                applyViewModeForUrl(url)
+                view?.loadUrl(url)
+                return true
+            }
+        }
+
+        webView.addJavascriptInterface(object {
+            @android.webkit.JavascriptInterface
+            fun setDesktopMode(enabled: Boolean) {
+                preferDesktopView = enabled
+                runOnUiThread {
+                    val currentUrl = webView.url ?: return@runOnUiThread
+                    if (!currentUrl.startsWith("file://")) {
+                        settings.userAgentString = if (enabled) desktopUserAgent else mobileUserAgent
+                        settings.useWideViewPort = true
+                        settings.loadWithOverviewMode = true
+                        webView.reload()
+                    }
+                }
+            }
+
+            @android.webkit.JavascriptInterface
+            fun openInAppWebView(url: String) {
+                runOnUiThread {
+                    applyViewModeForUrl(url)
+                    webView.loadUrl(url)
+                }
+            }
+
+            @android.webkit.JavascriptInterface
+            fun openInExternalBrowser(url: String) {
+                runOnUiThread {
+                    try {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        startActivity(intent)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+            }
+        }, "AndroidBridge")
+
+        // Load our bundled India & AP Govt Services Hub
+        webView.loadUrl("file:///android_asset/index.html")
+
+        // Smart Back Button:
+        // 1) If viewing an external website, go back in WebView history (or return to hub home).
+        // 2) If inside the hub app, let JS close modals/viewer or return to Websites tab before exiting.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val curUrl = webView.url ?: ""
+                if (curUrl.isNotEmpty() && !curUrl.startsWith("file://")) {
+                    if (webView.canGoBack()) {
+                        webView.goBack()
+                    } else {
+                        applyViewModeForUrl("file:///android_asset/index.html")
+                        webView.loadUrl("file:///android_asset/index.html")
+                    }
+                    return
+                }
+                webView.evaluateJavascript(
+                    "(function(){ return window.handleAppBack ? window.handleAppBack() : false; })()"
+                ) { result ->
+                    if (result != "true") {
+                        if (webView.canGoBack()) {
+                            webView.goBack()
+                        } else {
+                            finish()
+                        }
+                    }
+                }
+            }
+        })
+    }
+}
