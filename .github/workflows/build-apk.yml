@@ -175,14 +175,14 @@ class MainActivity : AppCompatActivity() {
                         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
                             lm.getCurrentLocation(provider, null, mainExecutor) { loc ->
                                 if (loc != null) {
-                                    webView.evaluateJavascript("window.__onNativeGps && window.__onNativeGps(\${loc.latitude}, ${loc.longitude},${loc.accuracy})", null)
+                                    webView.evaluateJavascript("window.__onNativeGps && window.__onNativeGps(${loc.latitude}, ${loc.longitude}, ${loc.accuracy})", null)
                                 }
                             }
                         } else {
                             @Suppress("DEPRECATION")
                             lm.requestSingleUpdate(provider, object : android.location.LocationListener {
                                 override fun onLocationChanged(loc: android.location.Location) {
-                                    webView.evaluateJavascript("window.__onNativeGps && window.__onNativeGps(\${loc.latitude}, ${loc.longitude},${loc.accuracy})", null)
+                                    webView.evaluateJavascript("window.__onNativeGps && window.__onNativeGps(${loc.latitude}, ${loc.longitude}, ${loc.accuracy})", null)
                                 }
                             }, mainLooper)
                         }
@@ -268,4 +268,11 @@ class MainActivity : AppCompatActivity() {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode
+        if (requestCode == 1001) {
+            val granted = grantResults.any { it == PackageManager.PERMISSION_GRANTED }
+            pendingGeoCallback?.invoke(pendingGeoOrigin, granted, false)
+            pendingGeoCallback = null
+            pendingGeoOrigin = null
+        }
+    }
+}
