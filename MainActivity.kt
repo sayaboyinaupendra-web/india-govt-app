@@ -7,7 +7,12 @@ import android.os.Bundle
 import android.view.View
 import android.Manifest
 import android.content.pm.PackageManager
+import android.app.Activity
+import android.speech.RecognizerIntent
 import android.webkit.GeolocationPermissions
+import android.webkit.PermissionRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import org.json.JSONObject
 import android.webkit.WebChromeClient
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -26,6 +31,24 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
     private var pendingGeoOrigin: String? = null
     private var pendingGeoCallback: GeolocationPermissions.Callback? = null
+    private var pendingAudioPermissionRequest: PermissionRequest? = null
+
+    private val voiceInputLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val matches = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            val spoken = matches?.firstOrNull()?.trim().orEmpty()
+            if (spoken.isNotEmpty()) {
+                val quoted = JSONObject.quote(spoken)
+                webView.evaluateJavascript("window.__onNativeVoiceResult && window.__onNativeVoiceResult($quoted)", null)
+            } else {
+                webView.evaluateJavascript("window.__onNativeVoiceError && window.__onNativeVoiceError('empty')", null)
+            }
+        } else {
+            webView.evaluateJavascript("window.__onNativeVoiceError && window.__onNativeVoiceError('cancelled')", null)
+        }
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,6 +101,28 @@ class MainActivity : AppCompatActivity() {
                     callback?.invoke(origin, true, false)
                 }
             }
+            override fun onPermissionRequest(request: PermissionRequest?) {
+                if (request == null) return
+                val wantsAudio = request.resources.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)
+                if (wantsAudio) {
+                    val hasMic = ContextCompat.checkSelfPermission(
+                        this@MainActivity, Manifest.permission.RECORD_AUDIO
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (hasMic) {
+                        request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+                    } else {
+                        pendingAudioPermissionRequest = request
+                        ActivityCompat.requestPermissions(
+                            this@MainActivity,
+                            arrayOf(Manifest.permission.RECORD_AUDIO),
+                            1002
+                        )
+                    }
+                } else {
+                    request.deny()
+                }
+            }
+
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 if (newProgress < 100) {
                     progressBar.visibility = View.VISIBLE
@@ -225,6 +270,25 @@ class MainActivity : AppCompatActivity() {
             }
 
             @android.webkit.JavascriptInterface
+            fun startVoiceInput(lang: String) {
+                runOnUiThread {
+                    try {
+                        val safeLang = if (lang.isNullOrBlank()) "te-IN" else lang
+                        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                            putExtra(RecognizerIntent.EXTRA_LANGUAGE, safeLang)
+                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, safeLang)
+                            putExtra(RecognizerIntent.EXTRA_PROMPT, "తెలుగు / English లో మాట్లాడండి...")
+                        }
+                        voiceInputLauncher.launch(intent)
+                    } catch (e: Exception) {
+                        val msg = JSONObject.quote(e.message ?: "Voice unavailable")
+                        webView.evaluateJavascript("window.__onNativeVoiceError && window.__onNativeVoiceError($msg)", null)
+                    }
+                }
+            }
+
+            @android.webkit.JavascriptInterface
             fun openInExternalBrowser(url: String) {
                 runOnUiThread {
                     try {
@@ -281,6 +345,14 @@ class MainActivity : AppCompatActivity() {
             pendingGeoCallback?.invoke(pendingGeoOrigin, granted, false)
             pendingGeoCallback = null
             pendingGeoOrigin = null
+        } else if (requestCode == 1002) {
+            val granted = grantResults.any { it == PackageManager.PERMISSION_GRANTED }
+            if (granted) {
+                pendingAudioPermissionRequest?.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+            } else {
+                pendingAudioPermissionRequest?.deny()
+            }
+            pendingAudioPermissionRequest = null
         }
     }
 }

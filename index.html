@@ -12234,34 +12234,96 @@
       window.addEventListener('online', () => updateStatusUI());
       window.addEventListener('offline', () => updateStatusUI());
 
-      // Voice input (Mic)
+      // Voice input (Mic): Native AndroidBridge first, then Web Speech API fallback
+      function getPreferredVoiceLang() {
+        const langSel = document.getElementById('lang-select');
+        const uiLang = langSel ? langSel.value : 'te';
+        if (uiLang === 'en') return 'en-IN';
+        if (uiLang === 'hi') return 'hi-IN';
+        if (uiLang === 'ta') return 'ta-IN';
+        if (uiLang === 'kn') return 'kn-IN';
+        if (uiLang === 'ml') return 'ml-IN';
+        return 'te-IN';
+      }
+
+      window.__onNativeVoiceResult = function (spokenText) {
+        if (micBtn) micBtn.textContent = '🎙️';
+        const clean = String(spokenText || '').trim();
+        if (clean) {
+          sendQuestion(clean);
+        }
+      };
+
+      window.__onNativeVoiceError = function (errCode) {
+        if (micBtn) micBtn.textContent = '🎙️';
+        if (errCode && errCode !== 'cancelled') {
+          updateStatusUI('⚠️ వాయిస్ వినిపించలేదు — మరలా ప్రయత్నించండి లేదా టైప్ చేయండి', 'bg-amber-300');
+        }
+      };
+
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SR && micBtn) {
+      if (micBtn) {
         let rec = null;
         micBtn.addEventListener('click', () => {
-          try {
-            if (rec) { rec.stop(); rec = null; micBtn.textContent = '🎙️'; return; }
-            rec = new SR();
-            const langSel = document.getElementById('lang-select');
-            const uiLang = langSel ? langSel.value : 'te';
-            rec.lang = uiLang === 'en' ? 'en-IN' : (uiLang === 'hi' ? 'hi-IN' : 'te-IN');
-            rec.interimResults = false;
-            rec.maxAlternatives = 1;
+          const voiceLang = getPreferredVoiceLang();
+          // 1) Native Android APK Voice Bridge (most reliable in WebView!)
+          if (window.AndroidBridge && typeof window.AndroidBridge.startVoiceInput === 'function') {
             micBtn.textContent = '🔴';
-            rec.onresult = (ev) => {
-              const spoken = ev.results?.[0]?.[0]?.transcript || '';
-              if (spoken) sendQuestion(spoken);
-            };
-            rec.onerror = () => { micBtn.textContent = '🎙️'; rec = null; };
-            rec.onend = () => { micBtn.textContent = '🎙️'; rec = null; };
-            rec.start();
-          } catch (_) {
-            micBtn.textContent = '🎙️';
-            rec = null;
+            try {
+              window.AndroidBridge.startVoiceInput(voiceLang);
+            } catch (_) {
+              micBtn.textContent = '🎙️';
+              updateStatusUI('⚠️ ఫోన్ వాయిస్ అందుబాటులో లేదు — కీబోర్డ్ మైక్ వాడండి', 'bg-amber-300');
+            }
+            return;
           }
+          // 2) Web Speech API (Chrome / Desktop browser)
+          if (SR) {
+            try {
+              if (rec) { rec.stop(); rec = null; micBtn.textContent = '🎙️'; return; }
+              rec = new SR();
+              rec.lang = voiceLang;
+              rec.interimResults = false;
+              rec.maxAlternatives = 1;
+              micBtn.textContent = '🔴';
+              updateStatusUI('🎙️ మాట్లాడండి (' + voiceLang + ')...', 'bg-rose-400');
+              rec.onresult = (ev) => {
+                const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+                if (spoken) sendQuestion(spoken);
+              };
+              rec.onerror = (ev) => {
+                micBtn.textContent = '🎙️';
+                rec = null;
+                const reason = ev && ev.error ? ev.error : '';
+                if (reason === 'not-allowed' || reason === 'service-not-allowed') {
+                  updateStatusUI('⚠️ మైక్ Permission ఇవ్వండి (Site Settings → Microphone)', 'bg-amber-300');
+                } else {
+                  updateStatusUI('⚠️ వాయిస్ వినిపించలేదు — మరలా ప్రయత్నించండి', 'bg-amber-300');
+                }
+              };
+              rec.onend = () => {
+                micBtn.textContent = '🎙️';
+                rec = null;
+                updateStatusUI();
+              };
+              rec.start();
+            } catch (_) {
+              micBtn.textContent = '🎙️';
+              rec = null;
+              updateStatusUI('⚠️ ఈ బ్రౌజర్‌లో మైక్ సపోర్ట్ లేదు — కీబోర్డ్ మైక్ వాడండి', 'bg-amber-300');
+            }
+            return;
+          }
+          // 3) Neither supported (e.g. older APK without bridge or file:// view)
+          updateStatusUI('⚠️ కీబోర్డ్‌లోని 🎙️ మైక్ వాడి తెలుగులో మాట్లాడండి!', 'bg-amber-300');
+          input.focus();
+          appendMessage({
+            role: 'model',
+            text: '🎙️ మీ ప్రస్తుత యాప్/బ్రౌజర్ వెర్షన్‌లో ఇన్-యాప్ మైక్ సపోర్ట్ లేదు. వెంటనే మాట్లాడటానికి **రెండు సులభ మార్గాలు**:\n• **కొత్త APK బిల్డ్ చేయండి**: ఇప్పుడు నేను ఇచ్చిన కొత్త `APGovtServicesHub_Android_Project.zip` లో నేటివ్ Android వాయిస్ బ్రిడ్జ్ (`startVoiceInput`) యాడ్ చేశాను.\n• **వెంటనే వాడటానికి**: టైపింగ్ బాక్స్ మీద నొక్కి, మీ ఫోన్ కీబోర్డ్ (Gboard) లో ఉన్న **🎙️ మైక్ బటన్** నొక్కి తెలుగులో మాట్లాడండి!',
+            online: false,
+            grounded: false
+          }, false, false);
         });
-      } else if (micBtn) {
-        micBtn.classList.add('opacity-50');
       }
 
       updateStatusUI();
