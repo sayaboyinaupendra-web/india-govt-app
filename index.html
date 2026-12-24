@@ -12124,7 +12124,14 @@
           clearTimeout(tid);
 
           if (!res.ok) {
-            throw new Error('HTTP ' + res.status);
+            let errDetail = 'HTTP ' + res.status;
+            try {
+              const ed = await res.json();
+              if (ed && (ed.detail || ed.error)) {
+                errDetail = 'HTTP ' + res.status + (ed.status ? ' (Gemini ' + ed.status + ')' : '') + ': ' + String(ed.detail || ed.error).slice(0, 180);
+              }
+            } catch (_) {}
+            throw new Error(errDetail);
           }
           const data = await res.json();
           hideTyping();
