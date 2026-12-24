@@ -789,6 +789,15 @@
           class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white text-slate-900 placeholder-slate-400 shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-300 text-sm sm:text-base"
           placeholder="వెబ్‌సైట్ పేరు లేదా సేవ కోసం వెతకండి (ఉదా: మీభూమి, PGRS, APSRTC, IRCTC)..."
         />
+          <button
+            id="voice-search-btn"
+            type="button"
+            title="Voice Search"
+            aria-label="Voice Search"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer"
+          >
+            <i data-lucide="mic" class="w-4 h-4"></i>
+          </button>
         <button
           id="clear-search-btn"
           type="button"
@@ -860,6 +869,9 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+    <!-- Home Dashboard: 1-Tap Quick Services Grid (Shown ONLY on Home / Websites tab) -->
+    <section id="quick-home-grid" class="mb-5 rounded-3xl bg-white/95 border border-slate-200/80 shadow-md p-3.5 sm:p-4"></section>
     <!-- Status Bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <p id="results-count" class="text-xs sm:text-sm text-slate-600 font-medium"></p>
@@ -2707,6 +2719,265 @@
         descEn: 'Official citizen suggestions portal for the Swarna Andhra @2047 vision plan.',
         servicesTe: ['పౌర సూచనల నమోదు', 'అభివృద్ధి విజన్ అభిప్రాయాలు'],
         servicesEn: ['Submit Citizen Suggestions', 'Vision Plan Feedback']
+      },
+      {
+        id: 'pan_utiitsl',
+        cat: 'emergency_id',
+        scope: 'central',
+        icon: 'credit-card',
+        te: 'UTIITSL పాన్ కార్డ్ సేవలు (Apply / Correction)',
+        en: 'UTIITSL PAN Card Services (Apply / Correction / Track)',
+        url: 'https://www.pan.utiitsl.com/',
+        helpline: '033-40802999',
+        descTe: 'కొత్త పాన్ కార్డ్ దరఖాస్తు, పేరు/పుట్టిన తేదీ సవరణలు, చిరునామా eKYC అప్‌డేట్, ఆధార్-పాన్ లింక్ & స్టేటస్ ట్రాకింగ్ కోసం అధికారిక UTIITSL పోర్టల్ (సోమ–ఆది 9AM–8PM).',
+        descEn: 'Official UTIITSL portal to apply for a new PAN card, request corrections, update address via Aadhaar eKYC, track status, and link Aadhaar with PAN.',
+        servicesTe: ['కొత్త పాన్ దరఖాస్తు (Form 49A / IT Rules 2026)', 'పాన్ కార్డ్ సవరణలు (Change/Correction)', 'ఆధార్ eKYC చిరునామా అప్‌డేట్', 'పాన్ స్టేటస్ ట్రాక్ & ఆధార్ లింక్'],
+        servicesEn: ['New PAN Application', 'PAN Change / Correction', 'Free Address Update (eKYC)', 'Track PAN & Aadhaar Link Status']
+      },
+      {
+        id: 'pan_utiitsl_epan',
+        cat: 'emergency_id',
+        scope: 'central',
+        icon: 'download',
+        te: 'UTIITSL e-PAN కార్డ్ డౌన్‌లోడ్',
+        en: 'UTIITSL e-PAN Card Download',
+        url: 'https://www.pan.utiitsl.com/PAN_ONLINE/ePANCardHome',
+        helpline: '033-40802999',
+        descTe: 'UTIITSL ద్వారా జారీ చేసిన పాన్ కార్డ్ e-PAN PDF ను నేరుగా రిజిస్టర్డ్ ఇమెయిల్‌కు OTP ధృవీకరణతో పొందండి (30 రోజుల తర్వాత ₹8.26).',
+        descEn: 'Download your electronic PAN (e-PAN) issued via UTIITSL with email OTP verification (₹8.26 after 30 days of issuance).',
+        servicesTe: ['e-PAN PDF డౌన్‌లోడ్', 'ఇమెయిల్ OTP ధృవీకరణ'],
+        servicesEn: ['Download e-PAN PDF', 'Email OTP Verification']
+      },
+      {
+        id: 'pan_utiitsl_reprint',
+        cat: 'emergency_id',
+        scope: 'central',
+        icon: 'printer',
+        te: 'UTIITSL పాన్ కార్డ్ రీప్రింట్',
+        en: 'UTIITSL PAN Card Reprint',
+        url: 'https://www.pan.utiitsl.com/reprint.html',
+        helpline: '033-40802999',
+        descTe: 'పాన్ వివరాలలో మార్పులు లేకుండా ఫిజికల్ పాన్ కార్డ్ పోయినట్లయితే ₹50 ఫీజుతో రీప్రింట్ ఆర్డర్ చేయడానికి అధికారిక సైట్.',
+        descEn: 'Order a reprint of your existing physical PAN card to your Indian address (₹50 inclusive of taxes) with no data changes.',
+        servicesTe: ['ఫిజికల్ పాన్ కార్డ్ రీప్రింట్ (₹50)'],
+        servicesEn: ['Reprint Physical PAN Card (₹50)']
+      },
+      {
+        id: 'pan_protean_epan',
+        cat: 'emergency_id',
+        scope: 'central',
+        icon: 'file-down',
+        te: 'Protean (NSDL) e-PAN డౌన్‌లోడ్',
+        en: 'Protean (NSDL) e-PAN Download',
+        url: 'https://onlineservices.proteantech.in/paam/requestAndDownloadEPAN.html',
+        helpline: '020-27218080',
+        descTe: 'Protean (పాత NSDL) ద్వారా జారీ అయిన పాన్ కార్డ్ e-PAN కాపీని పాన్/ఆధార్ లేదా అక్నాలెడ్జ్‌మెంట్ నంబర్‌తో డౌన్‌లోడ్ చేసుకోండి (7AM–11PM).',
+        descEn: 'Official Protean (formerly NSDL) portal to request and download your e-PAN using PAN/Aadhaar or acknowledgement number (Helpdesk: 020-27218080, 7 AM–11 PM).',
+        servicesTe: ['Protean / NSDL e-PAN డౌన్‌లోడ్', 'అక్నాలెడ్జ్‌మెంట్ నంబర్‌తో e-PAN'],
+        servicesEn: ['Protean / NSDL e-PAN Download', 'Download by Acknowledgement No.']
+      },
+      {
+        id: 'pan_incometax_info',
+        cat: 'emergency_id',
+        scope: 'central',
+        icon: 'landmark',
+        te: 'ఆదాయపు పన్ను శాఖ — పాన్ సమాచారం',
+        en: 'Income Tax Department — PAN Portal',
+        url: 'https://www.incometaxindia.gov.in/pan',
+        descTe: 'భారత ఆదాయపు పన్ను శాఖ అధికారిక పాన్ కార్డ్ మార్గదర్శకాలు, ఫారమ్‌లు మరియు అధీకృత పాన్ సేవా కేంద్రాల వివరాలు.',
+        descEn: 'Official Income Tax Department page for PAN rules, application guidelines, and authorized PAN service providers.',
+        servicesTe: ['పాన్ అధికారిక మార్గదర్శకాలు', 'అధీకృత సేవా కేంద్రాల వివరాలు'],
+        servicesEn: ['Official PAN Guidelines', 'Authorized Service Providers']
+      },
+      {
+        id: 'rbi_cms',
+        cat: 'finance_courts',
+        scope: 'central',
+        icon: 'shield-alert',
+        te: 'RBI CMS — బ్యాంక్ / UPI / NBFC ఫిర్యాదుల పోర్టల్',
+        en: 'RBI CMS — Bank, UPI & NBFC Complaint Portal',
+        url: 'https://cms.rbi.org.in',
+        helpline: '14448',
+        descTe: 'బ్యాంకులు, UPI/వాలెట్లు, క్రెడిట్ కార్డ్‌లు, NBFCల సేవా లోపాలపై రిజర్వ్ బ్యాంక్ ఇంటిగ్రేటెడ్ అంబుడ్స్‌మన్ (RB-IOS 2026) కింద ఉచితంగా ఆన్‌లైన్ ఫిర్యాదు & ట్రాకింగ్ (ఇమెయిల్: crpc@rbi.org.in).',
+        descEn: 'Official RBI Complaint Management System (CMS) to file & track free complaints against banks, UPI/wallets, credit cards, and NBFCs under the Integrated Ombudsman Scheme, 2026. Toll-free: 14448 | Email: crpc@rbi.org.in.',
+        servicesTe: ['ఆన్‌లైన్ బ్యాంక్ / NBFC ఫిర్యాదు', 'ఫిర్యాదు స్టేటస్ ట్రాకింగ్', 'అంబుడ్స్‌మన్ అప్పీల్'],
+        servicesEn: ['Lodge Bank / NBFC Complaint', 'Track Complaint Status', 'Ombudsman Appeal']
+      },
+      {
+        id: 'rbi_ombudsman_faq',
+        cat: 'finance_courts',
+        scope: 'central',
+        icon: 'help-circle',
+        te: 'RBI ఇంటిగ్రేటెడ్ అంబుడ్స్‌మన్ స్కీమ్ 2026 — FAQs',
+        en: 'RBI Integrated Ombudsman Scheme 2026 — FAQs',
+        url: 'https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3407',
+        helpline: '14448',
+        descTe: 'RBI అంబుడ్స్‌మన్ ఫిర్యాదు అర్హతలు, ఉచిత ప్రక్రియ, 14448 IVRS (24x7) & 14440 మోసాల అవగాహన నంబర్ వివరాలు.',
+        descEn: 'Official RBI FAQs explaining eligibility, free complaint filing via CMS/email/post, 24x7 IVRS on 14448, and Chandigarh CRPC postal address.',
+        servicesTe: ['ఫిర్యాదు విధానం & అర్హతలు', '14448 IVRS & 14440 మోసాల సమాచారం'],
+        servicesEn: ['Complaint Procedure & Eligibility', '14448 IVRS & 14440 Info']
+      },
+      {
+        id: 'ncfe_fin_helplines',
+        cat: 'finance_courts',
+        scope: 'central',
+        icon: 'phone-call',
+        te: 'RBI, SEBI, IRDAI & PFRDA టోల్-ఫ్రీ హెల్ప్‌లైన్లు',
+        en: 'RBI, SEBI, IRDAI & PFRDA Financial Helplines',
+        url: 'https://ncfe.org.in/toll-free-numbers/',
+        helpline: '14448',
+        descTe: 'RBI (14448 / 14440), SEBI స్టాక్ మార్కెట్ (1800-266-7575), IRDAI బీమా ఫిర్యాదులు (155255), మరియు NPS/APY (1800-110-708 / 1800-110-069) అధికారిక హెల్ప్‌లైన్ నంబర్లు.',
+        descEn: 'Official NCFE directory of toll-free financial grievance helplines: RBI (14448 / 14440), SEBI (1800-266-7575), IRDAI (155255), NPS (1800-110-708), and APY (1800-110-069).',
+        servicesTe: ['RBI బ్యాంక్ ఫిర్యాదులు: 14448', 'SEBI మార్కెట్: 1800-266-7575', 'IRDAI బీమా: 155255', 'NPS / APY హెల్ప్‌లైన్'],
+        servicesEn: ['RBI Complaints: 14448', 'SEBI Market: 1800-266-7575', 'IRDAI Insurance: 155255', 'NPS / APY Helpline']
+      },
+      {
+        id: 'nch_consumer',
+        cat: 'meeseva',
+        scope: 'central',
+        icon: 'scale',
+        te: 'జాతీయ వినియోగదారుల హెల్ప్‌లైన్ (NCH 1915)',
+        en: 'National Consumer Helpline (NCH 2.0 — 1915)',
+        url: 'https://consumerhelpline.gov.in/',
+        helpline: '1915',
+        descTe: 'ఆన్‌లైన్ షాపింగ్ మోసాలు, నాణ్యత లేని వస్తువులు, రీఫండ్ & సేవా లోపాలపై ఉచితంగా ఫిర్యాదు (కాల్: 1915 / 1800-11-4000, WhatsApp/SMS: 8800001915, 8AM–8PM).',
+        descEn: 'Official Government of India portal to lodge & track consumer complaints for refunds, defective products, and service issues (Call 1915 / 1800-11-4000, WhatsApp/SMS 8800001915).',
+        servicesTe: ['వినియోగదారుల ఫిర్యాదు నమోదు', 'ఫిర్యాదు స్టేటస్ ట్రాకింగ్', 'e-Jagriti & NCDRC లింకులు'],
+        servicesEn: ['Register Consumer Grievance', 'Track Resolution Status', 'e-Jagriti & NCDRC Links']
+      },
+      {
+        id: 'sanchar_saathi',
+        cat: 'police',
+        scope: 'central',
+        icon: 'smartphone',
+        te: 'సంచార్ సాథీ (CEIR ఫోన్ బ్లాక్ & TAFCOP SIM చెక్)',
+        en: 'Sanchar Saathi (CEIR Lost Phone & TAFCOP SIM Check)',
+        url: 'https://sancharsaathi.gov.in/',
+        descTe: 'పోయిన/దొంగిలించిన ఫోన్ బ్లాక్ చేయడం (CEIR), మీ పేరుమీద ఎన్ని SIM కార్డులు ఉన్నాయో తెలుసుకోవడం (TAFCOP), మరియు IMEI అసలు నకిలీ తనిఖీ (SMS: KYM <IMEI> → 14422).',
+        descEn: 'Official DoT portal to block/trace lost or stolen phones (CEIR), check mobile connections registered in your name (TAFCOP), and verify IMEI genuineness.',
+        servicesTe: ['పోయిన ఫోన్ బ్లాక్ (CEIR)', 'నా పేరుపై ఉన్న SIMలు (TAFCOP)', 'IMEI అసలు/నకిలీ తనిఖీ'],
+        servicesEn: ['Block Lost/Stolen Phone (CEIR)', 'Check SIMs in Your Name (TAFCOP)', 'Verify Handset IMEI']
+      },
+      {
+        id: 'sanchar_chakshu',
+        cat: 'police',
+        scope: 'central',
+        icon: 'shield-alert',
+        te: 'చక్షు (Chakshu) — మోసపూరిత కాల్స్ / SMS రిపోర్ట్',
+        en: 'Chakshu — Report Fraud Calls, SMS & WhatsApp',
+        url: 'https://sancharsaathi.gov.in/sfc',
+        helpline: '1930',
+        descTe: 'స్పామ్/మోసపూరిత కాల్స్, SMS, WhatsApp మెసేజ్‌లను 30 రోజుల్లో రిపోర్ట్ చేయండి. డబ్బు పోయినట్లయితే వెంటనే 1930 కు కాల్ చేయండి.',
+        descEn: 'Report suspected fraud calls, SMS, WhatsApp messages, or spam within 30 days on Sanchar Saathi. If money is lost, call 1930 immediately.',
+        servicesTe: ['ఫేక్ కాల్స్/SMS రిపోర్ట్', 'డబ్బు మోసానికి 1930 సైబర్ హెల్ప్‌లైన్'],
+        servicesEn: ['Report Fraud Calls & SMS', 'Spam / UCC Reporting']
+      },
+      {
+        id: 'passport_rti',
+        cat: 'meeseva',
+        scope: 'central',
+        icon: 'file-text',
+        te: 'పాస్‌పోర్ట్ సేవ & RTI సమాచార హక్కు',
+        en: 'Passport Seva & RTI Information',
+        url: 'https://www.passportindia.gov.in/psp/RTI',
+        helpline: '1800-258-1800',
+        descTe: 'పాస్‌పోర్ట్ సేవా జాతీయ కాల్ సెంటర్ (1800-258-1800), CPIO/FAA వివరాలు, మరియు RTI దరఖాస్తు/అప్పీల్ మార్గదర్శకాలు.',
+        descEn: 'Official Passport Seva portal with RTI application procedure, CPIO/FAA lists, and National Call Centre (1800-258-1800).',
+        servicesTe: ['పాస్‌పోర్ట్ కాల్ సెంటర్ 1800-258-1800', 'RTI దరఖాస్తు & అప్పీల్ వివరాలు'],
+        servicesEn: ['Passport Helpline 1800-258-1800', 'RTI Procedure & Status']
+      },
+      {
+        id: 'digilocker_portal',
+        cat: 'emergency_id',
+        scope: 'central',
+        icon: 'folder-lock',
+        te: 'డిజీలాకర్ (DigiLocker) — డిజిటల్ డాక్యుమెంట్లు',
+        en: 'DigiLocker — Digital Document Wallet',
+        url: 'https://www.digilocker.gov.in/',
+        descTe: 'ఆధార్, పాన్ కార్డ్, డ్రైవింగ్ లైసెన్స్, మార్కుల మెమోలు, ఆరోగ్య బీమా వంటి చట్టబద్ధమైన డిజిటల్ డాక్యుమెంట్లను సురక్షితంగా ఒకేచోట సేవ్ & షేర్ చేసుకోండి.',
+        descEn: 'Secure government cloud wallet to fetch, store, and legally share verified digital PAN, Driving License, Class X marksheets, and certificates.',
+        servicesTe: ['పాన్, DL & మార్కుల మెమోలు', 'సురక్షిత డిజిటల్ డాక్యుమెంట్ షేరింగ్'],
+        servicesEn: ['Fetch PAN, DL & Marksheets', 'Verified Document Sharing']
+      },
+      {
+        id: 'epfo_umang',
+        cat: 'welfare_rural',
+        scope: 'central',
+        icon: 'briefcase',
+        te: 'EPFO — PF బ్యాలెన్స్, పాస్‌బుక్ & క్లెయిమ్స్ (UMANG)',
+        en: 'EPFO — PF Balance, Passbook & Claims (UMANG)',
+        url: 'https://web.umang.gov.in/landing/department/epfo.html',
+        descTe: 'PF బ్యాలెన్స్ / పాస్‌బుక్ చూడటం, క్లెయిమ్ చేయడం & స్టేటస్ ట్రాక్, UAN కార్డ్ డౌన్‌లోడ్, EPS-95 పెన్షన్, మరియు ఫిర్యాదుల నమోదు.',
+        descEn: 'View PF passbook & balance, raise/track PF claims, download UAN card, access EPS-95 pension order, and lodge EPFO grievances via UMANG.',
+        servicesTe: ['PF పాస్‌బుక్ & బ్యాలెన్స్', 'క్లెయిమ్ స్టేటస్ ట్రాకింగ్', 'UAN డౌన్‌లోడ్ & ఫిర్యాదులు'],
+        servicesEn: ['View PF Passbook', 'Raise & Track Claim', 'UAN Card & Grievance']
+      },
+      {
+        id: 'eshram_portal',
+        cat: 'welfare_rural',
+        scope: 'central',
+        icon: 'hard-hat',
+        te: 'ఈ-శ్రమ్ (e-Shram) — అసంఘటిత కార్మికుల పోర్టల్',
+        en: 'e-Shram — Unorganised Workers Social Security',
+        url: 'https://eshram.gov.in/indexmain',
+        descTe: 'కూలీలు, డ్రైవర్లు, ప్లాట్‌ఫారమ్ వర్కర్ల e-Shram కార్డ్ నమోదు/అప్‌డేట్, PM-SYM పెన్షన్ (₹3,000/నెల), మరియు NCS ఉద్యోగాల అనుసంధానం.',
+        descEn: 'National database of unorganised & platform workers for e-Shram registration, occupation update, PM-SYM pension, and social security schemes.',
+        servicesTe: ['e-Shram కార్డ్ నమోదు & అప్‌డేట్', 'PM-SYM ₹3,000/నెల పెన్షన్ సమాచారం'],
+        servicesEn: ['Register / Update e-Shram Card', 'PM-SYM Pension & Welfare']
+      },
+      {
+        id: 'pmkisan_portal',
+        cat: 'agriculture',
+        scope: 'central',
+        icon: 'sprout',
+        te: 'PM-KISAN సమ్మాన్ నిధి (రైతు సాయ స్థితి)',
+        en: 'PM-KISAN Samman Nidhi — Status & eKYC',
+        url: 'https://pmkisan.gov.in/',
+        helpline: '155261',
+        descTe: 'PM-KISAN కొత్త రైతు నమోదు, వాయిదాల చెల్లింపు స్టేటస్ (Know Your Status), తప్పనిసరి eKYC మరియు కిసాన్ e-Mitra చాట్‌బాట్ (హెల్ప్‌లైన్: 155261 / 011-24300606).',
+        descEn: 'Official PM-KISAN portal for new farmer registration, Know Your Status (installments), mandatory eKYC, and Kisan e-Mitra chatbot (Helpline: 155261).',
+        servicesTe: ['కొత్త రైతు నమోదు', 'వాయిదాల స్టేటస్ & eKYC'],
+        servicesEn: ['New Farmer Registration', 'Know Your Status & eKYC']
+      },
+      {
+        id: 'kisan_call_center',
+        cat: 'agriculture',
+        scope: 'central',
+        icon: 'phone-call',
+        te: 'కిసాన్ కాల్ సెంటర్ (KCC — 1800-180-1551)',
+        en: 'Kisan Call Centre (KCC — 1800-180-1551)',
+        url: 'https://www.manage.gov.in/kcc/kcc.asp',
+        helpline: '1800-180-1551',
+        descTe: 'పంట సలహాలు, తెగుళ్లు, ఎరువులు మరియు ప్రభుత్వ రైతు పథకాల కోసం 22 భాషల్లో ఉచిత వ్యవసాయ నిపుణుల సహాయం (ప్రతిరోజూ 6AM–10PM).',
+        descEn: 'Free expert farming & scheme advice in 22 local languages from 6:00 AM to 10:00 PM daily across India via toll-free 1800-180-1551.',
+        servicesTe: ['22 భాషల్లో ఉచిత పంట సలహాలు', 'రోజూ 6AM–10PM టోల్-ఫ్రీ'],
+        servicesEn: ['Free Advice in 22 Languages', 'Daily 6 AM–10 PM Toll-Free']
+      },
+      {
+        id: 'nsp_scholarships',
+        cat: 'education',
+        scope: 'central',
+        icon: 'graduation-cap',
+        te: 'నేషనల్ స్కాలర్‌షిప్ పోర్టల్ (NSP)',
+        en: 'National Scholarship Portal (NSP)',
+        url: 'https://scholarships.gov.in/',
+        descTe: 'కేంద్ర & రాష్ట్ర ప్రభుత్వ స్కాలర్‌షిప్‌లకు One Time Registration (OTR), కొత్త/రెన్యూవల్ దరఖాస్తులు & PFMS చెల్లింపు ట్రాకింగ్.',
+        descEn: 'Single portal for Central & State student scholarships: mandatory OTR registration, fresh/renewal applications, and PFMS payment tracking.',
+        servicesTe: ['OTR వన్-టైమ్ రిజిస్ట్రేషన్', 'స్కాలర్‌షిప్ దరఖాస్తు & PFMS ట్రాకింగ్'],
+        servicesEn: ['One Time Registration (OTR)', 'Apply & Track PFMS Payment']
+      },
+      {
+        id: 'ncs_jobs',
+        cat: 'education',
+        scope: 'central',
+        icon: 'award',
+        te: 'నేషనల్ కెరీర్ సర్వీస్ (NCS) — ఉద్యోగాలు & స్కిల్స్',
+        en: 'National Career Service (NCS) — Jobs & Schemes',
+        url: 'https://ncs.gov.in/careerSchemes',
+        descTe: 'విద్యార్థులు & యువతకు ప్రభుత్వ/ప్రైవేట్ ఉద్యోగాలు, PMKVY స్కిల్ ట్రైనింగ్, అప్రెంటిస్‌షిప్ (NATS/NAPS) మరియు విద్యా రుణ సమాచారం.',
+        descEn: 'Official Ministry of Labour portal connecting youth with jobs, PMKVY skill training, apprenticeships (NATS/NAPS), and Vidya Lakshmi loans.',
+        servicesTe: ['ఉద్యోగాలు & కెరీర్ మార్గదర్శనం', 'PMKVY, NATS/NAPS అప్రెంటిస్‌షిప్'],
+        servicesEn: ['Jobs & Career Schemes', 'Apprenticeships & Skill Training']
       }
     ];
 
@@ -2845,7 +3116,7 @@
       { id: 'PY', te: 'పుదుచ్చేరి (UT)', en: 'Puducherry', regUrl: 'https://regnec.py.gov.in/', policeUrl: 'https://police.py.gov.in/', ceoUrl: 'https://ceopuducherry.py.gov.in/', extra: [] }
     ];
 
-    const NATIONAL_SHARED_IDS = new Set([
+    const NATIONAL_SHARED_IDS = new Set(['nch_consumer', 'sanchar_saathi', 'sanchar_chakshu', 'passport_rti', 'digilocker_portal', 'epfo_umang', 'eshram_portal', 'pmkisan_portal', 'kisan_call_center', 'nsp_scholarships', 'ncs_jobs', 'pan_utiitsl', 'pan_utiitsl_epan', 'pan_utiitsl_reprint', 'pan_protean_epan', 'pan_incometax_info', 'rbi_cms', 'rbi_ombudsman_faq', 'ncfe_fin_helplines', 
       'eraktkosh_stock', 'eraktkosh_dir', 'egramswaraj', 'mgnregs',
       'pmkisan', 'vahan', 'irctc', 'digital_police', 'ncrb_police_dir', 'voters_eci', 'eci_main', 'eci_ceo_contacts', 'cybercrime', 'myaadhaar', 'digilocker', 'union_budget_in', 'prs_state_budgets'
     ]);
@@ -3612,6 +3883,7 @@
       }
       panel.classList.remove('hidden');
       const isTe = state.lang === 'te';
+      const it = (window.IAS_UI_I18N && (window.IAS_UI_I18N[state.lang] || window.IAS_UI_I18N.en)) || window.IAS_UI_I18N.en;
       const selId = state.selectedState || 'AP';
       const stObj = getSelectedStateObj();
       const stLabel = stObj ? getStateLabel(stObj) : selId;
@@ -3684,7 +3956,7 @@
               <p class="text-[11px] sm:text-xs text-indigo-100/90 mt-0.5">${escapeHtml((((window.FULL_APP_I18N && (window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en)) || { hrcTitle: 'Human Rights Commission (NHRC & SHRC)', hrcSub: 'State-wise SHRC details & NHRC portals.', iasTitle: 'State IAS, IPS & SI / CI / SHO Directory', iasSub: 'Verified Chief Secretary (IAS), DGP (IPS) & station finder.' })).iasSub)}</p>
             </div>
             <label class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-xl border border-white/20 shrink-0">
-              <span class="text-[11px] font-bold text-amber-200">🗺️ ${isTe ? 'రాష్ట్రం:' : 'State:'}</span>
+              <span class="text-[11px] font-bold text-amber-200 whitespace-nowrap shrink-0">🗺️ ${escapeHtml(it.state)}</span>
               <select id="officers-state-select" class="bg-white text-slate-900 font-bold text-xs rounded-lg px-2 py-1 focus:outline-none cursor-pointer">
                 ${stateOptsHtml}
               </select>
@@ -3696,39 +3968,39 @@
           <div class="rounded-2xl bg-white/10 border border-white/20 p-3.5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs sm:text-sm font-extrabold text-amber-200">
-                👮 ${isTe ? `${escapeHtml(stLabel)} — SI / CI / SHO పేరు, పోస్టింగ్ & అధికారిక నంబర్ సెర్చ్` : `${escapeHtml(stLabel)} — Live SI / CI / SHO & Station Finder`}
+                👮 ${escapeHtml(stLabel)} — ${escapeHtml(it.finder)}
               </div>
               <span class="text-[10px] font-semibold text-indigo-100 bg-black/25 px-2 py-0.5 rounded-full">
-                ${isTe ? 'బదిలీల వల్ల లైవ్ పోర్టల్ లింక్ ద్వారా తాజా వివరాలు' : 'Live official links for current postings'}
+                ${escapeHtml(it.liveNote)}
               </span>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="si-ci-search-input" type="text" value="${escapeHtml(savedQ)}"
-                placeholder="${isTe ? 'జిల్లా, పట్టణం లేదా పోలీస్ స్టేషన్ పేరు టైప్ చేయండి (ఉదా: Nandyal, Kallur, Madurai)' : 'Enter District, Town, or Police Station name...'}"
+                placeholder="${escapeHtml(it.ph)}"
                 class="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-semibold focus:outline-none shadow-sm" />
               <div class="flex flex-wrap gap-2">
                 <button id="si-ci-maps-btn" type="button" class="px-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-sm">
-                  📍 ${isTe ? 'స్టేషన్ & ఫోన్ (Maps)' : 'Station Phone (Maps)'}
+                  📍 ${escapeHtml(it.mapsBtn)}
                 </button>
                 <button id="si-ci-web-btn" type="button" class="px-3 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-xs shadow-sm">
-                  🔎 ${isTe ? 'SI / CI పేరు సెర్చ్' : 'Search SI / CI'}
+                  🔎 ${escapeHtml(it.webBtn)}
                 </button>
                 <a href="${escapeHtml(policeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-sm">
-                  🏛️ ${isTe ? 'అధికారిక పోలీస్ సైట్' : 'Official Police Site'}
+                  🏛️ ${escapeHtml(it.siteBtn)}
                 </a>
               </div>
             </div>
 
             ${districtPresets.length ? `
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] font-bold text-indigo-100">${isTe ? 'జిల్లాలు:' : 'Districts:'}</span>
+                <span class="text-[10px] font-bold text-indigo-100">${escapeHtml(it.dists)}</span>
                 ${districtPresets.map((d) => `<button type="button" data-sici-dist="${escapeHtml(d.name)}" class="sici-dist-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 hover:bg-amber-400 hover:text-slate-950 text-white border border-white/25 transition">${escapeHtml(d.name)}</button>`).join('')}
               </div>
             ` : ''}
 
             <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-white/15">
-              <span class="text-[10px] font-bold text-rose-200">${isTe ? 'అత్యవసర ప్రభుత్వ నంబర్లు:' : 'Official Helplines:'}</span>
+              <span class="text-[10px] font-bold text-rose-200">${escapeHtml(it.helplines)}</span>
               <a href="tel:112" class="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">112 ERSS</a>
               <a href="tel:100" class="px-2 py-0.5 rounded-lg bg-blue-600 text-white text-[11px] font-extrabold">100 Police</a>
               <a href="tel:181" class="px-2 py-0.5 rounded-lg bg-pink-600 text-white text-[11px] font-extrabold">181 Women</a>
@@ -4431,6 +4703,36 @@
       }
     });
 
+
+    window.HRC_UI_I18N = {
+      en: { state:'State:', openSite:'Open Official Site', fileHrc:'File Complaint (HRCNet)', directions:'Directions', dirBtn:'NHRC State Directory', fileOnline:'File Online (HRCNet)', women:'Women Rights Helpline', child:'Childline', cyber:'Cyber Crime Helpline', police:'Emergency Police', nhrcTf:'NHRC Toll-Free', nhrcMob:'NHRC After-Hours Mobile', nhrcHeading:'National Human Rights Commission (NHRC) & Official Portals', open:'Open', covered:'Covered via NHRC India (National Human Rights Commission)', coveredDesc:'Human rights complaints for this State/UT can be filed directly through the NHRC India & HRCNet online portals below.', statLabel:'NHRC + 36 States/UTs' },
+      te: { state:'రాష్ట్రం:', openSite:'అధికారిక సైట్ ఓపెన్', fileHrc:'ఫిర్యాదు (HRCNet)', directions:'మ్యాప్‌లో చూడండి', dirBtn:'NHRC రాష్ట్ర కమిషన్ల జాబితా', fileOnline:'ఆన్‌లైన్ ఫిర్యాదు (HRCNet)', women:'మహిళా హక్కుల హెల్ప్‌లైన్', child:'చైల్డ్‌లైన్', cyber:'సైబర్ క్రైమ్ హెల్ప్‌లైన్', police:'అత్యవసర పోలీస్', nhrcTf:'NHRC టోల్-ఫ్రీ', nhrcMob:'NHRC ఆఫ్టర్-అవర్స్ నంబర్', nhrcHeading:'జాతీయ మానవ హక్కుల కమిషన్ (NHRC) & అన్ని అధికారిక సైట్లు', open:'ఓపెన్', covered:'జాతీయ మానవ హక్కుల కమిషన్ (NHRC) ద్వారా ఫిర్యాదులు', coveredDesc:'ఈ రాష్ట్రం/కేంద్రపాలిత ప్రాంతానికి సంబంధించిన ఫిర్యాదులను నేరుగా NHRC / HRCNet ఆన్‌లైన్ పోర్టల్ ద్వారా నమోదు చేయవచ్చు.', statLabel:'NHRC + 36 రాష్ట్రాలు/UTలు' },
+      hi: { state:'राज्य:', openSite:'आधिकारिक साइट खोलें', fileHrc:'शिकायत दर्ज करें (HRCNet)', directions:'दिशा-निर्देश', dirBtn:'NHRC राज्य आयोग सूची', fileOnline:'ऑनलाइन शिकायत (HRCNet)', women:'महिला हेल्पलाइन', child:'चाइल्डलाइन', cyber:'साइबर क्राइम हेल्पलाइन', police:'आपातकालीन पुलिस', nhrcTf:'NHRC टोल-फ्री', nhrcMob:'NHRC आपातकालीन मोबाइल', nhrcHeading:'राष्ट्रीय मानवाधिकार आयोग (NHRC) व आधिकारिक पोर्टल', open:'खोलें', covered:'NHRC इंडिया (राष्ट्रीय मानवाधिकार आयोग) के अंतर्गत', coveredDesc:'इस राज्य/केंद्र शासित प्रदेश की मानवाधिकार शिकायतें सीधे नीचे दिए गए NHRC / HRCNet पोर्टल पर दर्ज करें।', statLabel:'NHRC + 36 राज्य/UT' },
+      ta: { state:'மாநிலம்:', openSite:'அதிகாரப்பூர்வ தளம்', fileHrc:'புகார் (HRCNet)', directions:'வழிகள்', dirBtn:'NHRC மாநில பட்டியல்', fileOnline:'ஆன்லைன் புகார் (HRCNet)', women:'மகளிர் உதவி எண்', child:'சைல்ட்லைன்', cyber:'சைபர் கிரைம்', police:'அவசர காவல்', nhrcTf:'NHRC கட்டணமில்லா', nhrcMob:'NHRC அவசர எண்', nhrcHeading:'தேசிய மனித உரிமைகள் ஆணையம் (NHRC) & தளங்கள்', open:'திற', covered:'NHRC இந்தியா மூலம் புகார்கள்', coveredDesc:'இந்த மாநிலம்/UTக்கான புகார்களை கீழே உள்ள NHRC / HRCNet தளங்களில் பதிவு செய்யலாம்.', statLabel:'NHRC + 36 மாநிலங்கள்/UT' },
+      kn: { state:'ರಾಜ್ಯ:', openSite:'ಅಧಿಕೃತ ಸೈಟ್ ತೆರೆಯಿರಿ', fileHrc:'ದೂರು (HRCNet)', directions:'ಮಾರ್ಗ', dirBtn:'NHRC ರಾಜ್ಯ ಪಟ್ಟಿ', fileOnline:'ಆನ್‌ಲೈನ್ ದೂರು (HRCNet)', women:'ಮಹಿಳಾ ಸಹಾಯವಾಣಿ', child:'ಚೈಲ್ಡ್‌ಲೈನ್', cyber:'ಸೈಬರ್ ಕ್ರೈಮ್', police:'ತುರ್ತು ಪೊಲೀಸ್', nhrcTf:'NHRC ಟೋಲ್-ಫ್ರೀ', nhrcMob:'NHRC ತುರ್ತು ಮೊಬೈಲ್', nhrcHeading:'ರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ಆಯೋಗ (NHRC) & ಪೋರ್ಟಲ್‌ಗಳು', open:'ತೆರೆಯಿರಿ', covered:'NHRC ಇಂಡಿಯಾ ಅಡಿಯಲ್ಲಿ ದೂರುಗಳು', coveredDesc:'ಈ ರಾಜ್ಯ/UTಗೆ ದೂರುಗಳನ್ನು ಕೆಳಗಿನ NHRC / HRCNet ಪೋರ್ಟಲ್‌ಗಳಲ್ಲಿ ಸಲ್ಲಿಸಬಹುದು.', statLabel:'NHRC + 36 ರಾಜ್ಯಗಳು/UT' },
+      ml: { state:'സംസ്ഥാനം:', openSite:'ഔദ്യോഗിക സൈറ്റ്', fileHrc:'പരാതി (HRCNet)', directions:'വഴി', dirBtn:'NHRC സംസ്ഥാന പട്ടിക', fileOnline:'ഓൺലൈൻ പരാതി (HRCNet)', women:'വനിതാ ഹെൽപ്പ്‌ലൈൻ', child:'ചൈൽഡ്‌ലൈൻ', cyber:'സൈബർ ക്രൈം', police:'അടിയന്തര പോലീസ്', nhrcTf:'NHRC ടോൾ-ഫ്രീ', nhrcMob:'NHRC അടിയന്തര നമ്പർ', nhrcHeading:'ദേശീയ മനുഷ്യാവകാശ കമ്മീഷൻ (NHRC) & പോർട്ടലുകൾ', open:'തുറക്കുക', covered:'NHRC ഇന്ത്യ വഴി പരാതികൾ', coveredDesc:'ഈ സംസ്ഥാനം/UT-നുള്ള പരാതികൾ താഴെയുള്ള NHRC / HRCNet പോർട്ടലുകളിൽ നൽകാം.', statLabel:'NHRC + 36 സംസ്ഥാനങ്ങൾ/UT' },
+      mr: { state:'राज्य:', openSite:'अधिकृत साइट उघडा', fileHrc:'तक्रार (HRCNet)', directions:'दिशा', dirBtn:'NHRC राज्य यादी', fileOnline:'ऑनलाइन तक्रार (HRCNet)', women:'महिला हेल्पलाइन', child:'चाइल्डलाइन', cyber:'सायबर क्राइम', police:'आपत्कालीन पोलीस', nhrcTf:'NHRC टोल-फ्री', nhrcMob:'NHRC आपत्कालीन मोबाइल', nhrcHeading:'राष्ट्रीय मानवाधिकार आयोग (NHRC) व पोर्टल', open:'उघडा', covered:'NHRC इंडिया अंतर्गत तक्रारी', coveredDesc:'या राज्य/UT च्या तक्रारी खालील NHRC / HRCNet पोर्टलवर नोंदवा.', statLabel:'NHRC + 36 राज्ये/UT' },
+      bn: { state:'রাজ্য:', openSite:'অফিসিয়াল সাইট', fileHrc:'অভিযোগ (HRCNet)', directions:'দিকনির্দেশ', dirBtn:'NHRC রাজ্য তালিকা', fileOnline:'অনলাইন অভিযোগ (HRCNet)', women:'মহিলা হেল্পলাইন', child:'চাইল্ডলাইন', cyber:'সাইবার ক্রাইম', police:'জরুরি পুলিশ', nhrcTf:'NHRC টোল-ফ্রি', nhrcMob:'NHRC জরুরি নম্বর', nhrcHeading:'জাতীয় মানবাধিকার কমিশন (NHRC) ও পোর্টাল', open:'খুলুন', covered:'NHRC ইন্ডিয়ার অধীনে অভিযোগ', coveredDesc:'এই রাজ্য/UT-এর অভিযোগ নিচের NHRC / HRCNet পোর্টালে জমা দিন।', statLabel:'NHRC + 36 রাজ্য/UT' },
+      gu: { state:'રાજ્ય:', openSite:'અધિકૃત સાઇટ', fileHrc:'ફરિયાદ (HRCNet)', directions:'દિશા', dirBtn:'NHRC રાજ્ય યાદી', fileOnline:'ઓનલાઇન ફરિયાદ (HRCNet)', women:'મહિલા હેલ્પલાઇન', child:'ચાઇલ્ડલાઇન', cyber:'સાયબર ક્રાઇમ', police:'કટોકટી પોલીસ', nhrcTf:'NHRC ટોલ-ફ્રી', nhrcMob:'NHRC કટોકટી નંબર', nhrcHeading:'રાષ્ટ્રીય માનવાધિકાર આયોગ (NHRC) અને પોર્ટલ', open:'ખોલો', covered:'NHRC ઇન્ડિયા હેઠળ ફરિયાદો', coveredDesc:'આ રાજ્ય/UTની ફરિયાદો નીચેના NHRC / HRCNet પોર્ટલ પર નોંધાવો.', statLabel:'NHRC + 36 રાજ્યો/UT' },
+      pa: { state:'ਰਾਜ:', openSite:'ਅਧਿਕਾਰਤ ਸਾਈਟ', fileHrc:'ਸ਼ਿਕਾਇਤ (HRCNet)', directions:'ਦਿਸ਼ਾ', dirBtn:'NHRC ਰਾਜ ਸੂਚੀ', fileOnline:'ਆਨਲਾਈਨ ਸ਼ਿਕਾਇਤ (HRCNet)', women:'ਮਹਿਲਾ ਹੈਲਪਲਾਈਨ', child:'ਚਾਈਲਡਲਾਈਨ', cyber:'ਸਾਈਬਰ ਕ੍ਰਾਈਮ', police:'ਐਮਰਜੈਂਸੀ ਪੁਲਿਸ', nhrcTf:'NHRC ਟੋਲ-ਫ੍ਰੀ', nhrcMob:'NHRC ਐਮਰਜੈਂਸੀ ਨੰਬਰ', nhrcHeading:'ਰਾਸ਼ਟਰੀ ਮਨੁੱਖੀ ਅਧਿਕਾਰ ਕਮਿਸ਼ਨ (NHRC) ਪੋਰਟਲ', open:'ਖੋਲ੍ਹੋ', covered:'NHRC ਇੰਡੀਆ ਅਧੀਨ ਸ਼ਿਕਾਇਤਾਂ', coveredDesc:'ਇਸ ਰਾਜ/UT ਦੀਆਂ ਸ਼ਿਕਾਇਤਾਂ ਹੇਠਾਂ NHRC / HRCNet ਪੋਰਟਲ ਤੇ ਦਰਜ ਕਰੋ।', statLabel:'NHRC + 36 ਰਾਜ/UT' },
+      or: { state:'ରାଜ୍ୟ:', openSite:'ଅଧିକୃତ ସାଇଟ୍', fileHrc:'ଅଭିଯୋଗ (HRCNet)', directions:'ଦିଗ', dirBtn:'NHRC ରାଜ୍ୟ ତାଲିକା', fileOnline:'ଅନଲାଇନ୍ ଅଭିଯୋଗ (HRCNet)', women:'ମହିଳା ହେଲ୍ପଲାଇନ୍', child:'ଚାଇଲ୍ଡଲାଇନ୍', cyber:'ସାଇବର କ୍ରାଇମ୍', police:'ଜରୁରୀ ପୋଲିସ୍', nhrcTf:'NHRC ଟୋଲ୍-ଫ୍ରି', nhrcMob:'NHRC ଜରୁରୀ ନମ୍ବର', nhrcHeading:'ଜାତୀୟ ମାନବାଧିକାର କମିଶନ (NHRC) ପୋର୍ଟାଲ୍', open:'ଖୋଲନ୍ତୁ', covered:'NHRC ଇଣ୍ଡିଆ ଅଧୀନରେ ଅଭିଯୋଗ', coveredDesc:'ଏହି ରାଜ୍ୟ/UT ଅଭିଯୋଗ ନିମ୍ନରେ NHRC / HRCNet ପୋର୍ଟାଲରେ ଦାଖଲ କରନ୍ତୁ।', statLabel:'NHRC + 36 ରାଜ୍ୟ/UT' },
+      ur: { state:'ریاست:', openSite:'سرکاری سائٹ', fileHrc:'شکایت (HRCNet)', directions:'راستہ', dirBtn:'NHRC ریاستی فہرست', fileOnline:'آن لائن شکایت (HRCNet)', women:'خواتین ہیلپ لائن', child:'چائلڈ لائن', cyber:'سائبر کرائم', police:'ہنگامی پولیس', nhrcTf:'NHRC ٹول فری', nhrcMob:'NHRC ہنگامی نمبر', nhrcHeading:'قومی انسانی حقوق کمیشن (NHRC) اور پورٹلز', open:'کھولیں', covered:'NHRC انڈیا کے تحت شکایات', coveredDesc:'اس ریاست/UT کی شکایات نیچے NHRC / HRCNet پورٹل پر درج کریں۔', statLabel:'NHRC + 36 ریاستیں/UT' }
+    };
+    window.IAS_UI_I18N = {
+      en: { state:'State:', finder:'Live SI / CI / SHO & Station Finder', liveNote:'Live official links for current postings', ph:'Enter District, Town, or Police Station name...', mapsBtn:'Station Phone (Maps)', webBtn:'Search SI / CI', siteBtn:'Official Police Site', dists:'Districts:', helplines:'Official Helplines:' },
+      te: { state:'రాష్ట్రం:', finder:'SI / CI / SHO పేరు, పోస్టింగ్ & అధికారిక నంబర్ సెర్చ్', liveNote:'బదిలీల వల్ల లైవ్ పోర్టల్ లింక్ ద్వారా తాజా వివరాలు', ph:'జిల్లా, పట్టణం లేదా పోలీస్ స్టేషన్ పేరు టైప్ చేయండి (ఉదా: Nandyal, Kallur)', mapsBtn:'స్టేషన్ & ఫోన్ (Maps)', webBtn:'SI / CI పేరు సెర్చ్', siteBtn:'అధికారిక పోలీస్ సైట్', dists:'జిల్లాలు:', helplines:'అత్యవసర ప్రభుత్వ నంబర్లు:' },
+      hi: { state:'राज्य:', finder:'लाइव SI / CI / SHO व थाना खोज', liveNote:'वर्तमान पोस्टिंग के लिए आधिकारिक लाइव लिंक', ph:'जिला, शहर या पुलिस स्टेशन का नाम दर्ज करें...', mapsBtn:'थाना फोन (Maps)', webBtn:'SI / CI खोजें', siteBtn:'आधिकारिक पुलिस साइट', dists:'जिले:', helplines:'आधिकारिक हेल्पलाइन:' },
+      ta: { state:'மாநிலம்:', finder:'SI / CI / SHO & காவல் நிலைய தேடல்', liveNote:'தற்போதைய பணியிடங்களுக்கு நேரடி இணைப்பு', ph:'மாவட்டம், நகரம் அல்லது காவல் நிலைய பெயர்...', mapsBtn:'நிலைய தொலைபேசி (Maps)', webBtn:'SI / CI தேடு', siteBtn:'காவல்துறை தளம்', dists:'மாவட்டங்கள்:', helplines:'அவசர எண்கள்:' },
+      kn: { state:'ರಾಜ್ಯ:', finder:'SI / CI / SHO ಮತ್ತು ಠಾಣೆ ಹುಡುಕಾಟ', liveNote:'ಪ್ರಸ್ತುತ ಹುದ್ದೆಗಳಿಗೆ ಲೈವ್ ಲಿಂಕ್', ph:'ಜಿಲ್ಲೆ, ಪಟ್ಟಣ ಅಥವಾ ಪೊಲೀಸ್ ಠಾಣೆ ಹೆಸರು...', mapsBtn:'ಠಾಣೆ ಫೋನ್ (Maps)', webBtn:'SI / CI ಹುಡುಕಿ', siteBtn:'ಪೊಲೀಸ್ ಸೈಟ್', dists:'ಜಿಲ್ಲೆಗಳು:', helplines:'ಸಹಾಯವಾಣಿಗಳು:' },
+      ml: { state:'സംസ്ഥാനം:', finder:'SI / CI / SHO & സ്റ്റേഷൻ ഫൈൻഡർ', liveNote:'നിലവിലെ പോസ്റ്റിംഗുകൾക്കുള്ള ലൈവ് ലിങ്ക്', ph:'ജില്ല, പട്ടണം അല്ലെങ്കിൽ പോലീസ് സ്റ്റേഷൻ...', mapsBtn:'സ്റ്റേഷൻ ഫോൺ (Maps)', webBtn:'SI / CI തിരയുക', siteBtn:'പോലീസ് സൈറ്റ്', dists:'ജില്ലകൾ:', helplines:'ഹെൽപ്പ്‌ലൈനുകൾ:' },
+      mr: { state:'राज्य:', finder:'लाइव्ह SI / CI / SHO व पोलीस ठाणे शोध', liveNote:'सध्याच्या पोस्टिंगसाठी अधिकृत लिंक', ph:'जिल्हा, शहर किंवा पोलीस ठाण्याचे नाव...', mapsBtn:'ठाणे फोन (Maps)', webBtn:'SI / CI शोधा', siteBtn:'पोलीस साइट', dists:'जिल्हे:', helplines:'हेल्पलाइन:' },
+      bn: { state:'রাজ্য:', finder:'লাইভ SI / CI / SHO ও থানা খুঁজুন', liveNote:'বর্তমান পোস্টিংয়ের অফিসিয়াল লিঙ্ক', ph:'জেলা, শহর বা থানার নাম লিখুন...', mapsBtn:'থানা ফোন (Maps)', webBtn:'SI / CI খুঁজুন', siteBtn:'পুলিশ সাইট', dists:'জেলা:', helplines:'হেল্পলাইন:' },
+      gu: { state:'રાજ્ય:', finder:'લાઇવ SI / CI / SHO અને પોલીસ સ્ટેશન શોધ', liveNote:'હાલની પોસ્ટિંગ માટે અધિકૃત લિંક', ph:'જિલ્લો, શહેર કે પોલીસ સ્ટેશનનું નામ...', mapsBtn:'સ્ટેશન ફોન (Maps)', webBtn:'SI / CI શોધો', siteBtn:'પોલીસ સાઇટ', dists:'જિલ્લાઓ:', helplines:'હેલ્પલાઇન:' },
+      pa: { state:'ਰਾਜ:', finder:'ਲਾਈਵ SI / CI / SHO ਅਤੇ ਥਾਣਾ ਖੋਜ', liveNote:'ਮੌਜੂਦਾ ਪੋਸਟਿੰਗ ਲਈ ਅਧਿਕਾਰਤ ਲਿੰਕ', ph:'ਜ਼ਿਲ੍ਹਾ, ਸ਼ਹਿਰ ਜਾਂ ਥਾਣੇ ਦਾ ਨਾਮ...', mapsBtn:'ਥਾਣਾ ਫ਼ੋਨ (Maps)', webBtn:'SI / CI ਖੋਜੋ', siteBtn:'ਪੁਲਿਸ ਸਾਈਟ', dists:'ਜ਼ਿਲ੍ਹੇ:', helplines:'ਹੈਲਪਲਾਈਨ:' },
+      or: { state:'ରାଜ୍ୟ:', finder:'ଲାଇଭ୍ SI / CI / SHO ଏବଂ ଥାନା ସନ୍ଧାନ', liveNote:'ବର୍ତ୍ତମାନ ପୋଷ୍ଟିଂ ପାଇଁ ଅଫିସିଆଲ୍ ଲିଙ୍କ୍', ph:'ଜିଲ୍ଲା, ସହର କିମ୍ବା ଥାନା ନାମ...', mapsBtn:'ଥାନା ଫୋନ୍ (Maps)', webBtn:'SI / CI ଖୋଜନ୍ତୁ', siteBtn:'ପୋଲିସ୍ ସାଇଟ୍', dists:'ଜିଲ୍ଲା:', helplines:'ହେଲ୍ପଲାଇନ୍:' },
+      ur: { state:'ریاست:', finder:'لائیو SI / CI / SHO اور تھانہ تلاش', liveNote:'موجودہ تعیناتی کے لیے سرکاری لنک', ph:'ضلع، شہر یا پولیس اسٹیشن کا نام...', mapsBtn:'تھانہ فون (Maps)', webBtn:'SI / CI تلاش کریں', siteBtn:'پولیس سائٹ', dists:'اضلاع:', helplines:'ہیلپ لائن:' }
+    };
+
     window.applyUnifiedLanguagePack = function() {
       const lang = (typeof state !== 'undefined' && state.lang) || 'te';
       const pack = window.FULL_APP_I18N[lang] || window.FULL_APP_I18N.en;
@@ -4446,9 +4748,15 @@
       Object.keys(pack.tabs).forEach((k) => {
         setTxt(`mode-${k}-label`, pack.tabs[k]);
       });
-      if (lang !== 'te' && lang !== 'en' && typeof window.triggerFullPageTranslation === 'function') {
+      // Only trigger external translation when language actually changed (never slow down tab switches!)
+      if (window.__lastAppliedGtLang !== lang && typeof window.triggerFullPageTranslation === 'function') {
+        window.__lastAppliedGtLang = lang;
         clearTimeout(window.__gtTabTimer);
-        window.__gtTabTimer = setTimeout(() => window.triggerFullPageTranslation(lang), 250);
+        if (lang !== 'te' && lang !== 'en') {
+          window.__gtTabTimer = setTimeout(() => window.triggerFullPageTranslation(lang), 180);
+        } else {
+          window.triggerFullPageTranslation(lang);
+        }
       }
     };
 
@@ -4525,7 +4833,7 @@
             : (state.mode === 'bus' ? bT_top.title : (state.mode === 'central' ? ((CENTRAL_I18N[state.lang] || CENTRAL_I18N.en).ph) : (state.mode === 'temples' ? ((TEMPLES_I18N[state.lang] || TEMPLES_I18N.en).ph) : (state.mode === 'tourist' ? ((TOURIST_I18N[state.lang] || TOURIST_I18N.en).ph) : (state.mode === 'nearby' ? ((NEARBY_I18N[state.lang] || NEARBY_I18N.en).ph) : lT.ph)))))));
       document.getElementById('stat-total-label').textContent = state.mode === 'portals'
         ? t.statTotalPortals(getAllPortals().length)
-        : (state.mode === 'officers' ? t.statTotalOfficers(getAllOfficers().length) : (state.mode === 'budget' ? `${STATE_BUDGETS.length} States` : `${AP_CABINET_MINISTERS.length} AP Ministers + 543 MPs`));
+        : (state.mode === 'officers' ? t.statTotalOfficers(getAllOfficers().length) : (state.mode === 'budget' ? `${STATE_BUDGETS.length} States` : (state.mode === 'hrc' ? ((window.HRC_UI_I18N && (window.HRC_UI_I18N[state.lang] || window.HRC_UI_I18N.en)).statLabel) : `${AP_CABINET_MINISTERS.length} AP Ministers + 543 MPs`)));
       document.getElementById('helpline-pgrs').textContent = t.helplinePgrs;
       document.getElementById('helpline-meebhoomi').textContent = t.helplineMeebhoomi;
       document.getElementById('helpline-power').textContent = t.helplinePower;
@@ -4631,18 +4939,22 @@
 
       // Populate modal selects
       const catSel = document.getElementById('input-cat');
-      const prevCat = catSel.value;
-      catSel.innerHTML = CATEGORIES.map((c) =>
-        `<option value="${c.id}">${escapeHtml(getCatLabel(c))}</option>`
-      ).join('');
-      if (prevCat) catSel.value = prevCat;
+      if (catSel && catSel.dataset.builtLang !== state.lang) {
+        const prevCat = catSel.value;
+        catSel.innerHTML = CATEGORIES.map((c) =>
+          `<option value="${c.id}">${escapeHtml(getCatLabel(c))}</option>`
+        ).join('');
+        catSel.dataset.builtLang = state.lang;
+        if (prevCat) catSel.value = prevCat;
+      }
 
       const deptSel = document.getElementById('off-dept');
-      if (deptSel) {
+      if (deptSel && deptSel.dataset.builtLang !== state.lang) {
         const prevDept = deptSel.value;
         deptSel.innerHTML = OFFICER_DEPTS.map((d) =>
           `<option value="${d.id}">${escapeHtml(getDeptLabel(d))}</option>`
         ).join('');
+        deptSel.dataset.builtLang = state.lang;
         if (prevDept) deptSel.value = prevDept;
       }
           if (typeof window.applyUnifiedLanguagePack === "function") window.applyUnifiedLanguagePack();
@@ -6140,12 +6452,17 @@
       'digital_police', 'ncrb_police_dir', 'cybercrime',
       'myaadhaar', 'digilocker', 'pmkisan', 'egramswaraj', 'mgnregs',
       'voters_eci', 'eci_main', 'eci_ceo_contacts',
-      'umang_in', 'incometax_in', 'passport_seva_in'
+      'umang_in', 'incometax_in', 'passport_seva_in',
+      'pan_utiitsl', 'pan_utiitsl_epan', 'pan_utiitsl_reprint', 'pan_protean_epan', 'pan_incometax_info',
+      'rbi_cms', 'rbi_ombudsman_faq', 'ncfe_fin_helplines',
+      'nch_consumer', 'sanchar_saathi', 'sanchar_chakshu', 'passport_rti',
+      'digilocker_portal', 'epfo_umang', 'eshram_portal',
+      'pmkisan_portal', 'kisan_call_center', 'nsp_scholarships', 'ncs_jobs'
     ]);
 
     function getPortalGovType(p) {
-      if (p.gov === 'central') return 'central';
-      if (p.gov === 'state') return 'state';
+      if (p.gov === 'central' || p.scope === 'central') return 'central';
+      if (p.gov === 'state' || p.scope === 'state') return 'state';
       if (CENTRAL_PORTAL_IDS.has(p.id)) return 'central';
       const u = (p.url || '').toLowerCase();
       if (u.includes('.ap.gov.in') || u.includes('apcfss') || u.includes('apsrtc') || u.includes('apspdcl') || u.includes('apcpdcl') || u.includes('aptransport') || u.includes('tirumala.org') || u.includes('ceoandhra') || u.includes('drntr')) {
@@ -6791,6 +7108,7 @@
       sec.classList.remove('hidden');
 
       const isTe = state.lang === 'te';
+      const ht = (window.HRC_UI_I18N && (window.HRC_UI_I18N[state.lang] || window.HRC_UI_I18N.en)) || window.HRC_UI_I18N.en;
       const selId = state.selectedState || 'AP';
       const stObj = getSelectedStateObj();
       const stLabel = stObj ? getStateLabel(stObj) : selId;
@@ -6810,7 +7128,7 @@
               ⚖️ ${escapeHtml(stLabel)} — ${isTe ? 'రాష్ట్ర మానవ హక్కుల కమిషన్ (SHRC)' : 'State Human Rights Commission (SHRC)'}
             </span>
             <a href="${escapeHtml(shrc.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">
-              🌐 ${isTe ? 'అధికారిక సైట్ ఓపెన్' : 'Open Official Site'} →
+              🌐 ${escapeHtml(ht.openSite)} →
             </a>
           </div>
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(shrc.title)}</h3>
@@ -6822,29 +7140,27 @@
             ${shrc.phone ? `<a href="tel:${escapeHtml(shrc.phone.replace(/[^0-9+]/g, ''))}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">📞 ${escapeHtml(shrc.phone)}</a>` : ''}
             ${shrc.email ? `<a href="mailto:${escapeHtml(shrc.email)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300">✉️ ${escapeHtml(shrc.email)}</a>` : ''}
             <a href="https://www.hrcnet.nic.in/HRCNet/public/webcomplaint.aspx" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">📝 ${isTe ? 'ఆన్‌లైన్ ఫిర్యాదు (HRCNet)' : 'File Complaint (HRCNet)'}</a>
-            <a href="https://www.google.com/maps/search/${encodeURIComponent(shrc.title + ' ' + (shrc.address || ''))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold">🗺️ ${isTe ? 'మ్యాప్‌లో చూడండి' : 'Directions'}</a>
+            <a href="https://www.google.com/maps/search/${encodeURIComponent(shrc.title + ' ' + (shrc.address || ''))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold">🗺️ ${escapeHtml(ht.directions)}</a>
           </div>
         </div>
       ` : `
         <div class="bg-white rounded-3xl border border-rose-200 p-5 shadow-sm space-y-2">
-          <div class="text-sm font-extrabold text-slate-900">⚖️ ${escapeHtml(stLabel)} — ${isTe ? 'జాతీయ మానవ హక్కుల కమిషన్ (NHRC) ద్వారా ఫిర్యాదులు' : 'Covered via NHRC India (National Human Rights Commission)'}</div>
-          <p class="text-xs text-slate-600">${isTe
-            ? 'ఈ రాష్ట్రం/కేంద్రపాలిత ప్రాంతానికి సంబంధించిన మానవ హక్కుల ఫిర్యాదులను నేరుగా NHRC / HRCNet ఆన్‌లైన్ పోర్టల్ ద్వారా నమోదు చేయవచ్చు.'
-            : 'Human rights complaints for this State/UT can be filed directly through the NHRC India & HRCNet online portals below.'}</p>
+          <div class="text-sm font-extrabold text-slate-900">⚖️ ${escapeHtml(stLabel)} — ${escapeHtml(ht.covered)}</div>
+          <p class="text-xs text-slate-600">${escapeHtml(ht.coveredDesc)}</p>
           <div class="flex flex-wrap gap-2 pt-1">
-            <a href="https://www.hrcnet.nic.in/HRCNet/public/webcomplaint.aspx" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">📝 ${isTe ? 'ఆన్‌లైన్ ఫిర్యాదు (HRCNet)' : 'File Online (HRCNet)'}</a>
-            <a href="https://nhrc.nic.in/about-us/state-commission" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">🌐 ${isTe ? 'NHRC రాష్ట్ర కమిషన్ల జాబితా' : 'NHRC State Directory'}</a>
+            <a href="https://www.hrcnet.nic.in/HRCNet/public/webcomplaint.aspx" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">📝 ${escapeHtml(ht.fileOnline)}</a>
+            <a href="https://nhrc.nic.in/about-us/state-commission" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">🌐 ${escapeHtml(ht.dirBtn)}</a>
           </div>
         </div>
       `;
 
       const otherLinks = [
-        { name: isTe ? 'జాతీయ మహిళా కమిషన్ (NCW / Women Helpline 181)' : 'Women Rights Helpline (181)', url: 'tel:181', label: '181', cls: 'bg-pink-600 text-white' },
-        { name: isTe ? 'చైల్డ్‌లైన్ (Child Rights 1098)' : 'Childline (1098)', url: 'tel:1098', label: '1098', cls: 'bg-teal-600 text-white' },
-        { name: isTe ? 'సైబర్ క్రైమ్ హెల్ప్‌లైన్ (1930)' : 'Cyber Crime Helpline (1930)', url: 'tel:1930', label: '1930', cls: 'bg-amber-600 text-white' },
-        { name: isTe ? 'అత్యవసర పోలీస్ (112)' : 'Emergency Police (112)', url: 'tel:112', label: '112', cls: 'bg-rose-600 text-white' },
-        { name: isTe ? 'NHRC టోల్-ఫ్రీ (14433)' : 'NHRC Toll-Free (14433)', url: 'tel:14433', label: '14433', cls: 'bg-indigo-700 text-white' },
-        { name: isTe ? 'NHRC ఆఫ్టర్-అవర్స్ ఫిర్యాదు నంబర్' : 'NHRC After-Hours Mobile', url: 'tel:9810298900', label: '9810298900', cls: 'bg-slate-800 text-white' }
+        { name: ht.women, url: 'tel:181', label: '181', cls: 'bg-pink-600 text-white' },
+        { name: ht.child, url: 'tel:1098', label: '1098', cls: 'bg-teal-600 text-white' },
+        { name: ht.cyber, url: 'tel:1930', label: '1930', cls: 'bg-amber-600 text-white' },
+        { name: ht.police, url: 'tel:112', label: '112', cls: 'bg-rose-600 text-white' },
+        { name: ht.nhrcTf, url: 'tel:14433', label: '14433', cls: 'bg-indigo-700 text-white' },
+        { name: ht.nhrcMob, url: 'tel:9810298900', label: '9810298900', cls: 'bg-slate-800 text-white' }
       ];
 
       sec.innerHTML = `
@@ -6855,7 +7171,7 @@
               <p class="text-xs sm:text-sm text-rose-50/95 mt-1">${escapeHtml((((window.FULL_APP_I18N && (window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en)) || { hrcTitle: 'Human Rights Commission (NHRC & SHRC)', hrcSub: 'State-wise SHRC details & NHRC portals.', iasTitle: 'State IAS, IPS & SI / CI / SHO Directory', iasSub: 'Verified Chief Secretary (IAS), DGP (IPS) & station finder.' })).hrcSub)}</p>
             </div>
             <label class="flex items-center gap-2 bg-black/20 px-3 py-2 rounded-xl border border-white/20 shrink-0">
-              <span class="text-[11px] font-bold text-amber-200">🗺️ ${isTe ? 'రాష్ట్రం:' : 'State:'}</span>
+              <span class="text-[11px] font-bold text-amber-200 whitespace-nowrap shrink-0">🗺️ ${escapeHtml(ht.state)}</span>
               <select id="hrc-state-select" class="bg-white text-slate-900 font-bold text-xs rounded-lg px-2 py-1 focus:outline-none cursor-pointer">
                 ${stateOptsHtml}
               </select>
@@ -6870,7 +7186,7 @@
         ${stateCardHtml}
 
         <div class="space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 px-1">🇮🇳 ${isTe ? 'జాతీయ మానవ హక్కుల కమిషన్ (NHRC) & అన్ని అధికారిక సైట్లు' : 'National Human Rights Commission (NHRC) & Official Portals'}</h3>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 px-1">🇮🇳 ${escapeHtml(ht.nhrcHeading)}</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             ${filteredNhrc.map((p) => `
               <article class="card-hover bg-white rounded-2xl border border-rose-200 p-4 flex flex-col justify-between gap-3 shadow-sm">
@@ -6880,7 +7196,7 @@
                   <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(isTe ? p.descTe : p.descEn)}</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" class="flex-1 text-center px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">🌐 ${isTe ? 'ఓపెన్' : 'Open'}</a>
+                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" class="flex-1 text-center px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">🌐 ${escapeHtml(ht.open)}</a>
                   ${p.phone ? `<a href="tel:${escapeHtml(p.phone.replace(/[^0-9+]/g, ''))}" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">📞 ${escapeHtml(p.phone)}</a>` : ''}
                 </div>
               </article>
@@ -7043,15 +7359,15 @@
     });
 
     document.getElementById('lang-select').addEventListener('change', (e) => {
-      state.lang = e.target.value;
+      const nextLang = e.target.value;
+      if (state.lang === nextLang) return;
+      state.lang = nextLang;
+      window.__lastAppliedGtLang = null; // allow single clean translation update
       safeSet(STORAGE_KEYS.lang, state.lang);
-      try { render(); } finally {
-        if (typeof window.applyUnifiedLanguagePack === 'function') window.applyUnifiedLanguagePack();
-        if (window.lucide) lucide.createIcons();
-        if (typeof window.triggerFullPageTranslation === 'function') {
-          setTimeout(() => window.triggerFullPageTranslation(state.lang), 180);
-        }
-      }
+      requestAnimationFrame(() => {
+        render();
+        if (typeof window.enforceStrictTabIsolation === 'function') window.enforceStrictTabIsolation();
+      });
     });
 
     document.getElementById('mode-portals-btn').addEventListener('click', () => {
@@ -10131,6 +10447,16 @@
       return Math.max(0.1, straight * 1.22);
     }
 
+    async function fetchWithTimeout(url, opts, ms) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const tid = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+      try {
+        return await fetch(url, ctrl ? { ...opts, signal: ctrl.signal } : opts);
+      } finally {
+        if (tid) clearTimeout(tid);
+      }
+    }
+
     async function fetchNearbyHealthPlaces(force) {
       const key = `${healthState.lat.toFixed(3)},${healthState.lon.toFixed(3)},${healthState.radiusKm}`;
       if (!force && healthState.loadedKey === key) return;
@@ -10139,51 +10465,83 @@
       renderHealthTab();
 
       const radiusM = healthState.radiusKm * 1000;
-      const query = `[out:json][timeout:18];(node["amenity"~"^(hospital|clinic|pharmacy)$"](around:${radiusM},${healthState.lat},${healthState.lon});way["amenity"~"^(hospital|clinic|pharmacy)$"](around:${radiusM},${healthState.lat},${healthState.lon}););out center 80;`;
+      const query = `[out:json][timeout:10];(node["amenity"~"^(hospital|clinic|pharmacy)$"](around:${radiusM},${healthState.lat},${healthState.lon});way["amenity"~"^(hospital|clinic|pharmacy)$"](around:${radiusM},${healthState.lat},${healthState.lon}););out center 80;`;
 
       const endpoints = [
         'https://overpass-api.de/api/interpreter',
+        'https://lz4.overpass-api.de/api/interpreter',
         'https://overpass.kumi.systems/api/interpreter'
       ];
       try {
-        let data = null;
-        let lastErr = null;
+        let items = [];
+        let gotData = false;
         for (const ep of endpoints) {
           try {
-            const res = await fetch(ep, {
+            const res = await fetchWithTimeout(ep, {
               method: 'POST',
               headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
               body: 'data=' + encodeURIComponent(query)
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            data = await res.json();
+            }, 6500);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const seen = new Set();
+            for (const el of (data.elements || [])) {
+              const lat = el.lat ?? el.center?.lat;
+              const lon = el.lon ?? el.center?.lon;
+              const tags = el.tags || {};
+              const name = (tags.name || tags['name:te'] || tags['name:en'] || '').trim();
+              const type = tags.amenity || 'hospital';
+              if (lat == null || lon == null || !name) continue;
+              const dedup = `${type}|${name.toLowerCase()}`;
+              if (seen.has(dedup)) continue;
+              seen.add(dedup);
+              items.push({
+                name, type, lat, lon,
+                phone: tags.phone || tags['contact:phone'] || '',
+                opening: tags.opening_hours || '',
+                addr: [tags['addr:street'], tags['addr:suburb'], tags['addr:city']].filter(Boolean).join(', '),
+                distKm: haversineRoadKm(healthState.lat, healthState.lon, lat, lon)
+              });
+            }
+            gotData = true;
             break;
-          } catch (e) { lastErr = e; }
+          } catch (_) {}
         }
-        if (!data) throw lastErr || new Error('Overpass unavailable');
-        const seen = new Set();
-        const items = [];
-        for (const el of (data.elements || [])) {
-          const lat = el.lat ?? el.center?.lat;
-          const lon = el.lon ?? el.center?.lon;
-          const tags = el.tags || {};
-          const name = (tags.name || tags['name:te'] || tags['name:en'] || '').trim();
-          const type = tags.amenity || 'hospital';
-          if (lat == null || lon == null || !name) continue;
-          const dedup = `${type}|${name.toLowerCase()}`;
-          if (seen.has(dedup)) continue;
-          seen.add(dedup);
-          items.push({
-            name,
-            type,
-            lat,
-            lon,
-            phone: tags.phone || tags['contact:phone'] || '',
-            opening: tags.opening_hours || '',
-            addr: [tags['addr:street'], tags['addr:suburb'], tags['addr:city']].filter(Boolean).join(', '),
-            distKm: haversineRoadKm(healthState.lat, healthState.lon, lat, lon)
-          });
+
+        // Secondary live fallback: Nominatim bounded search if Overpass failed or returned empty
+        if (!gotData || items.length === 0) {
+          const dLat = Math.max(0.03, healthState.radiusKm / 111);
+          const dLon = Math.max(0.03, healthState.radiusKm / (111 * Math.cos(healthState.lat * Math.PI / 180)));
+          const vb = `${(healthState.lon - dLon).toFixed(4)},${(healthState.lat + dLat).toFixed(4)},${(healthState.lon + dLon).toFixed(4)},${(healthState.lat - dLat).toFixed(4)}`;
+          const seen = new Set(items.map(x => `${x.type}|${x.name.toLowerCase()}`));
+          for (const qType of ['hospital', 'pharmacy', 'clinic']) {
+            try {
+              const nRes = await fetchWithTimeout(
+                `https://nominatim.openstreetmap.org/search?format=json&limit=12&bounded=1&viewbox=${vb}&q=${qType}`,
+                { headers: { 'Accept': 'application/json' } }, 5000
+              );
+              if (!nRes.ok) continue;
+              const nData = await nRes.json();
+              for (const el of (nData || [])) {
+                const lat = parseFloat(el.lat), lon = parseFloat(el.lon);
+                const name = (el.name || (el.display_name || '').split(',')[0] || '').trim();
+                if (!isFinite(lat) || !isFinite(lon) || !name) continue;
+                const dedup = `${qType}|${name.toLowerCase()}`;
+                if (seen.has(dedup)) continue;
+                seen.add(dedup);
+                items.push({
+                  name, type: qType, lat, lon,
+                  phone: '', opening: '',
+                  addr: (el.display_name || '').split(',').slice(1, 3).join(', ').trim(),
+                  distKm: haversineRoadKm(healthState.lat, healthState.lon, lat, lon)
+                });
+              }
+              if (nData && nData.length) gotData = true;
+            } catch (_) {}
+          }
         }
+
+        if (!gotData) throw new Error('Live map servers unreachable');
         items.sort((a, b) => a.distKm - b.distKm);
         healthState.items = items;
         healthState.loadedKey = key;
@@ -10293,7 +10651,16 @@
         ${healthState.loading ? `
           <div class="card-hover rounded-2xl p-6 text-center text-sm font-bold text-slate-700">⏳ ${escapeHtml(t.loading)}</div>
         ` : healthState.error === 'fetch' ? `
-          <div class="card-hover rounded-2xl p-5 text-center text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50/90 border-amber-200">⚠️ ${escapeHtml(t.fetchErr)}</div>
+          <div class="card-hover rounded-2xl p-5 text-center space-y-3 bg-amber-50/95 border border-amber-200">
+            <div class="text-xs sm:text-sm font-bold text-amber-900">⚠️ ${escapeHtml(t.fetchErr)}</div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button id="health-retry-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-sm">🔄 ${state.lang === 'te' ? 'మళ్లీ ప్రయత్నించండి' : 'Retry Live Search'}</button>
+              <a href="${gHospUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm">🏥 ${escapeHtml(t.gmapHosp)}</a>
+              <a href="${gPharmUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm">💊 ${escapeHtml(t.gmapPharm)}</a>
+              <a href="https://www.google.com/maps/search/government+hospital+phc/@${healthState.lat.toFixed(5)},${healthState.lon.toFixed(5)},14z" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs shadow-sm">🏛️ ${state.lang === 'te' ? 'ప్రభుత్వ ఆసుపత్రులు (PHC)' : 'Govt Hospitals / PHC'}</a>
+              <a href="https://www.google.com/maps/search/jan+aushadhi+kendra/@${healthState.lat.toFixed(5)},${healthState.lon.toFixed(5)},14z" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-sm">💊 ${state.lang === 'te' ? 'జన్ ఔషధి కేంద్రం' : 'Jan Aushadhi Kendra'}</a>
+            </div>
+          </div>
         ` : filtered.length === 0 ? `
           <div class="card-hover rounded-2xl p-5 text-center text-xs sm:text-sm font-semibold text-slate-600">${escapeHtml(t.noResults)}</div>
         ` : `
@@ -10326,6 +10693,7 @@
       `;
 
       // Bind controls
+      document.getElementById('health-retry-btn')?.addEventListener('click', () => fetchNearbyHealthPlaces(true));
       document.getElementById('health-gps-btn')?.addEventListener('click', () => {
         showToast(state.lang === 'te' ? 'లొకేషన్ గుర్తిస్తున్నాము...' : 'Detecting your location...');
         window.getSmartLocation(
@@ -10516,6 +10884,7 @@
       if (typeof state !== 'object' || !state) return;
       const m = state.mode || 'portals';
       const allMap = {
+        'quick-home-grid': m === 'portals',
         'portal-grid': m === 'portals',
         'cards-grid': m === 'portals',
         'gov-scope-bar': m === 'portals',
@@ -10534,8 +10903,13 @@
       Object.entries(allMap).forEach(([id, show]) => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (!show) el.classList.add('hidden');
-        else if (id === 'hrc-section') el.classList.remove('hidden');
+        if (!show) {
+          el.classList.add('hidden');
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          el.style.removeProperty('display');
+          if (id === 'hrc-section') el.classList.remove('hidden');
+        }
       });
       // Hide category tabs & empty state on standalone section tabs
       const isStandalone = ['budget', 'leaders', 'central', 'bus', 'temples', 'tourist', 'nearby', 'softwars', 'health', 'hrc'].includes(m);
@@ -10555,11 +10929,12 @@
       const _origRender = window.render;
       window.render = function () {
         const r = _origRender.apply(this, arguments);
+        if (typeof window.renderQuickHomeGrid === 'function' && state.mode === 'portals') window.renderQuickHomeGrid();
         window.enforceStrictTabIsolation();
         return r;
       };
     }
-    document.addEventListener('click', () => setTimeout(() => window.enforceStrictTabIsolation(), 20), true);
+    document.addEventListener('click', (ev) => { if (ev.target && ev.target.closest && ev.target.closest('[id^="mode-"]')) requestAnimationFrame(() => window.enforceStrictTabIsolation()); }, true);
     window.addEventListener('DOMContentLoaded', () => setTimeout(() => window.enforceStrictTabIsolation(), 60));
   </script>
 
@@ -10653,6 +11028,205 @@
         sc.onerror = function() { /* Offline safe */ };
         document.head.appendChild(sc);
       }
+    })();
+  </script>
+
+
+  <script>
+    // Post-load unified 23-language hydration (runs AFTER all tab scripts are loaded)
+    (function hydrateAllTabs23Langs() {
+      const full = window.FULL_APP_I18N;
+      if (!full) return;
+      const allLangs = Object.keys(full);
+      const safeFill = (dictRef, mapFn) => {
+        if (!dictRef || !dictRef.en) return;
+        allLangs.forEach((l) => {
+          const pack = full[l] || full.en;
+          const base = dictRef[l] ? dictRef[l] : Object.assign({}, dictRef.en);
+          if (typeof mapFn === 'function') mapFn(base, pack, l);
+          dictRef[l] = base;
+        });
+      };
+      try { if (typeof UI_TEXT !== 'undefined') safeFill(UI_TEXT, (b, p) => {
+        if (!b.appTitle) b.appTitle = p.appTitle;
+        if (!b.appSubtitle) b.appSubtitle = p.appSubtitle;
+        if (!b.stateLabel) b.stateLabel = p.stateLabel;
+        if (b === UI_TEXT[b] || true) {
+          if (p.tabs && p.tabs.portals) b.modePortals = p.tabs.portals;
+          if (p.tabs && p.tabs.officers) b.modeOfficers = p.tabs.officers;
+          if (p.tabs && p.tabs.budget) b.modeBudget = p.tabs.budget;
+          if (p.reset) b.resetFilters = p.reset;
+          if (p.addSite) b.addSite = p.addSite;
+        }
+      }); } catch (_) {}
+      try { if (typeof LEADERS_I18N !== 'undefined') safeFill(LEADERS_I18N, (b, p) => { if (p.tabs?.leaders) { b.tab = p.tabs.leaders; b.btn = p.tabs.leaders; } if (p.searchPh) b.ph = p.searchPh; }); } catch (_) {}
+      try { if (typeof CENTRAL_I18N !== 'undefined') safeFill(CENTRAL_I18N, (b, p) => { if (p.tabs?.central) b.tab = p.tabs.central; if (p.searchPh) b.ph = p.searchPh; }); } catch (_) {}
+      try { if (typeof GOV_SCOPE_I18N !== 'undefined') safeFill(GOV_SCOPE_I18N); } catch (_) {}
+      try { if (typeof NEARBY_I18N !== 'undefined') safeFill(NEARBY_I18N, (b, p) => { if (p.tabs?.nearby) b.tab = p.tabs.nearby; if (p.searchPh) b.ph = p.searchPh; }); } catch (_) {}
+      try { if (typeof BUS_I18N !== 'undefined') safeFill(BUS_I18N, (b, p) => { if (p.tabs?.bus) b.tab = p.tabs.bus; }); } catch (_) {}
+      try { if (typeof TOURIST_I18N !== 'undefined') safeFill(TOURIST_I18N, (b, p) => { if (p.tabs?.tourist) b.tab = p.tabs.tourist; if (p.searchPh) b.ph = p.searchPh; }); } catch (_) {}
+      try { if (typeof TEMPLES_I18N !== 'undefined') safeFill(TEMPLES_I18N, (b, p) => { if (p.tabs?.temples) b.tab = p.tabs.temples; if (p.searchPh) b.ph = p.searchPh; }); } catch (_) {}
+      try { if (typeof SOFTWARS_I18N !== 'undefined') safeFill(SOFTWARS_I18N, (b, p) => { if (p.tabs?.softwars) b.tab = p.tabs.softwars; }); } catch (_) {}
+      try { if (typeof HEALTH_I18N !== 'undefined') safeFill(HEALTH_I18N, (b, p) => { if (p.tabs?.health) b.tab = p.tabs.health; }); } catch (_) {}
+      // Re-apply active language cleanly if user had saved a non-default language
+      if (typeof state !== 'undefined' && state.lang && state.lang !== 'te' && typeof render === 'function') {
+        requestAnimationFrame(() => render());
+      }
+    })();
+  </script>
+
+
+  <script>
+    // Multilingual Voice Search (Telugu, Hindi, English, Tamil, Kannada, etc.)
+    (function initVoiceSearch() {
+      const btn = document.getElementById('voice-search-btn');
+      const input = document.getElementById('search-input');
+      if (!btn || !input) return;
+      const LANG_BCP = {
+        te:'te-IN', en:'en-IN', hi:'hi-IN', ta:'ta-IN', kn:'kn-IN', ml:'ml-IN',
+        mr:'mr-IN', bn:'bn-IN', gu:'gu-IN', pa:'pa-IN', or:'or-IN', ur:'ur-IN',
+        as:'as-IN', ne:'ne-NP', sd:'sd-IN'
+      };
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        btn.title = 'Voice Search not supported in this browser';
+        btn.classList.add('opacity-50');
+        return;
+      }
+      let activeRec = null;
+      btn.addEventListener('click', () => {
+        if (activeRec) { try { activeRec.stop(); } catch (_) {} return; }
+        const rec = new SR();
+        activeRec = rec;
+        const lang = (typeof state !== 'undefined' && state.lang) || 'te';
+        rec.lang = LANG_BCP[lang] || 'en-IN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        btn.classList.add('bg-rose-600', 'animate-pulse');
+        btn.classList.remove('bg-teal-600');
+        rec.onresult = (ev) => {
+          const text = (ev.results?.[0]?.[0]?.transcript || '').trim();
+          if (text) {
+            input.value = text;
+            if (typeof state !== 'undefined') state.search = text;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        };
+        rec.onend = () => {
+          activeRec = null;
+          btn.classList.remove('bg-rose-600', 'animate-pulse');
+          btn.classList.add('bg-teal-600');
+        };
+        rec.onerror = () => {
+          activeRec = null;
+          btn.classList.remove('bg-rose-600', 'animate-pulse');
+          btn.classList.add('bg-teal-600');
+        };
+        try { rec.start(); } catch (_) { activeRec = null; }
+      });
+    })();
+  </script>
+
+
+  <script>
+    // Home Dashboard 1-Tap Quick Services Grid (Multilingual, Collapsible, Zero-Lag)
+    (function initQuickHomeGrid() {
+      const Q_I18N = {
+        te: { title: '⚡ అత్యంత ఉపయోగకరమైన సేవలు (Quick Access)', hide: 'దాచు', show: 'చూపు', items: ['పాన్ కార్డ్','ఆధార్','డిజీలాకర్','RBI 14448','సైబర్ / SIM','కన్స్యూమర్ 1915','PF / EPFO','PM-KISAN','మానవ హక్కులు','అధికారులు','హాస్పిటల్స్','దేవాలయాలు'] },
+        en: { title: '⚡ Quick Citizen Services', hide: 'Hide', show: 'Show', items: ['PAN Card','Aadhaar','DigiLocker','RBI 14448','Cyber / SIM','Consumer 1915','PF / EPFO','PM-KISAN','Human Rights','Officers','Hospitals','Temples'] },
+        hi: { title: '⚡ त्वरित नागरिक सेवाएं (Quick Access)', hide: 'छुपाएं', show: 'दिखाएं', items: ['पैन कार्ड','आधार','डिजिलॉकर','RBI 14448','साइबर / SIM','उपभोक्ता 1915','PF / EPFO','PM-KISAN','मानवाधिकार','अधिकारी','अस्पताल','मंदिर'] },
+        ta: { title: '⚡ விரைவு குடிமக்கள் சேவைகள்', hide: 'மறை', show: 'காட்டு', items: ['பான் கார்டு','ஆதார்','டிஜிலாக்கர்','RBI 14448','சைபர் / SIM','நுகர்வோர் 1915','PF / EPFO','PM-KISAN','மனித உரிமை','அதிகாரிகள்','மருத்துவமனை','கோவில்கள்'] },
+        kn: { title: '⚡ ತ್ವರಿತ ನಾಗರಿಕ ಸೇವೆಗಳು', hide: 'ಮರೆಮಾಡು', show: 'ತೋರಿಸು', items: ['ಪ್ಯಾನ್ ಕಾರ್ಡ್','ಆಧಾರ್','ಡಿಜಿಲಾಕರ್','RBI 14448','ಸೈಬರ್ / SIM','ಗ್ರಾಹಕ 1915','PF / EPFO','PM-KISAN','ಮಾನವ ಹಕ್ಕು','ಅಧಿಕಾರಿಗಳು','ಆಸ್ಪತ್ರೆಗಳು','ದೇವಾಲಯಗಳು'] },
+        ml: { title: '⚡ വേഗത്തിലുള്ള പൗര സേവനങ്ങൾ', hide: 'മറയ്ക്കുക', show: 'കാണിക്കുക', items: ['പാൻ കാർഡ്','ആധാർ','ഡിജിലോക്കർ','RBI 14448','സൈബർ / SIM','കൺസ്യൂമർ 1915','PF / EPFO','PM-KISAN','മനുഷ്യാവകാശം','ഉദ്യോഗസ്ഥർ','ആശുപത്രികൾ','ക്ഷേത്രങ്ങൾ'] },
+        mr: { title: '⚡ जलद नागरिक सेवा (Quick Access)', hide: 'लपवा', show: 'दाखवा', items: ['पॅन कार्ड','आधार','डिजिलॉकर','RBI 14448','सायबर / SIM','ग्राहक 1915','PF / EPFO','PM-KISAN','मानवाधिकार','अधिकारी','रुग्णालये','मंदिरे'] },
+        bn: { title: '⚡ দ্রুত নাগরিক সেবা', hide: 'লুকান', show: 'দেখান', items: ['প্যান কার্ড','আধার','ডিজিলকার','RBI 14448','সাইবার / SIM','গ্রাহক 1915','PF / EPFO','PM-KISAN','মানবাধিকার','অফিসার','হাসপাতাল','মন্দির'] },
+        gu: { title: '⚡ ઝડપી નાગરિક સેવાઓ', hide: 'છુપાવો', show: 'બતાવો', items: ['પાન કાર્ડ','આધાર','ડિજિલોકર','RBI 14448','સાયબર / SIM','ગ્રાહક 1915','PF / EPFO','PM-KISAN','માનવાધિકાર','અધિકારીઓ','હોસ્પિટલ','મંદિરો'] },
+        pa: { title: '⚡ ਤੇਜ਼ ਨਾਗਰਿਕ ਸੇਵਾਵਾਂ', hide: 'ਲੁਕਾਓ', show: 'ਦਿਖਾਓ', items: ['ਪੈਨ ਕਾਰਡ','ਆਧਾਰ','ਡਿਜੀਲਾਕਰ','RBI 14448','ਸਾਈਬਰ / SIM','ਖਪਤਕਾਰ 1915','PF / EPFO','PM-KISAN','ਮਨੁੱਖੀ ਅਧਿਕਾਰ','ਅਧਿਕਾਰੀ','ਹਸਪਤਾਲ','ਮੰਦਰ'] },
+        or: { title: '⚡ ଦ୍ରୁତ ନାଗରିକ ସେବା', hide: 'ଲୁଚାନ୍ତୁ', show: 'ଦେଖାନ୍ତୁ', items: ['ପ୍ୟାନ୍ କାର୍ଡ','ଆଧାର','ଡିଜିଲକର୍','RBI 14448','ସାଇବର / SIM','ଉପଭୋକ୍ତା 1915','PF / EPFO','PM-KISAN','ମାନବାଧିକାର','ଅଧିକାରୀ','ଡାକ୍ତରଖାନା','ମନ୍ଦିର'] },
+        ur: { title: '⚡ فوری شہری خدمات', hide: 'چھپائیں', show: 'دکھائیں', items: ['پین کارڈ','آدھار','ڈیجی لاکر','RBI 14448','سائبر / SIM','صارفین 1915','PF / EPFO','PM-KISAN','انسانی حقوق','افسران','ہسپتال','مندر'] }
+      };
+
+      const SHORTCUTS = [
+        { icon: '💳', cls: 'bg-sky-50 border-sky-200 text-sky-900 hover:bg-sky-100', act: 'search', val: 'UTIITSL' },
+        { icon: '🆔', cls: 'bg-indigo-50 border-indigo-200 text-indigo-900 hover:bg-indigo-100', act: 'url', val: 'https://myaadhaar.uidai.gov.in/' },
+        { icon: '🔐', cls: 'bg-blue-50 border-blue-200 text-blue-900 hover:bg-blue-100', act: 'search', val: 'DigiLocker' },
+        { icon: '🏦', cls: 'bg-amber-50 border-amber-200 text-amber-900 hover:bg-amber-100', act: 'search', val: 'RBI CMS' },
+        { icon: '📵', cls: 'bg-rose-50 border-rose-200 text-rose-900 hover:bg-rose-100', act: 'search', val: 'Sanchar Saathi' },
+        { icon: '⚖️', cls: 'bg-teal-50 border-teal-200 text-teal-900 hover:bg-teal-100', act: 'search', val: 'Consumer Helpline' },
+        { icon: '💼', cls: 'bg-emerald-50 border-emerald-200 text-emerald-900 hover:bg-emerald-100', act: 'search', val: 'EPFO' },
+        { icon: '🌾', cls: 'bg-lime-50 border-lime-200 text-lime-900 hover:bg-lime-100', act: 'search', val: 'PM-KISAN' },
+        { icon: '🛡️', cls: 'bg-red-50 border-red-200 text-red-900 hover:bg-red-100', act: 'tab', val: 'mode-hrc-btn' },
+        { icon: '👮', cls: 'bg-violet-50 border-violet-200 text-violet-900 hover:bg-violet-100', act: 'tab', val: 'mode-officers-btn' },
+        { icon: '🏥', cls: 'bg-pink-50 border-pink-200 text-pink-900 hover:bg-pink-100', act: 'tab', val: 'mode-health-btn' },
+        { icon: '🛕', cls: 'bg-orange-50 border-orange-200 text-orange-900 hover:bg-orange-100', act: 'tab', val: 'mode-temples-btn' }
+      ];
+
+      let collapsed = false;
+      try { collapsed = localStorage.getItem('ap_hub_qgrid_hide') === '1'; } catch (_) {}
+
+      window.renderQuickHomeGrid = function () {
+        const el = document.getElementById('quick-home-grid');
+        if (!el) return;
+        const lang = (typeof state !== 'undefined' && state.lang) || 'te';
+        const pack = Q_I18N[lang] || Q_I18N.en;
+        const gridHtml = collapsed ? '' : `
+          <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-2.5 mt-3">
+            ${SHORTCUTS.map((s, i) => `
+              <button type="button" data-qidx="${i}"
+                class="qgrid-btn flex flex-col items-center justify-center gap-1 p-2.5 sm:p-3 rounded-2xl border text-center transition active:scale-95 cursor-pointer shadow-xs ${s.cls}">
+                <span class="text-xl sm:text-2xl leading-none">${s.icon}</span>
+                <span class="text-[11px] sm:text-xs font-extrabold leading-tight line-clamp-2">${pack.items[i] || Q_I18N.en.items[i]}</span>
+              </button>
+            `).join('')}
+          </div>`;
+
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-xs sm:text-sm font-extrabold text-slate-800">${pack.title}</h2>
+            <button id="qgrid-toggle-btn" type="button"
+              class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer shrink-0">
+              ${collapsed ? '▼ ' + pack.show : '▲ ' + pack.hide}
+            </button>
+          </div>
+          ${gridHtml}
+        `;
+
+        document.getElementById('qgrid-toggle-btn')?.addEventListener('click', () => {
+          collapsed = !collapsed;
+          try { localStorage.setItem('ap_hub_qgrid_hide', collapsed ? '1' : '0'); } catch (_) {}
+          window.renderQuickHomeGrid();
+        });
+
+        el.querySelectorAll('.qgrid-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = SHORTCUTS[parseInt(btn.getAttribute('data-qidx'), 10)];
+            if (!s) return;
+            if (s.act === 'tab') {
+              document.getElementById(s.val)?.click();
+            } else if (s.act === 'url') {
+              window.open(s.val, '_blank', 'noopener,noreferrer');
+            } else if (s.act === 'search') {
+              if (typeof state !== 'undefined') {
+                state.mode = 'portals';
+                state.activeCat = 'all';
+                state.govScope = 'all';
+                state.search = s.val;
+              }
+              const inp = document.getElementById('search-input');
+              if (inp) inp.value = s.val;
+              if (typeof render === 'function') render();
+              const pg = document.getElementById('portal-grid');
+              if (pg) pg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      };
+
+      // Re-render Quick Grid automatically when language changes
+      const ls = document.getElementById('lang-select');
+      if (ls) ls.addEventListener('change', () => setTimeout(() => window.renderQuickHomeGrid(), 30));
+
+      window.renderQuickHomeGrid();
     })();
   </script>
 
