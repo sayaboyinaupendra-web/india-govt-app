@@ -11470,5 +11470,803 @@
     })();
   </script>
 
+
+  <!-- Floating Online Smart Citizen AI Agent (Gemini via Cloudflare Worker) -->
+  <style>
+    @keyframes caiPulse {
+      0%, 100% { box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35); }
+      50% { box-shadow: 0 12px 30px rgba(14, 165, 233, 0.55); }
+    }
+    #citizen-ai-fab { animation: caiPulse 3.2s ease-in-out infinite; }
+    .cai-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: currentColor; animation: caiBounce 1.1s infinite ease-in-out; }
+    .cai-dot:nth-child(2) { animation-delay: 0.16s; }
+    .cai-dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes caiBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+  </style>
+
+  <button
+    id="citizen-ai-fab"
+    type="button"
+    aria-label="Ask AI Online Citizen Agent"
+    class="fixed bottom-5 right-4 z-[95] inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-600 text-white font-bold text-sm shadow-xl hover:brightness-110 active:scale-95 transition"
+  >
+    <span class="text-base leading-none">🤖</span>
+    <span>Ask AI</span>
+    <span id="citizen-ai-fab-dot" class="w-2 h-2 rounded-full bg-amber-300 ring-2 ring-white/60"></span>
+  </button>
+
+  <div
+    id="citizen-ai-modal"
+    class="hidden fixed inset-0 z-[120] bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Ask AI Online Citizen Agent"
+  >
+    <div class="w-full sm:max-w-lg h-[92vh] sm:h-[82vh] bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700">
+      <!-- Header -->
+      <div class="px-3.5 py-2.5 bg-gradient-to-r from-indigo-700 via-blue-700 to-sky-700 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-lg shrink-0">🤖</div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm leading-tight truncate">Ask AI • సిటిజన్ ఆన్‌లైన్ ఏజెంట్</div>
+            <div id="citizen-ai-status" class="text-[11px] text-sky-100 truncate">🟡 Worker URL కనెక్ట్ చేయండి (Gemini + Live Search)</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="citizen-ai-tts-toggle" type="button" title="ఆటో వాయిస్ రీడ్‌అలౌడ్" class="px-2 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">🔇</button>
+          <button id="citizen-ai-clear" type="button" title="చాట్ క్లియర్ చేయండి" class="px-2 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">🗑️</button>
+          <button id="citizen-ai-settings-btn" type="button" title="Cloudflare Worker సెట్టింగ్స్" class="px-2 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">⚙️</button>
+          <button id="citizen-ai-close" type="button" aria-label="Close AI Agent" class="px-2.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-sm font-bold transition">✕</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Cloudflare Worker Settings (No API key stored in app!) -->
+      <div id="citizen-ai-settings" class="hidden px-3.5 py-3 bg-indigo-50 dark:bg-slate-800/95 border-b border-indigo-200 dark:border-slate-700 shrink-0">
+        <div class="text-xs font-bold text-indigo-900 dark:text-indigo-200 mb-1">
+          🔐 సెక్యూర్ Cloudflare Worker URL (API కీ యాప్‌లో ఉండదు)
+        </div>
+        <div class="text-[11px] text-slate-600 dark:text-slate-300 mb-2 leading-snug">
+          మీ Gemini API కీను Cloudflare Worker లో secret గా దాచి, ఆ Worker URL ను ఇక్కడ ఇవ్వండి. ఇది మీ ఫోన్‌లోనే సేవ్ అవుతుంది.
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            id="citizen-ai-worker-input"
+            type="url"
+            placeholder="https://citizen-ai-agent-worker.xxx.workers.dev"
+            class="flex-1 min-w-0 px-3 py-2 rounded-lg text-xs border border-indigo-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button id="citizen-ai-worker-save" type="button" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">
+            Save & Test
+          </button>
+        </div>
+        <div id="citizen-ai-worker-msg" class="text-[11px] mt-1.5 text-slate-600 dark:text-slate-300"></div>
+      </div>
+
+      <!-- Quick Action Chips -->
+      <div id="citizen-ai-chips" class="px-3 py-2 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button type="button" data-q="పాన్ కార్డ్ అప్లై & ఫీజు వివరాలు చెప్పు" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">పాన్ కార్డ్</button>
+        <button type="button" data-q="RBI బ్యాంక్ ఫిర్యాదు ఎలా చేయాలి?" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">RBI ఫిర్యాదు</button>
+        <button type="button" data-q="సైబర్ మోసం జరిగింది వెంటనే ఏం చేయాలి?" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">సైబర్ 1930</button>
+        <button type="button" data-q="డాక్యుమెంట్స్ చెక్‌లిస్ట్ ట్యాబ్ ఓపెన్ చెయ్" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">డాక్యుమెంట్స్ ఓపెన్</button>
+        <button type="button" data-q="దగ్గర్లో హాస్పిటల్స్ చూపించు" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">హాస్పిటల్స్</button>
+        <button type="button" data-q="ఫోన్ పోయింది ఎలా బ్లాక్ చేయాలి?" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">ఫోన్ పోయింది</button>
+        <button type="button" data-q="కేంద్ర ప్రభుత్వ పోర్టల్స్ చూపించు" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">కేంద్ర పోర్టల్స్</button>
+        <button type="button" data-q="EPFO / PF డబ్బులు విత్‌డ్రా ఎలా?" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">PF / EPFO</button>
+        <button type="button" data-q="మానవ హక్కుల కమిషన్ ట్యాబ్ ఓపెన్ చెయ్" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-indigo-400 whitespace-nowrap">మానవ హక్కులు</button>
+      </div>
+
+      <!-- Messages -->
+      <div id="citizen-ai-messages" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 bg-slate-50/70 dark:bg-slate-950/40"></div>
+
+      <!-- Input Bar -->
+      <form id="citizen-ai-form" class="px-3 py-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 flex items-center gap-2 shrink-0">
+        <button id="citizen-ai-mic" type="button" title="వాయిస్ ఇన్‌పుట్ (తెలుగు / ఇంగ్లీష్)" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-base shrink-0 transition">
+          🎙️
+        </button>
+        <input
+          id="citizen-ai-input"
+          type="text"
+          autocomplete="off"
+          placeholder="తెలుగు / English లో ఏదైనా అడగండి..."
+          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-full text-sm border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <button id="citizen-ai-send" type="submit" class="px-4 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-bold shrink-0 transition">
+          పంపండి
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Optional: paste your deployed Cloudflare Worker URL here for public builds.
+      // NOTE: Never put a raw Gemini API key in client-side HTML/APK!
+      const DEFAULT_AI_WORKER_URL = 'https://citizen-ai-agent.sayaboyinaupendra.workers.dev';
+      const STORAGE_WORKER_KEY = 'citizen_ai_worker_url_v2';
+      const STORAGE_HIST_KEY = 'citizen_ai_history_v2';
+      const STORAGE_TTS_KEY = 'citizen_ai_autospeak_v2';
+
+      const fab = document.getElementById('citizen-ai-fab');
+      const fabDot = document.getElementById('citizen-ai-fab-dot');
+      const modal = document.getElementById('citizen-ai-modal');
+      const closeBtn = document.getElementById('citizen-ai-close');
+      const statusEl = document.getElementById('citizen-ai-status');
+      const ttsToggle = document.getElementById('citizen-ai-tts-toggle');
+      const clearBtn = document.getElementById('citizen-ai-clear');
+      const settingsBtn = document.getElementById('citizen-ai-settings-btn');
+      const settingsBox = document.getElementById('citizen-ai-settings');
+      const workerInput = document.getElementById('citizen-ai-worker-input');
+      const workerSaveBtn = document.getElementById('citizen-ai-worker-save');
+      const workerMsg = document.getElementById('citizen-ai-worker-msg');
+      const chipsWrap = document.getElementById('citizen-ai-chips');
+      const messagesEl = document.getElementById('citizen-ai-messages');
+      const form = document.getElementById('citizen-ai-form');
+      const input = document.getElementById('citizen-ai-input');
+      const sendBtn = document.getElementById('citizen-ai-send');
+      const micBtn = document.getElementById('citizen-ai-mic');
+
+      if (!fab || !modal || !messagesEl || !form || !input) return;
+
+      const TAB_LABELS = {
+        portals: '🏠 పోర్టల్స్',
+        docs: '📄 డాక్యుమెంట్స్ చెక్‌లిస్ట్',
+        officers: '👮 IAS/IPS అధికారులు',
+        hrc: '⚖️ మానవ హక్కులు',
+        leaders: '🏛️ మంత్రులు / MLAs',
+        central: '🇮🇳 కేంద్ర ప్రభుత్వ సేవలు',
+        health: '🏥 ఆరోగ్యం & హాస్పిటల్స్',
+        nearby: '📍 దగ్గర్లోని సేవలు',
+        bus: '🚌 బస్సులు',
+        tourist: '🗺️ పర్యాటక ప్రదేశాలు',
+        temples: '🛕 దేవాలయాలు',
+        softwars: '💻 ప్రభుత్వ యాప్స్',
+        budget: '💰 బడ్జెట్'
+      };
+
+      const FALLBACK_KB = [
+        {
+          keys: ['పాన్', 'pan', 'utii', 'nsdl', 'protean', 'epan'],
+          text: '💳 పాన్ కార్డ్ సేవల కోసం అధికారిక UTIITSL లేదా Protean (NSDL) పోర్టల్ ఉపయోగించండి. కొత్త పాన్ ఫీజు: ₹107 (Physical) / ₹72 (e-PAN), రీప్రింట్: ₹50.',
+          actions: [
+            { type: 'open_url', url: 'https://www.pan.utiitsl.com/', label: 'UTIITSL PAN' },
+            { type: 'open_url', url: 'https://onlineservices.proteantech.in/paam/requestAndDownloadEPAN.html', label: 'Protean e-PAN' },
+            { type: 'call_number', number: '033-40802999', label: '033-40802999' },
+            { type: 'call_number', number: '020-27218080', label: '020-27218080' },
+            { type: 'open_tab', tab: 'docs', label: 'డాక్యుమెంట్స్ చెక్‌లిస్ట్' }
+          ]
+        },
+        {
+          keys: ['rbi', 'బ్యాంక్', 'bank', 'ombudsman', 'ఫిర్యాదు', 'loan', 'upi'],
+          text: '🏦 బ్యాంక్ / UPI / లోన్ సమస్యలపై ముందు బ్యాంక్‌కు ఫిర్యాదు చేయండి. 30 రోజుల్లో పరిష్కారం కాకపోతే RBI CMS పోర్టల్‌లో ఉచితంగా ఫిర్యాదు చేయండి (Toll-Free: 14448).',
+          actions: [
+            { type: 'open_url', url: 'https://cms.rbi.org.in', label: 'RBI CMS Portal' },
+            { type: 'call_number', number: '14448', label: 'Call 14448' },
+            { type: 'call_number', number: '14440', label: 'Fraud Info 14440' }
+          ]
+        },
+        {
+          keys: ['సైబర్', 'cyber', '1930', 'fraud', 'మోసం', 'scam', 'chakshu'],
+          text: '🚨 ఆన్‌లైన్/UPI మోసం జరిగి డబ్బులు పోతే వెంటనే 1930 కు కాల్ చేయండి. అనుమానాస్పద కాల్స్/మెసేజ్‌లను Chakshu లో రిపోర్ట్ చేయండి.',
+          actions: [
+            { type: 'call_number', number: '1930', label: 'Call 1930' },
+            { type: 'open_url', url: 'https://cybercrime.gov.in/', label: 'Cybercrime Portal' },
+            { type: 'open_url', url: 'https://sancharsaathi.gov.in/sfc', label: 'Chakshu Report' }
+          ]
+        },
+        {
+          keys: ['ఫోన్', 'phone', 'mobile', 'imei', 'ceir', 'sanchar', 'poyindi', 'lost'],
+          text: '📱 ఫోన్ పోయినా/దొంగతనానికి గురైనా Sanchar Saathi (CEIR) లో IMEI బ్లాక్ చేయండి. SMS: KYM <IMEI> కు 14422.',
+          actions: [
+            { type: 'open_url', url: 'https://sancharsaathi.gov.in/', label: 'Sanchar Saathi' },
+            { type: 'call_number', number: '14422', label: '14422 (KYM)' }
+          ]
+        },
+        {
+          keys: ['హాస్పిటల్', 'hospital', 'medical', 'మందు', 'pharmacy', 'arogya', 'health', 'డాక్టర్'],
+          text: '🏥 దగ్గర్లోని హాస్పిటల్స్, ప్రభుత్వ PHCలు & మెడికల్ షాప్స్ కోసం ఆరోగ్య/హాస్పిటల్ ట్యాబ్ తెరుస్తున్నాను.',
+          actions: [
+            { type: 'open_tab', tab: 'health', label: '🏥 హాస్పిటల్స్ & మెడికల్స్', auto: true },
+            { type: 'call_number', number: '108', label: 'Ambulance 108' },
+            { type: 'call_number', number: '104', label: 'Health Info 104' }
+          ]
+        },
+        {
+          keys: ['డాక్యుమెంట్', 'document', 'checklist', 'చెక్‌లిస్ట్', 'ఫీజు', 'పత్రాలు', 'docs'],
+          text: '📄 కొత్త పాన్, పాస్‌పోర్ట్, ఓటర్ ID, రేషన్, కుల/ఆదాయ ధృవీకరణ, EC/అడంగల్ డాక్యుమెంట్ చెక్‌లిస్ట్ ఇక్కడ ఉంది.',
+          actions: [
+            { type: 'open_tab', tab: 'docs', label: '📄 డాక్యుమెంట్స్ చెక్‌లిస్ట్', auto: true }
+          ]
+        },
+        {
+          keys: ['హక్కు', 'hrc', 'human rights', 'nhrc', 'shrc', 'మానవ'],
+          text: '⚖️ జాతీయ & 36 రాష్ట్ర/UT మానవ హక్కుల కమిషన్ (NHRC / SHRC) వివరాలు ఇక్కడ ఉన్నాయి.',
+          actions: [
+            { type: 'open_tab', tab: 'hrc', label: '⚖️ మానవ హక్కుల కమిషన్', auto: true }
+          ]
+        },
+        {
+          keys: ['pf', 'epfo', 'epf', 'uan', 'ఉమాంగ్', 'umang'],
+          text: '💼 PF బ్యాలెన్స్, క్లెయిమ్ లేదా విత్‌డ్రా కోసం EPFO / UMANG అధికారిక పోర్టల్ ఉపయోగించండి.',
+          actions: [
+            { type: 'open_url', url: 'https://web.umang.gov.in/landing/department/epfo.html', label: 'EPFO on UMANG' }
+          ]
+        },
+        {
+          keys: ['కేంద్ర', 'central', 'కेंद्र', 'india govt', 'కేంద్ర పోర్టల్స్'],
+          text: '🇮🇳 కేంద్ర ప్రభుత్వ పోర్టల్స్ ఫిల్టర్‌ను ఆన్ చేస్తున్నాను.',
+          actions: [
+            { type: 'open_tab', tab: 'portals', label: '🏠 పోర్టల్స్', auto: true },
+            { type: 'filter_scope', scope: 'central', label: '🇮🇳 Central Govt మాత్రమే', auto: true }
+          ]
+        }
+      ];
+
+      function getWorkerUrl() {
+        try {
+          const saved = (localStorage.getItem(STORAGE_WORKER_KEY) || '').trim();
+          return (saved || DEFAULT_AI_WORKER_URL || '').replace(/\/+$/, '');
+        } catch (_) {
+          return DEFAULT_AI_WORKER_URL;
+        }
+      }
+
+      function setWorkerUrl(u) {
+        try { localStorage.setItem(STORAGE_WORKER_KEY, (u || '').trim().replace(/\/+$/, '')); } catch (_) {}
+      }
+
+      let autoSpeak = false;
+      try { autoSpeak = localStorage.getItem(STORAGE_TTS_KEY) === '1'; } catch (_) {}
+      function updateTtsBtn() {
+        ttsToggle.textContent = autoSpeak ? '🔊' : '🔇';
+        ttsToggle.title = autoSpeak ? 'ఆటో రీడ్‌అలౌడ్ ON' : 'ఆటో రీడ్‌అలౌడ్ OFF';
+      }
+      updateTtsBtn();
+
+      let history = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_HIST_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) history = parsed.slice(-24);
+        }
+      } catch (_) {}
+
+      function saveHistory() {
+        try { localStorage.setItem(STORAGE_HIST_KEY, JSON.stringify(history.slice(-24))); } catch (_) {}
+      }
+
+      function escHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatReplyText(text) {
+        let out = escHtml(text || '');
+        // bold **text**
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        // auto-link bare https URLs
+        out = out.replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener" class="underline text-indigo-600 dark:text-sky-400 break-all">$1</a>');
+        out = out.replace(/\n/g, '<br/>');
+        return out;
+      }
+
+      function detectSpeechLang(text) {
+        if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
+        if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
+        return 'en-IN';
+      }
+
+      let activeSpeakBtn = null;
+      function stopSpeaking() {
+        try {
+          if (window.speechSynthesis) window.speechSynthesis.cancel();
+        } catch (_) {}
+        if (activeSpeakBtn) {
+          activeSpeakBtn.textContent = '🔊 వినండి';
+          activeSpeakBtn = null;
+        }
+      }
+
+      function speakText(text, btn) {
+        if (!('speechSynthesis' in window)) return;
+        if (activeSpeakBtn && activeSpeakBtn === btn) {
+          stopSpeaking();
+          return;
+        }
+        stopSpeaking();
+        const plain = String(text || '').replace(/https?:\/\/\S+/g, '').replace(/[*#`]/g, '').trim();
+        if (!plain) return;
+        try {
+          const u = new SpeechSynthesisUtterance(plain);
+          u.lang = detectSpeechLang(plain);
+          u.rate = 0.96;
+          if (btn) {
+            btn.textContent = '⏹️ ఆపండి';
+            activeSpeakBtn = btn;
+          }
+          u.onend = () => { if (activeSpeakBtn === btn) { btn.textContent = '🔊 వినండి'; activeSpeakBtn = null; } };
+          u.onerror = () => { if (activeSpeakBtn === btn) { btn.textContent = '🔊 వినండి'; activeSpeakBtn = null; } };
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      window.executeCitizenAiAction = function (action) {
+        if (!action || typeof action !== 'object') return false;
+        try {
+          if (action.type === 'open_tab' && action.tab) {
+            const btn = document.getElementById('mode-' + action.tab + '-btn');
+            if (btn) {
+              btn.click();
+              return true;
+            }
+          } else if (action.type === 'filter_scope' && action.scope) {
+            const s = String(action.scope).toLowerCase();
+            const map = { all: 'scope-all-btn', state: 'scope-state-btn', central: 'scope-central-btn' };
+            const btn = document.getElementById(map[s] || '');
+            if (btn) {
+              btn.click();
+              return true;
+            }
+            if (typeof window.setGovScopeFilter === 'function') {
+              window.setGovScopeFilter(s);
+              return true;
+            }
+          } else if (action.type === 'search_portals' && action.query) {
+            const pBtn = document.getElementById('mode-portals-btn');
+            if (pBtn) pBtn.click();
+            const sInput = document.getElementById('search-input');
+            if (sInput) {
+              sInput.value = String(action.query);
+              sInput.dispatchEvent(new Event('input', { bubbles: true }));
+              return true;
+            }
+          } else if (action.type === 'open_url' && /^https?:\/\//i.test(action.url || '')) {
+            window.open(action.url, '_blank', 'noopener');
+            return true;
+          } else if (action.type === 'call_number' && action.number) {
+            window.location.href = 'tel:' + String(action.number).replace(/[^\d+]/g, '');
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      };
+
+      function getActiveAppContext(query) {
+        const stateSel = document.getElementById('state-select');
+        const langSel = document.getElementById('lang-select');
+        let activeTab = 'portals';
+        document.querySelectorAll('[id^="mode-"][id$="-btn"]').forEach(b => {
+          if (b.classList.contains('bg-indigo-600') || b.classList.contains('bg-blue-600') || b.getAttribute('aria-pressed') === 'true') {
+            activeTab = b.id.replace(/^mode-/, '').replace(/-btn$/, '');
+          }
+        });
+        let matchedPortals = [];
+        try {
+          if (typeof window.getAllPortals === 'function') {
+            const q = String(query || '').toLowerCase();
+            const terms = q.split(/\s+/).filter(t => t.length >= 2);
+            const all = window.getAllPortals() || [];
+            matchedPortals = all.filter(p => {
+              const hay = ((p.title || p.name || '') + ' ' + (p.desc || p.description || '') + ' ' + (p.category || '')).toLowerCase();
+              return terms.some(t => hay.includes(t));
+            }).slice(0, 6).map(p => ({
+              title: p.title || p.name || '',
+              url: p.url || p.link || '',
+              phone: p.phone || p.helpline || ''
+            }));
+          }
+        } catch (_) {}
+        return {
+          state: stateSel ? (stateSel.options[stateSel.selectedIndex]?.text || stateSel.value) : 'Andhra Pradesh',
+          lang: langSel ? langSel.value : 'te',
+          activeTab,
+          scope: window.currentGovScope || 'all',
+          matchedPortals
+        };
+      }
+
+      function updateStatusUI(customText, color) {
+        const workerUrl = getWorkerUrl();
+        if (customText) {
+          statusEl.textContent = customText;
+          if (fabDot) fabDot.className = 'w-2 h-2 rounded-full ring-2 ring-white/60 ' + (color || 'bg-emerald-300');
+          return;
+        }
+        if (!navigator.onLine) {
+          statusEl.textContent = '🔴 Offline మోడ్ (ఇంటర్నెట్ లేదు)';
+          if (fabDot) fabDot.className = 'w-2 h-2 rounded-full ring-2 ring-white/60 bg-rose-400';
+        } else if (workerUrl) {
+          statusEl.textContent = '🟢 Online AI కనెక్ట్ అయ్యింది (Gemini + Live Search)';
+          if (fabDot) fabDot.className = 'w-2 h-2 rounded-full ring-2 ring-white/60 bg-emerald-300';
+        } else {
+          statusEl.textContent = '🟡 Worker URL కనెక్ట్ చేయండి (⚙️ నొక్కండి)';
+          if (fabDot) fabDot.className = 'w-2 h-2 rounded-full ring-2 ring-white/60 bg-amber-300';
+        }
+      }
+
+      function appendMessage(msg, shouldSave, shouldAutoSpeak) {
+        const wrap = document.createElement('div');
+        const isUser = msg.role === 'user';
+        wrap.className = isUser ? 'flex justify-end' : 'flex justify-start';
+
+        const bubble = document.createElement('div');
+        bubble.className = isUser
+          ? 'max-w-[85%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-indigo-600 text-white text-sm shadow-sm leading-relaxed'
+          : 'max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm shadow-sm leading-relaxed';
+
+        if (isUser) {
+          bubble.textContent = msg.text;
+        } else {
+          const textDiv = document.createElement('div');
+          textDiv.innerHTML = formatReplyText(msg.text);
+          bubble.appendChild(textDiv);
+
+          // Badge row (mode + Read Aloud)
+          const metaRow = document.createElement('div');
+          metaRow.className = 'mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2 flex-wrap';
+          const badge = document.createElement('span');
+          badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full ' + (msg.online
+            ? 'bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300'
+            : 'bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300');
+          badge.textContent = msg.online
+            ? (msg.grounded ? '🟢 Gemini Live Search' : '🟢 Gemini Online')
+            : '🟡 Local Fallback';
+          metaRow.appendChild(badge);
+
+          const speakBtn = document.createElement('button');
+          speakBtn.type = 'button';
+          speakBtn.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 hover:bg-indigo-100 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition';
+          speakBtn.textContent = '🔊 వినండి';
+          speakBtn.addEventListener('click', () => speakText(msg.text, speakBtn));
+          metaRow.appendChild(speakBtn);
+          bubble.appendChild(metaRow);
+
+          // Actions row
+          if (Array.isArray(msg.actions) && msg.actions.length) {
+            const actWrap = document.createElement('div');
+            actWrap.className = 'mt-2 flex flex-wrap gap-1.5';
+            msg.actions.forEach(a => {
+              if (!a || !a.type) return;
+              if (a.type === 'open_url' && /^https?:\/\//i.test(a.url || '')) {
+                const el = document.createElement('a');
+                el.href = a.url;
+                el.target = '_blank';
+                el.rel = 'noopener';
+                el.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100';
+                el.textContent = '🔗 ' + (a.label || 'Open');
+                actWrap.appendChild(el);
+              } else if (a.type === 'call_number' && a.number) {
+                const el = document.createElement('a');
+                el.href = 'tel:' + String(a.number).replace(/[^\d+]/g, '');
+                el.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100';
+                el.textContent = '📞 ' + (a.label || a.number);
+                actWrap.appendChild(el);
+              } else if (a.type === 'open_tab' || a.type === 'filter_scope' || a.type === 'search_portals') {
+                const el = document.createElement('button');
+                el.type = 'button';
+                el.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100';
+                const lbl = a.label || (a.type === 'open_tab' ? (TAB_LABELS[a.tab] || a.tab) : (a.type === 'search_portals' ? '🔍 ' + a.query : a.scope));
+                el.textContent = (a.type === 'open_tab' ? '🚀 ' : (a.type === 'search_portals' ? '🔍 ' : '⚡ ')) + lbl;
+                el.addEventListener('click', () => {
+                  window.executeCitizenAiAction(a);
+                  if (a.type === 'open_tab' || a.type === 'search_portals' || a.type === 'filter_scope') {
+                    modal.classList.add('hidden');
+                  }
+                });
+                actWrap.appendChild(el);
+              }
+            });
+            if (actWrap.children.length) bubble.appendChild(actWrap);
+          }
+
+          // Live Google Search grounding sources
+          if (Array.isArray(msg.sources) && msg.sources.length) {
+            const srcWrap = document.createElement('div');
+            srcWrap.className = 'mt-2 flex flex-wrap items-center gap-1.5';
+            const label = document.createElement('span');
+            label.className = 'text-[10px] font-bold text-slate-500 dark:text-slate-400';
+            label.textContent = 'Sources:';
+            srcWrap.appendChild(label);
+            msg.sources.slice(0, 5).forEach(s => {
+              if (!s || !/^https?:\/\//i.test(s.url || '')) return;
+              const a = document.createElement('a');
+              a.href = s.url;
+              a.target = '_blank';
+              a.rel = 'noopener';
+              a.className = 'text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:underline max-w-[180px] truncate';
+              a.textContent = s.title || 'Source';
+              srcWrap.appendChild(a);
+            });
+            bubble.appendChild(srcWrap);
+          }
+
+          if (shouldAutoSpeak && autoSpeak) {
+            setTimeout(() => speakText(msg.text, speakBtn), 80);
+          }
+        }
+
+        wrap.appendChild(bubble);
+        messagesEl.appendChild(wrap);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+
+        if (shouldSave) {
+          history.push({
+            role: msg.role,
+            text: msg.text,
+            actions: msg.actions || [],
+            sources: msg.sources || [],
+            online: Boolean(msg.online),
+            grounded: Boolean(msg.grounded)
+          });
+          saveHistory();
+        }
+      }
+
+      function showTyping() {
+        const el = document.createElement('div');
+        el.id = 'citizen-ai-typing';
+        el.className = 'flex justify-start';
+        el.innerHTML = '<div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-sky-400 inline-flex items-center gap-1.5 text-xs font-semibold"><span>ఆలోచిస్తున్నాను</span><span class="cai-dot"></span><span class="cai-dot"></span><span class="cai-dot"></span></div>';
+        messagesEl.appendChild(el);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function hideTyping() {
+        const el = document.getElementById('citizen-ai-typing');
+        if (el) el.remove();
+      }
+
+      function renderWelcomeIfEmpty() {
+        messagesEl.innerHTML = '';
+        if (history.length > 0) {
+          history.forEach(m => appendMessage(m, false, false));
+          return;
+        }
+        const workerSet = Boolean(getWorkerUrl());
+        appendMessage({
+          role: 'model',
+          text: workerSet
+            ? 'నమస్కారం! నేను మీ Online Ask AI ఏజెంట్. ప్రభుత్వ సేవలు, జీవోలు, ఫీజులు, హెల్ప్‌లైన్ నంబర్ల కోసం అడగండి — లేదా "డాక్యుమెంట్స్ ఓపెన్ చెయ్", "కేంద్ర పోర్టల్స్ చూపించు" అని చెబితే నేనే యాప్‌లో ఓపెన్ చేస్తాను!'
+            : 'నమస్కారం! నేను మీ Ask AI సిటిజన్ ఏజెంట్.\n• పూర్తి **Online Gemini + Live Google Search** కోసం పైన ⚙️ నొక్కి మీ Cloudflare Worker URL ఇవ్వండి (API కీ యాప్‌లో ఉండదు — సేఫ్!).\n• అప్పటివరకు నేను బేసిక్ పోర్టల్స్ & హెల్ప్‌లైన్ సమాచారం వెంటనే ఇస్తాను.',
+          online: workerSet,
+          grounded: false,
+          actions: [
+            { type: 'open_tab', tab: 'docs', label: '📄 డాక్యుమెంట్స్ చెక్‌లిస్ట్' },
+            { type: 'call_number', number: '1930', label: 'Cyber 1930' }
+          ]
+        }, false, false);
+      }
+
+      function localFallbackAnswer(query) {
+        const q = String(query || '').toLowerCase();
+        for (const item of FALLBACK_KB) {
+          if (item.keys.some(k => q.includes(k))) {
+            return {
+              text: item.text,
+              actions: item.actions,
+              sources: [],
+              online: false,
+              grounded: false
+            };
+          }
+        }
+        // Search existing portals in app
+        try {
+          if (typeof window.getAllPortals === 'function') {
+            const terms = q.split(/\s+/).filter(t => t.length >= 2);
+            const matches = (window.getAllPortals() || []).filter(p => {
+              const hay = ((p.title || p.name || '') + ' ' + (p.desc || p.description || '') + ' ' + (p.category || '')).toLowerCase();
+              return terms.some(t => hay.includes(t));
+            }).slice(0, 4);
+            if (matches.length) {
+              return {
+                text: 'మీ ప్రశ్నకు సరిపోయే పోర్టల్స్ యాప్‌లో దొరికాయి:\n' + matches.map(m => '• ' + (m.title || m.name)).join('\n'),
+                actions: matches.filter(m => m.url || m.link).map(m => ({ type: 'open_url', url: m.url || m.link, label: (m.title || m.name || 'Portal').slice(0, 24) })),
+                sources: [],
+                online: false,
+                grounded: false
+              };
+            }
+          }
+        } catch (_) {}
+        return {
+          text: 'ఈ ప్రశ్నకు పూర్తి సమాధానం & తాజా ప్రభుత్వ అప్‌డేట్లు తెలుసుకోవడానికి పైన ⚙️ సెట్టింగ్స్‌లో మీ Cloudflare Worker URL ను కనెక్ట్ చేయండి. (పాన్, RBI, సైబర్ 1930, ఫోన్ పోయింది, హాస్పిటల్స్, PF గురించి అడిగితే ఇప్పుడు వెంటనే చెప్తాను!)',
+          actions: [
+            { type: 'open_tab', tab: 'portals', label: '🏠 అన్ని పోర్టల్స్' }
+          ],
+          sources: [],
+          online: false,
+          grounded: false
+        };
+      }
+
+      async function sendQuestion(rawText) {
+        const text = String(rawText || '').trim();
+        if (!text) return;
+        input.value = '';
+        appendMessage({ role: 'user', text }, true, false);
+        sendBtn.disabled = true;
+        showTyping();
+
+        const workerUrl = getWorkerUrl();
+        if (!workerUrl) {
+          setTimeout(() => {
+            hideTyping();
+            const fb = localFallbackAnswer(text);
+            appendMessage({ role: 'model', ...fb }, true, true);
+            const autoAct = (fb.actions || []).find(a => a.auto);
+            if (autoAct) setTimeout(() => window.executeCitizenAiAction(autoAct), 250);
+            sendBtn.disabled = false;
+          }, 180);
+          return;
+        }
+
+        try {
+          const payload = {
+            message: text,
+            history: history.slice(-12).map(m => ({ role: m.role, text: m.text })),
+            context: getActiveAppContext(text)
+          };
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 25000);
+          const res = await fetch(workerUrl + '/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: ctrl.signal
+          });
+          clearTimeout(tid);
+
+          if (!res.ok) {
+            throw new Error('HTTP ' + res.status);
+          }
+          const data = await res.json();
+          hideTyping();
+          updateStatusUI('🟢 Online AI కనెక్ట్ అయ్యింది (Gemini + Live Search)', 'bg-emerald-300');
+          const msgObj = {
+            role: 'model',
+            text: data.reply || 'సమాధానం రాలేదు. మరలా అడగండి.',
+            actions: Array.isArray(data.actions) ? data.actions : [],
+            sources: Array.isArray(data.sources) ? data.sources : [],
+            online: true,
+            grounded: Boolean(data.grounded)
+          };
+          appendMessage(msgObj, true, true);
+          // Execute explicit auto:true navigation actions
+          const autoActions = msgObj.actions.filter(a => a && a.auto && (a.type === 'open_tab' || a.type === 'filter_scope' || a.type === 'search_portals'));
+          autoActions.forEach(a => setTimeout(() => window.executeCitizenAiAction(a), 300));
+        } catch (err) {
+          hideTyping();
+          updateStatusUI('🟠 Worker స్పందించలేదు — Fallback మోడ్', 'bg-amber-400');
+          const fb = localFallbackAnswer(text);
+          fb.text = '⚠️ ఆన్‌లైన్ Worker తో కనెక్ట్ కాలేకపోయాను (' + (err.name === 'AbortError' ? 'Timeout' : err.message) + '). లోకల్ సమాచారం:\n\n' + fb.text;
+          appendMessage({ role: 'model', ...fb }, true, true);
+        } finally {
+          sendBtn.disabled = false;
+        }
+      }
+
+      // Wire events
+      fab.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        updateStatusUI();
+        renderWelcomeIfEmpty();
+        setTimeout(() => input.focus(), 100);
+      });
+      closeBtn.addEventListener('click', () => {
+        stopSpeaking();
+        modal.classList.add('hidden');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          stopSpeaking();
+          modal.classList.add('hidden');
+        }
+      });
+
+      ttsToggle.addEventListener('click', () => {
+        autoSpeak = !autoSpeak;
+        try { localStorage.setItem(STORAGE_TTS_KEY, autoSpeak ? '1' : '0'); } catch (_) {}
+        updateTtsBtn();
+        if (!autoSpeak) stopSpeaking();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        stopSpeaking();
+        history = [];
+        saveHistory();
+        renderWelcomeIfEmpty();
+      });
+
+      settingsBtn.addEventListener('click', () => {
+        settingsBox.classList.toggle('hidden');
+        workerInput.value = getWorkerUrl();
+      });
+
+      workerSaveBtn.addEventListener('click', async () => {
+        const val = workerInput.value.trim().replace(/\/+$/, '');
+        if (!val) {
+          setWorkerUrl('');
+          workerMsg.textContent = 'Worker URL క్లియర్ చేయబడింది.';
+          updateStatusUI();
+          return;
+        }
+        if (!/^https:\/\//i.test(val) && !/^http:\/\/(localhost|127\.0\.0\.1)/i.test(val)) {
+          workerMsg.textContent = '⚠️ దయచేసి సరైన https:// Cloudflare Worker URL ఇవ్వండి.';
+          return;
+        }
+        workerMsg.textContent = 'కనెక్షన్ చెక్ చేస్తున్నాను...';
+        try {
+          const res = await fetch(val + '/health');
+          const d = await res.json();
+          setWorkerUrl(val);
+          if (d && d.ok) {
+            workerMsg.textContent = '✅ కనెక్ట్ అయ్యింది! మోడల్: ' + (d.model || 'Gemini') + ' (Live Search ON)';
+            updateStatusUI('🟢 Online AI కనెక్ట్ అయ్యింది (Gemini + Live Search)', 'bg-emerald-300');
+          } else {
+            workerMsg.textContent = '⚠️ Worker దొరికింది, కానీ GEMINI_API_KEY secret ఇంకా సెట్ కాలేదు.';
+            updateStatusUI('🟡 Worker Key సెట్ చేయాలి', 'bg-amber-300');
+          }
+        } catch (_) {
+          setWorkerUrl(val);
+          workerMsg.textContent = 'URL సేవ్ అయ్యింది, కానీ ఇప్పుడు /health టెస్ట్ కాలేదు (ఇంటర్నెట్ లేదా CORS చెక్ చేయండి).';
+          updateStatusUI();
+        }
+      });
+
+      chipsWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-q]');
+        if (!btn) return;
+        sendQuestion(btn.getAttribute('data-q'));
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendQuestion(input.value);
+      });
+
+      window.addEventListener('online', () => updateStatusUI());
+      window.addEventListener('offline', () => updateStatusUI());
+
+      // Voice input (Mic)
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR && micBtn) {
+        let rec = null;
+        micBtn.addEventListener('click', () => {
+          try {
+            if (rec) { rec.stop(); rec = null; micBtn.textContent = '🎙️'; return; }
+            rec = new SR();
+            const langSel = document.getElementById('lang-select');
+            const uiLang = langSel ? langSel.value : 'te';
+            rec.lang = uiLang === 'en' ? 'en-IN' : (uiLang === 'hi' ? 'hi-IN' : 'te-IN');
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+            micBtn.textContent = '🔴';
+            rec.onresult = (ev) => {
+              const spoken = ev.results?.[0]?.[0]?.transcript || '';
+              if (spoken) sendQuestion(spoken);
+            };
+            rec.onerror = () => { micBtn.textContent = '🎙️'; rec = null; };
+            rec.onend = () => { micBtn.textContent = '🎙️'; rec = null; };
+            rec.start();
+          } catch (_) {
+            micBtn.textContent = '🎙️';
+            rec = null;
+          }
+        });
+      } else if (micBtn) {
+        micBtn.classList.add('opacity-50');
+      }
+
+      updateStatusUI();
+    })();
+  </script>
+
 </body>
 </html>
