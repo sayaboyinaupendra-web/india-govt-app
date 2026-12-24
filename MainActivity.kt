@@ -24,6 +24,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
+    private var pendingGeoOrigin: String? = null
+    private var pendingGeoCallback: GeolocationPermissions.Callback? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +64,8 @@ class MainActivity : AppCompatActivity() {
                     this@MainActivity, Manifest.permission.ACCESS_FINE_LOCATION
                 ) == PackageManager.PERMISSION_GRANTED
                 if (!hasLoc) {
+                    pendingGeoOrigin = origin
+                    pendingGeoCallback = callback
                     ActivityCompat.requestPermissions(
                         this@MainActivity,
                         arrayOf(
@@ -70,8 +74,9 @@ class MainActivity : AppCompatActivity() {
                         ),
                         1001
                     )
+                } else {
+                    callback?.invoke(origin, true, false)
                 }
-                callback?.invoke(origin, true, false)
             }
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 if (newProgress < 100) {
@@ -153,6 +158,73 @@ class MainActivity : AppCompatActivity() {
             }
 
             @android.webkit.JavascriptInterface
+            fun requestFreshLocation() {
+                runOnUiThread {
+                    val hasFine = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                    val hasCoarse = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                    if (!hasFine && !hasCoarse) {
+                        ActivityCompat.requestPermissions(
+                            this@MainActivity,
+                            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+                            1001
+                        )
+                        return@runOnUiThread
+                    }
+                    try {
+                        val lm = getSystemService(LOCATION_SERVICE) as android.location.LocationManager
+                        val provider = if (lm.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER))
+                            android.location.LocationManager.GPS_PROVIDER
+                        else
+                            android.location.LocationManager.NETWORK_PROVIDER
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                            lm.getCurrentLocation(provider, null, mainExecutor) { loc ->
+                                if (loc != null) {
+                                    webView.evaluateJavascript("window.__onNativeGps && window.__onNativeGps(${loc.latitude}, ${loc.longitude}, ${loc.accuracy})", null)
+                                }
+                            }
+                        } else {
+                            @Suppress("DEPRECATION")
+                            lm.requestSingleUpdate(provider, object : android.location.LocationListener {
+                                override fun onLocationChanged(loc: android.location.Location) {
+                                    webView.evaluateJavascript("window.__onNativeGps && window.__onNativeGps(${loc.latitude}, ${loc.longitude}, ${loc.accuracy})", null)
+                                }
+                            }, mainLooper)
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+            }
+
+            @android.webkit.JavascriptInterface
+            fun getNativeLocation(): String {
+                return try {
+                    val hasFine = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                    val hasCoarse = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                    if (!hasFine && !hasCoarse) {
+                        runOnUiThread {
+                            ActivityCompat.requestPermissions(
+                                this@MainActivity,
+                                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+                                1001
+                            )
+                        }
+                        return ""
+                    }
+                    val lm = getSystemService(LOCATION_SERVICE) as android.location.LocationManager
+                    val now = System.currentTimeMillis()
+                    val gps = lm.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER)
+                    val net = lm.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
+                    val loc = listOfNotNull(gps, net)
+                        .filter { (now - it.time) < 120_000L }
+                        .minByOrNull { it.accuracy }
+                    if (loc != null) "${loc.latitude},${loc.longitude}" else ""
+                } catch (e: Exception) {
+                    ""
+                }
+            }
+
+            @android.webkit.JavascriptInterface
             fun openInExternalBrowser(url: String) {
                 runOnUiThread {
                     try {
@@ -196,5 +268,19 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 1001) {
+            val granted = grantResults.any { it == PackageManager.PERMISSION_GRANTED }
+            pendingGeoCallback?.invoke(pendingGeoOrigin, granted, false)
+            pendingGeoCallback = null
+            pendingGeoOrigin = null
+        }
     }
 }
