@@ -599,6 +599,37 @@
     /* Keep language dropdown & numbers crisp */
     .skiptranslate { }
 
+
+    /* Dark Mode & Accessibility Font Scaling */
+    body.dark-mode { background: #0f172a !important; color: #f1f5f9 !important; }
+    body.dark-mode main { color: #f1f5f9; }
+    body.dark-mode .card-hover,
+    body.dark-mode #quick-home-grid,
+    body.dark-mode #recent-services-bar,
+    body.dark-mode #docs-section article {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .text-slate-900,
+    body.dark-mode .text-slate-800 { color: #f8fafc !important; }
+    body.dark-mode .text-slate-700,
+    body.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark-mode .bg-white,
+    body.dark-mode .bg-white\/95,
+    body.dark-mode .bg-white\/90 { background-color: #1e293b !important; }
+    body.dark-mode .bg-slate-50,
+    body.dark-mode .bg-slate-100 { background-color: #0f172a !important; color: #e2e8f0 !important; }
+    body.dark-mode input,
+    body.dark-mode select { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+    body.dark-mode .qgrid-btn { background-color: #0f172a !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+    .wa-share-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 800;
+      background: #16a34a; color: #fff; border: none; cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .wa-share-btn:hover { background: #15803d; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
@@ -632,6 +663,11 @@
             <span id="app-openmode-label">అడుగు (Ask)</span>
           </button>
 
+          <div id="a11y-toolbar" class="inline-flex items-center gap-1 bg-white/15 border border-white/25 rounded-xl px-1.5 py-1 text-white shrink-0">
+            <button id="font-dec-btn" type="button" title="Decrease font size" class="px-2 py-1 rounded-lg hover:bg-white/20 text-xs font-extrabold cursor-pointer">A-</button>
+            <button id="font-inc-btn" type="button" title="Increase font size" class="px-2 py-1 rounded-lg hover:bg-white/20 text-xs font-extrabold cursor-pointer">A+</button>
+            <button id="dark-mode-btn" type="button" title="Dark Mode" class="px-2 py-1 rounded-lg hover:bg-white/20 text-xs font-extrabold cursor-pointer">🌙</button>
+          </div>
           <div class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">
             <i data-lucide="languages" class="w-4 h-4 text-amber-300 shrink-0"></i>
             <select
@@ -776,6 +812,14 @@
           <i data-lucide="hospital" class="w-4 h-4"></i>
           <span id="mode-health-label">హాస్పిటల్స్ & మెడికల్</span>
         </button>
+        <button
+          id="mode-docs-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 text-white/90 hover:bg-white/20"
+        >
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span id="mode-docs-label">డాక్యుమెంట్స్ చెక్‌లిస్ట్</span>
+        </button>
         </div>
       </div>
 
@@ -872,6 +916,10 @@
 
     <!-- Home Dashboard: 1-Tap Quick Services Grid (Shown ONLY on Home / Websites tab) -->
     <section id="quick-home-grid" class="mb-5 rounded-3xl bg-white/95 border border-slate-200/80 shadow-md p-3.5 sm:p-4"></section>
+    <!-- Permanent Recently Viewed Bar (Shown ONLY on Home / Websites tab) -->
+    <section id="recent-services-bar" class="mb-4 rounded-2xl bg-white/95 border border-slate-200/80 shadow-sm px-3.5 py-2.5"></section>
+    <!-- Permanent Offline Documents Checklist Section -->
+    <section id="docs-section" class="hidden space-y-4"></section>
     <!-- Status Bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <p id="results-count" class="text-xs sm:text-sm text-slate-600 font-medium"></p>
@@ -10885,6 +10933,8 @@
       const m = state.mode || 'portals';
       const allMap = {
         'quick-home-grid': m === 'portals',
+        'recent-services-bar': m === 'portals',
+        'docs-section': m === 'docs',
         'portal-grid': m === 'portals',
         'cards-grid': m === 'portals',
         'gov-scope-bar': m === 'portals',
@@ -11162,7 +11212,7 @@
       ];
 
       let collapsed = false;
-      try { collapsed = localStorage.getItem('ap_hub_qgrid_hide') === '1'; } catch (_) {}
+      collapsed = false; try { localStorage.removeItem('ap_hub_qgrid_hide'); } catch (_) {}
 
       window.renderQuickHomeGrid = function () {
         const el = document.getElementById('quick-home-grid');
@@ -11183,10 +11233,7 @@
         el.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-xs sm:text-sm font-extrabold text-slate-800">${pack.title}</h2>
-            <button id="qgrid-toggle-btn" type="button"
-              class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer shrink-0">
-              ${collapsed ? '▼ ' + pack.show : '▲ ' + pack.hide}
-            </button>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 shrink-0">1-Tap</span>
           </div>
           ${gridHtml}
         `;
@@ -11227,6 +11274,199 @@
       if (ls) ls.addEventListener('change', () => setTimeout(() => window.renderQuickHomeGrid(), 30));
 
       window.renderQuickHomeGrid();
+    })();
+  </script>
+
+
+  <script>
+    (function initPermanentEnhancements() {
+      // ===== A) A- / A+ Font Scaling & Dark Mode (Permanent, Saved) =====
+      let fontScale = 100;
+      let isDark = false;
+      try {
+        fontScale = Math.min(130, Math.max(90, parseInt(localStorage.getItem('ap_hub_font_scale') || '100', 10) || 100));
+        isDark = localStorage.getItem('ap_hub_dark_mode') === '1';
+      } catch (_) {}
+
+      function applyA11y() {
+        document.documentElement.style.fontSize = fontScale + '%';
+        document.body.classList.toggle('dark-mode', isDark);
+        const dm = document.getElementById('dark-mode-btn');
+        if (dm) dm.textContent = isDark ? '☀️' : '🌙';
+      }
+      applyA11y();
+
+      document.getElementById('font-dec-btn')?.addEventListener('click', () => {
+        fontScale = Math.max(90, fontScale - 10);
+        try { localStorage.setItem('ap_hub_font_scale', String(fontScale)); } catch (_) {}
+        applyA11y();
+      });
+      document.getElementById('font-inc-btn')?.addEventListener('click', () => {
+        fontScale = Math.min(130, fontScale + 10);
+        try { localStorage.setItem('ap_hub_font_scale', String(fontScale)); } catch (_) {}
+        applyA11y();
+      });
+      document.getElementById('dark-mode-btn')?.addEventListener('click', () => {
+        isDark = !isDark;
+        try { localStorage.setItem('ap_hub_dark_mode', isDark ? '1' : '0'); } catch (_) {}
+        applyA11y();
+      });
+
+      // ===== B) Permanent Offline Documents Checklist =====
+      const DOCS_I18N = {
+        te: { tab:'డాక్యుమెంట్స్ చెక్‌లిస్ట్', title:'📋 అవసరమైన పత్రాల చెక్‌లిస్ట్ (ఆఫ్‌లైన్ గైడ్)', sub:'మీసేవ / ప్రభుత్వ కార్యాలయాలకు వెళ్లే ముందు ఈ పత్రాలు సిద్ధంగా ఉంచుకోండి.' },
+        en: { tab:'Docs Checklist', title:'📋 Required Documents Checklist (Offline Guide)', sub:'Keep these documents ready before visiting MeeSeva or government offices.' },
+        hi: { tab:'दस्तावेज़ चेकलिस्ट', title:'📋 आवश्यक दस्तावेज़ चेकलिस्ट (ऑफ़लाइन गाइड)', sub:'सरकारी कार्यालय जाने से पहले ये दस्तावेज़ तैयार रखें।' },
+        ta: { tab:'ஆவணப் பட்டியல்', title:'📋 தேவையான ஆவணங்கள் பட்டியல்', sub:'அரசு அலுவலகத்திற்குச் செல்லும் முன் இவற்றை தயாராக வைத்திருக்கவும்.' },
+        kn: { tab:'ದಾಖಲೆ ಪಟ್ಟಿ', title:'📋 ಅಗತ್ಯ ದಾಖಲೆಗಳ ಪಟ್ಟಿ', sub:'ಸರ್ಕಾರಿ ಕಚೇರಿಗೆ ಹೋಗುವ ಮೊದಲು ಈ ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ.' },
+        ml: { tab:'രേഖകളുടെ പട്ടിക', title:'📋 ആവശ്യമായ രേഖകളുടെ പട്ടിക', sub:'സർക്കാർ ഓഫീസിൽ പോകുന്നതിനു മുമ്പ് ഇവ കരുതുക.' },
+        mr: { tab:'कागदपत्रे यादी', title:'📋 आवश्यक कागदपत्रांची यादी', sub:'सरकारी कार्यालयात जाण्यापूर्वी ही कागदपत्रे सोबत ठेवा.' }
+      };
+
+      const DOC_LIST = [
+        { icon:'💳', te:'కొత్త పాన్ కార్డ్ (New PAN)', en:'New PAN Card', fee:'₹107 (Physical) / ₹72 (e-PAN)', docsTe:['ఆధార్ కార్డ్ (మొబైల్ లింక్ తప్పనిసరి)','2 పాస్‌పోర్ట్ సైజు ఫోటోలు (ఆఫ్‌లైన్ అయితే)','పుట్టిన తేదీ రుజువు (SSC / జనన ధృవీకరణ / ఆధార్)','చిరునామా రుజువు (ఆధార్ / ఓటర్ ID)'], docsEn:['Aadhaar Card (with linked mobile)','2 Passport-size photos (if offline)','Date of Birth proof (SSC / Birth Cert / Aadhaar)','Address proof (Aadhaar / Voter ID)'] },
+        { icon:'🛂', te:'పాస్‌పోర్ట్ (Passport)', en:'Passport', fee:'Official fee at Passport Seva', docsTe:['ఆధార్ కార్డ్ / ఓటర్ ID / PAN','పుట్టిన తేదీ రుజువు (SSC మెమో / జనన ధృవీకరణ)','చిరునామా రుజువు (బ్యాంక్ పాస్‌బుక్ / కరెంట్ బిల్)','అపాయింట్‌మెంట్ రసీదు (Passport Seva)'], docsEn:['Aadhaar Card / Voter ID / PAN','Date of Birth proof (SSC / Birth Cert)','Address proof (Bank Passbook / Utility Bill)','Appointment Receipt (Passport Seva)'] },
+        { icon:'🗳️', te:'ఓటర్ ID (Voter ID — Form 6)', en:'Voter ID (Form 6)', fee:'₹0 (ఉచితం / Free)', docsTe:['పాస్‌పోర్ట్ సైజు కలర్ ఫోటో','వయస్సు రుజువు (18+ ఏళ్లు: SSC / ఆధార్ / జనన ధృవీకరణ)','నివాస రుజువు (ఆధార్ / రేషన్ కార్డు / కరెంట్ బిల్)'], docsEn:['Passport-size colour photo','Age proof (18+: SSC / Aadhaar / Birth Cert)','Address proof (Aadhaar / Ration / Utility Bill)'] },
+        { icon:'🍚', te:'కొత్త రేషన్ కార్డు (Ration Card)', en:'New Ration Card', fee:'State MeeSeva / Grama Sachivalayam fee', docsTe:['కుటుంబ సభ్యులందరి ఆధార్ కార్డులు','కుటుంబ ఆదాయ ధృవీకరణ పత్రం','నివాస రుజువు (కరెంట్ బిల్ / ఇంటి పన్ను రసీదు)','కుటుంబ గ్రూప్ ఫోటో & మొబైల్ నంబర్'], docsEn:['Aadhaar cards of all family members','Family Income Certificate','Address proof (Electricity Bill / House Tax)','Family photo & mobile number'] },
+        { icon:'📄', te:'కుల / ఆదాయ ధృవీకరణ (Caste & Income)', en:'Caste & Income Certificate', fee:'State MeeSeva / e-District fee', docsTe:['ఆధార్ కార్డ్ & రేషన్ కార్డు','SSC మెమో / స్కూల్ బోనఫైడ్ (కులం కోసం)','పాత కుల ధృవీకరణ పత్రం (ఉంటే)','జీతపు స్లిప్ / ఆదాయ డిక్లరేషన్'], docsEn:['Aadhaar Card & Ration Card','SSC Memo / School Bonafide (for Caste)','Old Caste Certificate (if available)','Salary slip / Income self-declaration'] },
+        { icon:'🗺️', te:'EC / అడంగల్ / 1-B (భూమి రికార్డులు)', en:'EC / Adangal / 1-B Land Records', fee:'Official Meebhoomi / IGRS fee', docsTe:['సర్వే నంబర్ / పట్టా నంబర్ / డోర్ నంబర్','జిల్లా, మండలం, గ్రామం పేరు','ఆధార్ నంబర్ & మొబైల్ (e-Sign కాపీ కోసం)'], docsEn:['Survey No. / Patta No. / Door No.','District, Mandal & Village name','Aadhaar & mobile (for signed copy)'] }
+      ];
+
+      window.renderDocsSection = function () {
+        const sec = document.getElementById('docs-section');
+        if (!sec) return;
+        const lang = (typeof state !== 'undefined' && state.lang) || 'te';
+        const isTe = lang === 'te';
+        const t = DOCS_I18N[lang] || DOCS_I18N.en;
+        const lbl = document.getElementById('mode-docs-label');
+        if (lbl) lbl.textContent = t.tab;
+        const btn = document.getElementById('mode-docs-btn');
+        if (btn) {
+          const base = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0';
+          btn.className = (typeof state !== 'undefined' && state.mode === 'docs')
+            ? base + ' bg-gradient-to-r from-cyan-500 to-teal-600 text-white shadow-md'
+            : base + ' text-white/90 hover:bg-white/20';
+        }
+        sec.innerHTML = `
+          <div class="rounded-3xl p-5 bg-gradient-to-r from-cyan-700 via-teal-700 to-emerald-700 text-white shadow-lg">
+            <h2 class="text-lg sm:text-2xl font-extrabold">${t.title}</h2>
+            <p class="text-xs sm:text-sm text-cyan-50 mt-1">${t.sub}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${DOC_LIST.map(d => `
+              <article class="card-hover bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${d.icon} ${isTe ? d.te : d.en}</h3>
+                </div>
+                <div class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 inline-block w-fit">💰 ${d.fee}</div>
+                <ul class="space-y-1.5 text-xs text-slate-700">
+                  ${(isTe ? d.docsTe : d.docsEn).map(item => `<li class="flex items-start gap-1.5"><span>✅</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      };
+
+      document.getElementById('mode-docs-btn')?.addEventListener('click', () => {
+        if (typeof state !== 'undefined') state.mode = 'docs';
+        window.renderDocsSection();
+        if (typeof window.enforceStrictTabIsolation === 'function') window.enforceStrictTabIsolation();
+        const cnt = document.getElementById('results-count');
+        if (cnt) cnt.textContent = (state.lang === 'te' ? '6 ముఖ్యమైన డాక్యుమెంట్ గైడ్‌లు (ఆఫ్‌లైన్)' : '6 Essential Document Checklists (Offline)');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      // ===== C) Permanent Recently Viewed Services Bar =====
+      const REC_KEY = 'ap_hub_recent_items_v1';
+      function getRecent() {
+        try { return JSON.parse(localStorage.getItem(REC_KEY) || '[]').slice(0, 6); } catch (_) { return []; }
+      }
+      function addRecent(label, url) {
+        if (!label) return;
+        const clean = String(label).replace(/\s+/g, ' ').trim().slice(0, 40);
+        if (!clean) return;
+        let list = getRecent().filter(x => x.label !== clean);
+        list.unshift({ label: clean, url: url || '' });
+        list = list.slice(0, 6);
+        try { localStorage.setItem(REC_KEY, JSON.stringify(list)); } catch (_) {}
+        window.renderRecentBar();
+      }
+      window.renderRecentBar = function () {
+        const bar = document.getElementById('recent-services-bar');
+        if (!bar) return;
+        const lang = (typeof state !== 'undefined' && state.lang) || 'te';
+        const heading = lang === 'te' ? '🕘 ఇటీవల చూసినవి:' : (lang === 'hi' ? '🕘 हाल में देखे गए:' : '🕘 Recent:');
+        const list = getRecent();
+        if (!list.length) {
+          const hint = lang === 'te' ? 'మీరు ఓపెన్ చేసే పోర్టల్స్ / సేవలు ఇక్కడ వెంటనే కనిపిస్తాయి.' : 'Services you open will appear here for 1-tap access.';
+          bar.innerHTML = `<div class="flex flex-wrap items-center gap-2 text-xs text-slate-600"><span class="font-extrabold text-slate-800">${heading}</span><span>${hint}</span></div>`;
+          return;
+        }
+        bar.innerHTML = `<div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold text-slate-800 shrink-0">${heading}</span>
+          ${list.map(it => it.url
+            ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 transition truncate max-w-[180px]">${it.label}</a>`
+            : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${it.label}</span>`
+          ).join('')}
+        </div>`;
+      };
+      window.renderRecentBar();
+
+      // Track clicks on external links inside cards for Recent Bar
+      document.addEventListener('click', (ev) => {
+        const a = ev.target && ev.target.closest ? ev.target.closest('article a[href^="http"]') : null;
+        if (!a) return;
+        const card = a.closest('article');
+        const h = card ? card.querySelector('h3, h4') : null;
+        addRecent(h ? h.textContent : a.textContent, a.href);
+      }, true);
+
+      // ===== D) Permanent WhatsApp Share Button on Portal, Officer & Hospital Cards =====
+      function attachShareButtons() {
+        const allP = (typeof getAllPortals === 'function') ? getAllPortals() : [];
+        document.querySelectorAll('#portal-grid article, #officers-grid article, #health-section article').forEach((card) => {
+          if (card.querySelector('.wa-share-btn')) return;
+          const titleEl = card.querySelector('h3, h4, .font-extrabold');
+          if (!titleEl) return;
+          const title = titleEl.textContent.replace(/\s+/g, ' ').trim();
+          const linkEl = card.querySelector('a[href^="http"], a[href^="tel:"]');
+          let link = linkEl ? (linkEl.getAttribute('href') || '') : '';
+          if (!link) {
+            const matched = allP.find(p => (p.te && title.includes(p.te.slice(0, 12))) || (p.en && title.toLowerCase().includes(p.en.toLowerCase().slice(0, 12))));
+            if (matched && matched.url) link = matched.url;
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wa-share-btn mt-2 w-fit';
+          btn.title = 'Share on WhatsApp';
+          btn.textContent = '📲 WhatsApp Share';
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const msg = link ? `${title}\n${link}` : title;
+            window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+          });
+          card.appendChild(btn);
+        });
+      }
+
+      // Hook into render() safely without extra overhead
+      const _prevWrap = window.render;
+      if (typeof _prevWrap === 'function' && !window.__permEnhWrapped) {
+        window.__permEnhWrapped = true;
+        window.render = function () {
+          const r = _prevWrap.apply(this, arguments);
+          window.renderDocsSection();
+          window.renderRecentBar();
+          setTimeout(attachShareButtons, 15);
+          return r;
+        };
+      }
+      setTimeout(() => {
+        window.renderDocsSection();
+        window.renderRecentBar();
+        attachShareButtons();
+      }, 150);
     })();
   </script>
 
