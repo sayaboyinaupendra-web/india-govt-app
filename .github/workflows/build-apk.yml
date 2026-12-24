@@ -17,6 +17,20 @@ jobs:
           gradle-version: '8.7'
       - name: Accept SDK Licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Prepare Android Project
+        run: |
+          if [ ! -f app/build.gradle.kts ]; then
+            mkdir -p app/src/main/java/in/indiagovt/serviceshub app/src/main/assets app/src/main/res/layout app/src/main/res/mipmap-xxxhdpi
+            [ -f MainActivity.kt ] && cp -f MainActivity.kt app/src/main/java/in/indiagovt/serviceshub/MainActivity.kt
+            [ -f index.html ] && cp -f index.html app/src/main/assets/index.html
+            [ -f ic_launcher.png ] && cp -f ic_launcher.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png && cp -f ic_launcher.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            printf 'pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }\nrootProject.name = "APGovtServicesHub"\ninclude(":app")\n' > settings.gradle.kts
+            printf 'plugins {\n    id("com.android.application") version "8.5.2" apply false\n    id("org.jetbrains.kotlin.android") version "1.9.24" apply false\n}\n' > build.gradle.kts
+            printf 'org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nandroid.nonTransitiveRClass=true\nkotlin.code.style=official\n' > gradle.properties
+            printf 'plugins {\n    id("com.android.application")\n    id("org.jetbrains.kotlin.android")\n}\nandroid {\n    namespace = "in.indiagovt.serviceshub"\n    compileSdk = 34\n    defaultConfig {\n        applicationId = "in.indiagovt.serviceshub"\n        minSdk = 24\n        targetSdk = 34\n        versionCode = 1\n        versionName = "1.0"\n    }\n    buildTypes { release { isMinifyEnabled = false } }\n    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }\n    kotlinOptions { jvmTarget = "17" }\n}\ndependencies {\n    implementation("androidx.core:core-ktx:1.13.1")\n    implementation("androidx.appcompat:appcompat:1.7.0")\n    implementation("com.google.android.material:material:1.12.0")\n}\n' > app/build.gradle.kts
+            printf '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <application android:allowBackup="true" android:icon="@mipmap/ic_launcher" android:label="Rights of the People of India" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:usesCleartextTraffic="true" android:theme="@style/Theme.Material3.DayNight.NoActionBar">\n        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>\n' > app/src/main/AndroidManifest.xml
+            printf '<?xml version="1.0" encoding="utf-8"?>\n<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">\n    <WebView android:id="@+id/webView" android:layout_width="match_parent" android:layout_height="match_parent" />\n    <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="3dp" android:visibility="gone" />\n</FrameLayout>\n' > app/src/main/res/layout/activity_main.xml
+          fi
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
