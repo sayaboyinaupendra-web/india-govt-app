@@ -3680,8 +3680,8 @@
         <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white shadow-xl border border-indigo-400/30 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">🛡️ ${escapeHtml((window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en).iasTitle)}</h2>
-              <p class="text-[11px] sm:text-xs text-indigo-100/90 mt-0.5">${escapeHtml((window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en).iasSub)}</p>
+              <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">🛡️ ${escapeHtml((((window.FULL_APP_I18N && (window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en)) || { hrcTitle: 'Human Rights Commission (NHRC & SHRC)', hrcSub: 'State-wise SHRC details & NHRC portals.', iasTitle: 'State IAS, IPS & SI / CI / SHO Directory', iasSub: 'Verified Chief Secretary (IAS), DGP (IPS) & station finder.' })).iasTitle)}</h2>
+              <p class="text-[11px] sm:text-xs text-indigo-100/90 mt-0.5">${escapeHtml((((window.FULL_APP_I18N && (window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en)) || { hrcTitle: 'Human Rights Commission (NHRC & SHRC)', hrcSub: 'State-wise SHRC details & NHRC portals.', iasTitle: 'State IAS, IPS & SI / CI / SHO Directory', iasSub: 'Verified Chief Secretary (IAS), DGP (IPS) & station finder.' })).iasSub)}</p>
             </div>
             <label class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-xl border border-white/20 shrink-0">
               <span class="text-[11px] font-bold text-amber-200">🗺️ ${isTe ? 'రాష్ట్రం:' : 'State:'}</span>
@@ -4440,7 +4440,7 @@
       setTxt('app-subtitle', pack.appSubtitle);
       setTxt('state-select-label', pack.stateLabel);
       setTxt('primary-add-label', pack.addSite);
-      setTxt('reset-filters-btn', pack.reset);
+      setTxt('reset-filters-label', pack.reset);
       const sIn = document.getElementById('search-input');
       if (sIn && pack.searchPh) sIn.placeholder = pack.searchPh;
       Object.keys(pack.tabs).forEach((k) => {
@@ -4542,7 +4542,7 @@
       });
       const mmBtn = document.getElementById('manamitra-quick-btn');
       if (mmBtn) mmBtn.classList.toggle('hidden', !isAP);
-      document.getElementById('reset-filters-label').textContent = t.resetFilters;
+      const _rfl = document.getElementById('reset-filters-label'); if (_rfl) _rfl.textContent = t.resetFilters;
       document.getElementById('empty-title').textContent = t.emptyTitle;
       document.getElementById('empty-desc').textContent = t.emptyDesc;
       document.getElementById('empty-reset-label').textContent = t.emptyReset;
@@ -6377,6 +6377,7 @@
       if (empty) empty.classList.add('hidden');
       if (gBar) gBar.classList.add('hidden');
       sec.classList.remove('hidden');
+      sec.style.display = 'block';
 
       const nT = NEARBY_I18N[state.lang] || NEARBY_I18N.en;
       const stObj = getSelectedStateObj();
@@ -6850,8 +6851,8 @@
         <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#7f1d1d] via-[#9f1239] to-[#b45309] text-white shadow-xl border border-rose-300/35 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">⚖️ ${escapeHtml((window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en).hrcTitle)}</h2>
-              <p class="text-xs sm:text-sm text-rose-50/95 mt-1">${escapeHtml((window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en).hrcSub)}</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">⚖️ ${escapeHtml((((window.FULL_APP_I18N && (window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en)) || { hrcTitle: 'Human Rights Commission (NHRC & SHRC)', hrcSub: 'State-wise SHRC details & NHRC portals.', iasTitle: 'State IAS, IPS & SI / CI / SHO Directory', iasSub: 'Verified Chief Secretary (IAS), DGP (IPS) & station finder.' })).hrcTitle)}</h2>
+              <p class="text-xs sm:text-sm text-rose-50/95 mt-1">${escapeHtml((((window.FULL_APP_I18N && (window.FULL_APP_I18N[state.lang] || window.FULL_APP_I18N.en)) || { hrcTitle: 'Human Rights Commission (NHRC & SHRC)', hrcSub: 'State-wise SHRC details & NHRC portals.', iasTitle: 'State IAS, IPS & SI / CI / SHO Directory', iasSub: 'Verified Chief Secretary (IAS), DGP (IPS) & station finder.' })).hrcSub)}</p>
             </div>
             <label class="flex items-center gap-2 bg-black/20 px-3 py-2 rounded-xl border border-white/20 shrink-0">
               <span class="text-[11px] font-bold text-amber-200">🗺️ ${isTe ? 'రాష్ట్రం:' : 'State:'}</span>
@@ -7120,13 +7121,16 @@
       }
     });
     document.getElementById('mode-hrc-btn')?.addEventListener('click', () => {
-      if (state.mode !== 'hrc') {
-        state.mode = 'hrc';
-        state.search = '';
-        const si = document.getElementById('search-input');
-        if (si) si.value = '';
-        render();
-      }
+      state.mode = 'hrc';
+      state.search = '';
+      const si = document.getElementById('search-input');
+      if (si) si.value = '';
+      render();
+      if (typeof renderHrcTab === 'function') renderHrcTab();
+      const _hs = document.getElementById('hrc-section');
+      if (_hs) { _hs.classList.remove('hidden'); _hs.style.display = ''; }
+      if (typeof window.enforceStrictTabIsolation === 'function') window.enforceStrictTabIsolation();
+      if (window.lucide) lucide.createIcons();
     });
     document.getElementById('mode-officers-btn').addEventListener('click', () => {
       state.mode = 'officers';
@@ -10524,12 +10528,14 @@
         'tourist-section': m === 'tourist' || m === 'temples',
         'nearby-section': m === 'nearby',
         'softwars-section': m === 'softwars',
-        'health-section': m === 'health'
+        'health-section': m === 'health',
+        'hrc-section': m === 'hrc'
       };
       Object.entries(allMap).forEach(([id, show]) => {
         const el = document.getElementById(id);
         if (!el) return;
         if (!show) el.classList.add('hidden');
+        else if (id === 'hrc-section') el.classList.remove('hidden');
       });
       // Hide category tabs & empty state on standalone section tabs
       const isStandalone = ['budget', 'leaders', 'central', 'bus', 'temples', 'tourist', 'nearby', 'softwars', 'health', 'hrc'].includes(m);
