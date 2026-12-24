@@ -199,6 +199,381 @@
         height: 100dvh !important;
       }
     }
+  
+    /* === VISUAL WONDER: LUMINOUS GLASSMORPHISM & FLUID MOTION === */
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.16), 0 4px 12px -4px rgba(14, 165, 233, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --glass-dark-bg: rgba(255, 255, 255, 0.16);
+      --glass-dark-border: rgba(255, 255, 255, 0.36);
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(60vw 60vw at 6% 4%, rgba(255, 153, 51, 0.18) 0%, transparent 55%),
+        radial-gradient(55vw 55vw at 94% 6%, rgba(14, 165, 233, 0.22) 0%, transparent 56%),
+        radial-gradient(50vw 50vw at 85% 92%, rgba(139, 92, 246, 0.16) 0%, transparent 56%),
+        radial-gradient(60vw 60vw at 12% 94%, rgba(16, 185, 129, 0.18) 0%, transparent 58%),
+        linear-gradient(160deg, #fff9f2 0%, #eff8ff 46%, #f4f2ff 78%, #ecfdf5 100%) !important;
+    }
+
+    .hero-gradient {
+      background:
+        linear-gradient(128deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 27, 75, 0.94) 28%, rgba(12, 74, 110, 0.92) 64%, rgba(4, 120, 87, 0.92) 100%) !important;
+      box-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-gradient::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.02) 55%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Universal True Glass Buttons */
+    button, .glass-btn {
+      position: relative;
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 6px 18px -8px rgba(15, 23, 42, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+      transition:
+        transform 0.2s var(--ease-fluid),
+        box-shadow 0.22s var(--ease-fluid),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        filter 0.2s ease !important;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    button:hover, .glass-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 10px 24px -10px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+      filter: brightness(1.04);
+    }
+
+    button:active, .glass-btn:active {
+      transform: translateY(0) scale(0.96);
+      filter: brightness(0.98);
+    }
+
+    /* Glass Header Action Pills */
+    header button {
+      border-radius: 14px !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+      backdrop-filter: blur(18px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+      box-shadow:
+        0 8px 20px -10px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+    }
+
+    #app-openmode-btn {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.78), rgba(14, 165, 233, 0.68)) !important;
+      color: #082f49 !important;
+    }
+    #app-auth-btn {
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.84), rgba(245, 158, 11, 0.74)) !important;
+      color: #451a03 !important;
+    }
+    #primary-add-btn {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.85), rgba(16, 185, 129, 0.74)) !important;
+      color: #022c22 !important;
+    }
+
+    header .rounded-xl.bg-white\/15 {
+      background: rgba(255, 255, 255, 0.14) !important;
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border-radius: 14px !important;
+    }
+
+    /* Glass Mode Tabs Container & Buttons */
+    main .no-scrollbar button,
+    [id^="mode-"][id$="-btn"] {
+      border-radius: 14px !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
+      background: rgba(255, 255, 255, 0.66) !important;
+      backdrop-filter: blur(14px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+      color: #1e293b;
+      box-shadow:
+        0 4px 14px -6px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    [id^="mode-"][id$="-btn"].bg-teal-700,
+    [id^="mode-"][id$="-btn"].bg-indigo-700,
+    [id^="mode-"][id$="-btn"].bg-sky-700,
+    [id^="mode-"][id$="-btn"].bg-emerald-700,
+    [id^="mode-"][id$="-btn"].bg-amber-600,
+    [id^="mode-"][id$="-btn"].bg-orange-600,
+    [id^="mode-"][id$="-btn"].bg-rose-700,
+    [id^="mode-"][id$="-btn"].text-white {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.92), rgba(5, 150, 105, 0.90)) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+      color: #ffffff !important;
+      box-shadow:
+        0 10px 24px -10px rgba(14, 116, 144, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+    }
+
+    /* Frosted Glass Cards & Surface Panels */
+    .card-hover {
+      background: var(--glass-bg) !important;
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid var(--glass-border) !important;
+      border-top-width: 3px !important;
+      border-radius: 18px !important;
+      box-shadow: var(--glass-shadow) !important;
+      transition:
+        transform 0.24s var(--ease-fluid),
+        box-shadow 0.24s var(--ease-fluid),
+        background-color 0.22s ease,
+        border-color 0.22s ease !important;
+    }
+    .card-hover:hover {
+      background: var(--glass-bg-strong) !important;
+      transform: translateY(-4px) scale(1.005) !important;
+      box-shadow:
+        0 20px 38px -14px rgba(15, 23, 42, 0.22),
+        0 8px 18px -6px rgba(14, 165, 233, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    }
+
+    /* Glass Input Fields */
+    input[type="text"], input[type="search"], input[type="tel"], input[type="number"], select, textarea {
+      background: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-color: rgba(148, 163, 184, 0.42) !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    header select {
+      background: transparent !important;
+      box-shadow: none !important;
+      border-color: transparent !important;
+    }
+
+    /* Glass Modals */
+    [id$="-modal"] > div {
+      background: rgba(255, 255, 255, 0.90) !important;
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 28px 60px -18px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      animation: modalPop 0.24s var(--ease-fluid) both;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Floating Glass Scroll-To-Top Button */
+    #scroll-top-btn {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.88), rgba(5, 150, 105, 0.86)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.55) !important;
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: 0 12px 26px -10px rgba(14, 116, 144, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+    }
+
+    /* Silky Smooth Section Transitions */
+    main section:not(.hidden) {
+      animation: fadeInUp 0.26s var(--ease-fluid) both;
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+  
+    /* === MOBILE-FIRST OPEN, ZERO-CLIP & LANDSCAPE SCROLLING === */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-y: auto;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      touch-action: pan-x pan-y;
+    }
+    body {
+      min-height: 100dvh;
+      overflow: visible;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Comfortable Telugu line height so gunintalu/vattulu never clip */
+    body {
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Prevent flex/grid children from overflowing or clipping */
+    header, main, footer, section, article, .card-hover, .card-hover > div {
+      min-width: 0;
+    }
+
+    /* Balanced responsive outer padding (tighter on small phones, roomy on tablets/desktop) */
+    header > div, main, footer > div {
+      max-width: 80rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+    @media (min-width: 640px) {
+      header > div, main, footer > div {
+        padding-left: max(1.25rem, env(safe-area-inset-left));
+        padding-right: max(1.25rem, env(safe-area-inset-right));
+      }
+    }
+
+    /* Unclip 3D title on narrow phones */
+    .title-3d {
+      transform: none !important;
+      font-size: clamp(1.15rem, 4.4vw, 1.85rem);
+      line-height: 1.25;
+      white-space: normal;
+    }
+
+    /* Clean header wrap so controls never get cut off horizontally */
+    header .flex-wrap {
+      gap: 0.5rem;
+    }
+    header button {
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    /* NEVER force huge padding on .card-hover (keeps photo cards edge-to-edge & phone cards roomy!) */
+    .card-hover {
+      max-width: 100%;
+    }
+
+    /* NEVER override internal mini button grids with main .grid !important */
+    #cards-grid, #officers-grid {
+      gap: 0.9rem;
+    }
+    @media (min-width: 640px) {
+      #cards-grid, #officers-grid {
+        gap: 1.25rem;
+      }
+    }
+
+    /* Smooth horizontal / landscape scrolling WITHOUT clipping vertical text/shadows */
+    .no-scrollbar,
+    #category-tabs,
+    #gov-scope-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      padding: 6px 2px 10px 2px;
+      gap: 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(14, 116, 144, 0.45) rgba(255, 255, 255, 0.25);
+    }
+
+    .no-scrollbar > *,
+    #category-tabs > *,
+    #gov-scope-bar > * {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      white-space: nowrap;
+    }
+
+    .no-scrollbar::-webkit-scrollbar,
+    #category-tabs::-webkit-scrollbar,
+    #gov-scope-bar::-webkit-scrollbar {
+      height: 5px;
+    }
+    .no-scrollbar::-webkit-scrollbar-track,
+    #category-tabs::-webkit-scrollbar-track,
+    #gov-scope-bar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+    }
+    .no-scrollbar::-webkit-scrollbar-thumb,
+    #category-tabs::-webkit-scrollbar-thumb,
+    #gov-scope-bar::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.65), rgba(16, 185, 129, 0.65));
+      border-radius: 999px;
+    }
+
+    /* Ensure images & modals always fit cleanly inside viewport */
+    img {
+      max-width: 100%;
+    }
+    [id$="-modal"] > div {
+      max-width: calc(100vw - 1.5rem);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    /* Crisp Landscape mode spacing */
+    @media (orientation: landscape) and (max-height: 560px) {
+      header > div {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+      main {
+        padding-top: 0.75rem;
+        padding-bottom: 1.5rem;
+      }
+    }
+
+  
+    /* Ensure GPS, Toilets & all hero/card buttons are 100% visible & never clipped off right edge */
+    #trip-gps-btn, #trip-toilets-gps-btn {
+      max-width: 100% !important;
+      white-space: normal !important;
+      word-break: keep-all;
+    }
+    /* Natural scroll inside hero cards — never swallow touch gestures */
+    /* Smooth visible horizontal scrollbar for touch & mouse users */
+    html::-webkit-scrollbar, body::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.72), rgba(16, 185, 129, 0.72));
+      border-radius: 999px;
+    }
+
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
@@ -222,16 +597,6 @@
 
         <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto sm:shrink-0">
           <button
-            id="app-desktop-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-bold text-xs sm:text-sm transition shadow-sm"
-            title="Switch between Desktop View and Mobile View"
-            aria-label="Desktop View Toggle"
-          >
-            <i data-lucide="monitor" class="w-4 h-4"></i>
-            <span id="app-desktop-label">Desktop ON</span>
-          </button>
-          <button
             id="app-openmode-btn"
             type="button"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-900 font-bold text-xs sm:text-sm transition shadow-sm"
@@ -240,24 +605,6 @@
           >
             <i data-lucide="external-link" class="w-4 h-4"></i>
             <span id="app-openmode-label">అడుగు (Ask)</span>
-          </button>
-          <button
-            id="app-auth-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold text-xs sm:text-sm transition shadow-sm"
-            title="Mobile OTP Login"
-            aria-label="Mobile OTP Login"
-          >
-            <i data-lucide="smartphone" class="w-4 h-4"></i>
-            <span id="app-auth-label">OTP లాగిన్</span>
-          </button>
-          <button
-            id="primary-add-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold text-xs sm:text-sm transition shadow-sm"
-          >
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span id="primary-add-label">కొత్త సైట్</span>
           </button>
 
           <div class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">
@@ -341,6 +688,14 @@
           <span id="mode-bus-label">బస్ టికెట్లు</span>
         </button>
         <button
+          id="mode-temples-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 text-white/90 hover:bg-white/20"
+        >
+          <i data-lucide="flame" class="w-4 h-4"></i>
+          <span id="mode-temples-label">దేవాలయాలు</span>
+        </button>
+        <button
           id="mode-tourist-btn"
           type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 text-white/90 hover:bg-white/20"
@@ -355,6 +710,22 @@
         >
           <i data-lucide="zap" class="w-4 h-4"></i>
           <span id="mode-nearby-label">EV • పెట్రోల్ • హోటళ్లు</span>
+        </button>
+        <button
+          id="mode-softwars-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 text-white/90 hover:bg-white/20"
+        >
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span id="mode-softwars-label">Softwars</span>
+        </button>
+        <button
+          id="mode-health-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 text-white/90 hover:bg-white/20"
+        >
+          <i data-lucide="hospital" class="w-4 h-4"></i>
+          <span id="mode-health-label">హాస్పిటల్స్ & మెడికల్</span>
         </button>
         </div>
       </div>
@@ -473,6 +844,8 @@
     <section id="bus-section" class="hidden space-y-5 animate-fade"></section>
     <section id="tourist-section" class="hidden space-y-5 animate-fade"></section>
     <section id="nearby-section" class="hidden space-y-5 animate-fade"></section>
+    <section id="softwars-section" class="hidden space-y-5 animate-fade"></section>
+    <section id="health-section" class="hidden space-y-5 animate-fade"></section>
     <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-dashed border-slate-300 mt-2">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center mb-3">
         <i data-lucide="search-x" class="w-6 h-6 text-slate-400"></i>
@@ -497,7 +870,7 @@
       <div class="text-xs sm:text-sm text-slate-600 leading-relaxed">
         <p id="tip-title" class="font-semibold text-slate-800 mb-1">యాప్ లోపలే వెబ్‌సైట్లు & అధికారుల నంబర్లు</p>
         <p id="tip-body">
-          ఏ వెబ్‌సైట్ అయినా "తెరవండి" నొక్కితే ఇదే యాప్ లోపల ఓపెన్ అవుతుంది. కొన్ని ప్రభుత్వ లేదా టికెట్ సైట్లు భద్రతా నిబంధనల వల్ల లోపల చూపించడానికి అనుమతించకపోతే, పై బార్‌లో ఉన్న "బ్రౌజర్" బటన్‌ను నొక్కి చూడవచ్చు. మీ మండల/జిల్లా అధికారుల ఫోన్ నంబర్లు & మెయిల్ ఐడీలను "అధికారుల కాంటాక్ట్స్" ట్యాబ్‌లో "+ కొత్త అధికారి" ద్వారా జత చేయవచ్చు.
+          ఏ వెబ్‌సైట్ అయినా "తెరవండి" నొక్కితే ఇదే యాప్ లోపల ఓపెన్ అవుతుంది. కొన్ని ప్రభుత్వ లేదా టికెట్ సైట్లు భద్రతా నిబంధనల వల్ల లోపల చూపించడానికి అనుమతించకపోతే, పై బార్‌లో ఉన్న "బ్రౌజర్" బటన్‌ను నొక్కి చూడవచ్చు.
         </p>
       </div>
     </section>
@@ -510,6 +883,14 @@
       <span id="footer-copy" class="font-en">Rights of the People of India</span>
     </div>
   </footer>
+
+  <!-- Full Tourist Place Detail Modal -->
+  <div id="tourist-detail-modal" class="hidden fixed inset-0 z-[92] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto border border-slate-200 animate-fade">
+      <div class="h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600 sticky top-0 z-10"></div>
+      <div id="tourist-detail-body" class="p-5 sm:p-6 space-y-4"></div>
+    </div>
+  </div>
 
   <!-- Open In App or Browser Choice Modal -->
   <div id="open-choice-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
@@ -547,7 +928,7 @@
   </div>
 
   <!-- Mobile Number OTP Login Modal (Demo Mode + Firebase Hook Ready) -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-[95] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="auth-modal" style="display:none!important;" aria-hidden="true" class="hidden fixed inset-0 z-[95] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200 animate-fade max-h-[92dvh] overflow-y-auto">
       <div class="tricolor-bar" aria-hidden="true"></div>
       <div class="p-5 sm:p-6">
@@ -654,16 +1035,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button
-          id="viewer-desktop-btn"
-          type="button"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-900 text-[11px] font-bold transition"
-          title="Toggle Desktop View"
-          aria-label="Toggle Desktop View"
-        >
-          <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
-          <span id="viewer-desktop-label">Desktop</span>
-        </button>
         <button
           id="viewer-reload-btn"
           type="button"
@@ -803,41 +1174,6 @@
         <div class="pt-2 flex items-center justify-end gap-2">
           <button id="add-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">రద్దు</button>
           <button id="add-save-btn" type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition shadow-sm">సేవ్ చేయండి</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Add Custom Officer Modal -->
-  <div id="add-officer-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-fade border border-slate-200">
-      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-        <h3 id="officer-modal-title" class="text-lg font-bold text-slate-900">కొత్త అధికారి కాంటాక్ట్ జోడించండి</h3>
-        <button id="officer-modal-close-btn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form id="add-officer-form" class="p-5 space-y-3.5">
-        <div>
-          <label for="off-role" id="label-off-role" class="block text-xs font-semibold text-slate-700 mb-1">హోదా / పేరు</label>
-          <input id="off-role" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="ఉదా: తాహసీల్దార్, కల్లూరు" />
-        </div>
-        <div>
-          <label for="off-dept" id="label-off-dept" class="block text-xs font-semibold text-slate-700 mb-1">విభాగం</label>
-          <select id="off-dept" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
-        </div>
-        <div>
-          <label for="off-phone" id="label-off-phone" class="block text-xs font-semibold text-slate-700 mb-1">మొబైల్ / ఫోన్ నంబర్</label>
-          <input id="off-phone" type="tel" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-en focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="ఉదా: 9848012345" />
-        </div>
-        <div>
-          <label for="off-email" id="label-off-email" class="block text-xs font-semibold text-slate-700 mb-1">మెయిల్ ఐడీ (Email)</label>
-          <input id="off-email" type="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-en focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="officer@ap.gov.in" />
-        </div>
-        <div id="off-form-error" class="hidden text-xs text-rose-600 font-medium"></div>
-        <div class="pt-2 flex items-center justify-end gap-2">
-          <button id="off-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">రద్దు</button>
-          <button id="off-save-btn" type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition shadow-sm">సేవ్ చేయండి</button>
         </div>
       </form>
     </div>
@@ -3179,9 +3515,27 @@
       const stLbl = document.getElementById('state-select-label');
       if (stLbl) stLbl.textContent = t.stateLabel || 'State:';
       document.getElementById('app-subtitle').textContent = t.appSubtitle;
-      document.getElementById('primary-add-label').textContent = state.mode === 'portals' ? t.addSite : t.addOfficer;
+      const _addBtn = document.getElementById('primary-add-btn');
+      const _addLbl = document.getElementById('primary-add-label');
+      if (_addLbl) _addLbl.textContent = t.addSite;
+      if (_addBtn) _addBtn.classList.toggle('hidden', state.mode !== 'portals');
       const langSel = document.getElementById('lang-select');
       if (langSel) langSel.value = state.lang;
+      const STATE_LBL_I18N = {
+        te: 'రాష్ట్రం:', en: 'State:', hi: 'राज्य:', ta: 'மாநிலம்:', kn: 'ರಾಜ್ಯ:', ml: 'സംസ്ഥാനം:', mr: 'राज्य:'
+      };
+      const _stLbl = document.getElementById('state-select-label');
+      if (_stLbl) _stLbl.textContent = STATE_LBL_I18N[state.lang] || 'State:';
+      const tpBtnLbl = document.getElementById('mode-temples-label');
+      if (tpBtnLbl && typeof TEMPLES_I18N !== 'undefined') tpBtnLbl.textContent = (TEMPLES_I18N[state.lang] || TEMPLES_I18N.en).tab;
+      const trBtnLbl = document.getElementById('mode-tourist-label');
+      if (trBtnLbl && typeof TOURIST_I18N !== 'undefined') trBtnLbl.textContent = (TOURIST_I18N[state.lang] || TOURIST_I18N.en).tab;
+      const nbBtnLbl = document.getElementById('mode-nearby-label');
+      if (nbBtnLbl && typeof NEARBY_I18N !== 'undefined') nbBtnLbl.textContent = (NEARBY_I18N[state.lang] || NEARBY_I18N.en).tab;
+      const ldBtnLbl = document.getElementById('mode-leaders-label');
+      if (ldBtnLbl && typeof LEADERS_I18N !== 'undefined') ldBtnLbl.textContent = (LEADERS_I18N[state.lang] || LEADERS_I18N.en).tab;
+      const ctBtnLbl = document.getElementById('mode-central-label');
+      if (ctBtnLbl && typeof CENTRAL_I18N !== 'undefined') ctBtnLbl.textContent = (CENTRAL_I18N[state.lang] || CENTRAL_I18N.en).tab;
       document.getElementById('mode-portals-label').textContent = t.modePortals;
       document.getElementById('mode-officers-label').textContent = t.modeOfficers;
       const bLbl = document.getElementById('mode-budget-label');
@@ -3196,7 +3550,7 @@
           ? t.searchOfficerPlaceholder
           : (state.mode === 'budget'
             ? (t.searchBudgetPlaceholder || 'Search state budget...')
-            : (state.mode === 'bus' ? bT_top.title : (state.mode === 'central' ? ((CENTRAL_I18N[state.lang] || CENTRAL_I18N.en).ph) : (state.mode === 'tourist' ? ((TOURIST_I18N[state.lang] || TOURIST_I18N.en).ph) : (state.mode === 'nearby' ? ((NEARBY_I18N[state.lang] || NEARBY_I18N.en).ph) : lT.ph))))));
+            : (state.mode === 'bus' ? bT_top.title : (state.mode === 'central' ? ((CENTRAL_I18N[state.lang] || CENTRAL_I18N.en).ph) : (state.mode === 'temples' ? ((TEMPLES_I18N[state.lang] || TEMPLES_I18N.en).ph) : (state.mode === 'tourist' ? ((TOURIST_I18N[state.lang] || TOURIST_I18N.en).ph) : (state.mode === 'nearby' ? ((NEARBY_I18N[state.lang] || NEARBY_I18N.en).ph) : lT.ph)))))));
       document.getElementById('stat-total-label').textContent = state.mode === 'portals'
         ? t.statTotalPortals(getAllPortals().length)
         : (state.mode === 'officers' ? t.statTotalOfficers(getAllOfficers().length) : (state.mode === 'budget' ? `${STATE_BUDGETS.length} States` : `${AP_CABINET_MINISTERS.length} AP Ministers + 543 MPs`));
@@ -3241,13 +3595,13 @@
       document.getElementById('label-desc').textContent = t.labelDesc;
       document.getElementById('add-cancel-btn').textContent = t.cancel;
       document.getElementById('add-save-btn').textContent = t.save;
-      document.getElementById('officer-modal-title').textContent = t.officerModalTitle;
-      document.getElementById('label-off-role').textContent = t.labelOffRole;
-      document.getElementById('label-off-dept').textContent = t.labelOffDept;
-      document.getElementById('label-off-phone').textContent = t.labelOffPhone;
-      document.getElementById('label-off-email').textContent = t.labelOffEmail;
-      document.getElementById('off-cancel-btn').textContent = t.cancel;
-      document.getElementById('off-save-btn').textContent = t.save;
+      if (document.getElementById('officer-modal-title')) document.getElementById('officer-modal-title').textContent = t.officerModalTitle;
+      if (document.getElementById('label-off-role')) document.getElementById('label-off-role').textContent = t.labelOffRole;
+      if (document.getElementById('label-off-dept')) document.getElementById('label-off-dept').textContent = t.labelOffDept;
+      if (document.getElementById('label-off-phone')) document.getElementById('label-off-phone').textContent = t.labelOffPhone;
+      if (document.getElementById('label-off-email')) document.getElementById('label-off-email').textContent = t.labelOffEmail;
+      if (document.getElementById('off-cancel-btn')) document.getElementById('off-cancel-btn').textContent = t.cancel;
+      if (document.getElementById('off-save-btn')) document.getElementById('off-save-btn').textContent = t.save;
 
       // Mode buttons styling
       const pBtn = document.getElementById('mode-portals-btn');
@@ -3279,12 +3633,25 @@
       const tourLbl = document.getElementById('mode-tourist-label');
       const tT = TOURIST_I18N[state.lang] || TOURIST_I18N.en;
       if (tourLbl) tourLbl.textContent = tT.tab;
+      const tempBtn = document.getElementById('mode-temples-btn');
+      const tempLbl = document.getElementById('mode-temples-label');
+      const tmT_lbl = TEMPLES_I18N[state.lang] || TEMPLES_I18N.en;
+      if (tempLbl) tempLbl.textContent = tmT_lbl.tab;
+      if (tempBtn) tempBtn.className = state.mode === 'temples' ? `${baseTabCls} bg-gradient-to-r from-orange-600 via-amber-500 to-rose-600 text-white shadow-md shadow-orange-900/30` : inactiveTabCls;
       if (tourBtn) tourBtn.className = state.mode === 'tourist' ? `${baseTabCls} bg-gradient-to-r from-lime-500 via-emerald-500 to-cyan-500 text-white shadow-md shadow-emerald-900/30` : inactiveTabCls;
       const nearBtn = document.getElementById('mode-nearby-btn');
       const nearLbl = document.getElementById('mode-nearby-label');
       const nT_lbl = NEARBY_I18N[state.lang] || NEARBY_I18N.en;
       if (nearLbl) nearLbl.textContent = nT_lbl.tab;
       if (nearBtn) nearBtn.className = state.mode === 'nearby' ? `${baseTabCls} bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-600 text-white shadow-md shadow-amber-900/30` : inactiveTabCls;
+      const swBtn = document.getElementById('mode-softwars-btn');
+      const swLbl = document.getElementById('mode-softwars-label');
+      if (swLbl && typeof SOFTWARS_I18N !== 'undefined') swLbl.textContent = (SOFTWARS_I18N[state.lang] || SOFTWARS_I18N.en).tab;
+      if (swBtn) swBtn.className = state.mode === 'softwars' ? `${baseTabCls} bg-gradient-to-r from-indigo-600 via-sky-600 to-emerald-600 text-white shadow-md shadow-indigo-900/30` : inactiveTabCls;
+      const hlBtn = document.getElementById('mode-health-btn');
+      const hlLbl = document.getElementById('mode-health-label');
+      if (hlLbl && typeof HEALTH_I18N !== 'undefined') hlLbl.textContent = (HEALTH_I18N[state.lang] || HEALTH_I18N.en).tab;
+      if (hlBtn) hlBtn.className = state.mode === 'health' ? `${baseTabCls} bg-gradient-to-r from-rose-600 via-pink-600 to-emerald-600 text-white shadow-md shadow-rose-900/30` : inactiveTabCls;
 
       // Populate modal selects
       const catSel = document.getElementById('input-cat');
@@ -3295,11 +3662,13 @@
       if (prevCat) catSel.value = prevCat;
 
       const deptSel = document.getElementById('off-dept');
-      const prevDept = deptSel.value;
-      deptSel.innerHTML = OFFICER_DEPTS.map((d) =>
-        `<option value="${d.id}">${escapeHtml(getDeptLabel(d))}</option>`
-      ).join('');
-      if (prevDept) deptSel.value = prevDept;
+      if (deptSel) {
+        const prevDept = deptSel.value;
+        deptSel.innerHTML = OFFICER_DEPTS.map((d) =>
+          `<option value="${d.id}">${escapeHtml(getDeptLabel(d))}</option>`
+        ).join('');
+        if (prevDept) deptSel.value = prevDept;
+      }
     }
 
     function renderTabs() {
@@ -3674,13 +4043,13 @@
     }
 
     function openAddOfficerModal() {
-      document.getElementById('off-form-error').classList.add('hidden');
-      document.getElementById('add-officer-form').reset();
-      document.getElementById('add-officer-modal').classList.remove('hidden');
+      document.getElementById('off-form-error')?.classList.add('hidden');
+      document.getElementById('add-officer-form')?.reset();
+      document.getElementById('add-officer-modal')?.classList.remove('hidden');
     }
 
     function closeAddOfficerModal() {
-      document.getElementById('add-officer-modal').classList.add('hidden');
+      document.getElementById('add-officer-modal')?.classList.add('hidden');
     }
 
     function formatInrCrore(num) {
@@ -4221,19 +4590,19 @@
           const subTabs = `
             <div class="flex flex-wrap items-center gap-2 mb-4">
               <button type="button" data-lead-sub="ministers" class="lead-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold transition ${!isMp ? 'bg-gradient-to-r from-indigo-700 to-teal-600 text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-teal-400'}">
-                🏛️ ${state.lang === 'te' ? 'కేబినెట్ మంత్రులు (అసెంబ్లీ)' : 'Cabinet Ministers (Assembly)'} (${AP_CABINET_MINISTERS.length})
+                🏛️ ${({te:'కేబినెట్ మంత్రులు (అసెంబ్లీ)',en:'Cabinet Ministers (Assembly)',hi:'कैबिनेट मंत्री (विधानसभा)',ta:'அமைச்சரவை (சட்டமன்றம்)',kn:'ಸಂಪುಟ ಸಚಿವರು (ವಿಧಾನಸಭೆ)',ml:'മന്ത്രിസഭ (നിയമസഭ)',mr:'मंत्रिमंडळ (विधानसभा)'}[state.lang]||'Cabinet Ministers (Assembly)')} (${AP_CABINET_MINISTERS.length})
               </button>
               <button type="button" data-lead-sub="mps" class="lead-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold transition ${isMp ? 'bg-gradient-to-r from-orange-600 to-rose-600 text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-orange-400'}">
-                🇮🇳 ${state.lang === 'te' ? 'లోక్‌సభ MPs (పార్లమెంట్)' : 'Lok Sabha MPs'} (${AP_LOK_SABHA_MPS.length})
+                🇮🇳 ${({te:'లోక్‌సభ MPs (పార్లమెంట్)',en:'Lok Sabha MPs',hi:'लोकसभा सांसद (MPs)',ta:'மக்களவை எம்.பி.க்கள்',kn:'ಲೋಕಸಭಾ ಸಂಸದರು',ml:'ലോക്‌സഭ എംപിമാർ',mr:'लोकसभा खासदार'}[state.lang]||'Lok Sabha MPs')} (${AP_LOK_SABHA_MPS.length})
               </button>
             </div>
           `;
           if (isMp) {
             document.getElementById('results-count').textContent = `${filteredMps.length} / ${AP_LOK_SABHA_MPS.length} AP Lok Sabha MPs`;
-            return `${subTabs}<h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3">${state.lang === 'te' ? 'ఆంధ్రప్రదేశ్ లోక్‌సభ MPలు (18వ లోక్‌సభ)' : 'Andhra Pradesh Lok Sabha MPs (18th Lok Sabha)'}</h3><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${filteredMps.map((m) => renderPersonCard({ role: 'MP #' + m.no, name: m.name, party: m.party, seat: m.seat, wiki: m.wiki }, state.lang === 'te' ? 'పార్లమెంట్ నియోజకవర్గం' : 'Lok Sabha Seat')).join('')}</div>`;
+            return `${subTabs}<h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3">${({te:'ఆంధ్రప్రదేశ్ లోక్‌సభ MPలు (18వ లోక్‌సభ)',en:'Andhra Pradesh Lok Sabha MPs (18th Lok Sabha)',hi:'आंध्र प्रदेश लोकसभा सांसद (18वीं लोकसभा)',ta:'ஆந்திரப் பிரதேச மக்களவை எம்.பி.க்கள்',kn:'ಆಂಧ್ರಪ್ರದೇಶ ಲೋಕಸಭಾ ಸಂಸದರು',ml:'ആന്ധ്രാപ്രദേശ് ലോക്‌സഭ എംപിമാർ',mr:'आंध्र प्रदेश लोकसभा खासदार'}[state.lang]||'Andhra Pradesh Lok Sabha MPs (18th Lok Sabha)')}</h3><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${filteredMps.map((m) => renderPersonCard({ role: 'MP #' + m.no, name: m.name, party: m.party, seat: m.seat, wiki: m.wiki }, ({te:'పార్లమెంట్ నియోజకవర్గం',en:'Lok Sabha Seat',hi:'लोकसभा क्षेत्र',ta:'மக்களவை தொகுதி',kn:'ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ',ml:'ലോക്‌സഭ മണ്ഡലം',mr:'लोकसभा मतदारसंघ'}[state.lang]||'Lok Sabha Seat'))).join('')}</div>`;
           }
           document.getElementById('results-count').textContent = `${filteredMin.length} / ${AP_CABINET_MINISTERS.length} AP Cabinet Ministers`;
-          return `${subTabs}<h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3">${escapeHtml(lT.apHeading || 'Andhra Pradesh Cabinet Ministers')}</h3><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${filteredMin.map((m) => renderPersonCard({ ...m, wiki: AP_MINISTER_WIKI[m.name] || '' }, state.lang === 'te' ? 'అసెంబ్లీ నియోజకవర్గం' : 'Assembly')).join('')}</div>`;
+          return `${subTabs}<h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3">${escapeHtml(lT.apHeading || 'Andhra Pradesh Cabinet Ministers')}</h3><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${filteredMin.map((m) => renderPersonCard({ ...m, wiki: AP_MINISTER_WIKI[m.name] || '' }, ({te:'అసెంబ్లీ నియోజకవర్గం',en:'Assembly',hi:'विधानसभा',ta:'சட்டமன்றம்',kn:'ವಿಧಾನಸಭೆ',ml:'നിയമസഭ',mr:'विधानसभा'}[state.lang]||'Assembly'))).join('')}</div>`;
         })()}
           </div>
         `;
@@ -4264,7 +4633,7 @@
               <h3 class="text-sm sm:text-base font-bold text-slate-800">${escapeHtml(stateTitle)} — ${state.lang === 'te' ? 'ముఖ్యమంత్రి & కేబినెట్ మంత్రులు (అసెంబ్లీ వివరాలతో)' : 'Chief Minister & Cabinet Ministers (with Assembly Constituencies)'}</h3>
               ${renderCmCard(selId, selectedCm, true)}
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                ${filteredCab.map((m) => renderPersonCard(m, state.lang === 'te' ? 'అసెంబ్లీ నియోజకవర్గం' : 'Assembly')).join('')}
+                ${filteredCab.map((m) => renderPersonCard(m, ({te:'అసెంబ్లీ నియోజకవర్గం',en:'Assembly',hi:'विधानसभा',ta:'சட்டமன்றம்',kn:'ವಿಧಾನಸಭೆ',ml:'നിയമസഭ',mr:'विधानसभा'}[state.lang]||'Assembly'))).join('')}
               </div>
             </div>
           `;
@@ -4371,7 +4740,7 @@
         tip1: 'హోటల్/లాడ్జ్ చెక్-ఇన్ కోసం DigiLockerలో Aadhaar/DL సిద్ధంగా ఉంచుకోండి.',
         tip2: 'EV హైవే ప్రయాణానికి CCS2 DC ఫాస్ట్ ఛార్జర్ ఫిల్టర్ ఉపయోగించండి.',
         tip3: 'రాష్ట్ర పర్యాటక హోటళ్లు (APTDC Haritha) అధికారిక వెబ్‌సైట్‌ను మాత్రమే వాడండి.',
-        cats: { all: 'అన్నీ', ev: '⚡ EV ఛార్జింగ్', fuel: '⛽ పెట్రోల్ & CNG', hotel: '🏨 హోటళ్లు', lodge: '🛏️ లాడ్జీలు' },
+        cats: { all: 'అన్నీ', toilets: '🚻 టాయిలెట్లు (మహిళలు)', ev: '⚡ EV ఛార్జింగ్', fuel: '⛽ పెట్రోల్ & CNG', hotel: '🏨 హోటళ్లు', lodge: '🛏️ లాడ్జీలు' },
         stat: (n) => `${n} సేవా శోధనలు`,
         openLabel: 'Google Maps',
         visitOfficial: 'వెబ్‌సైట్ ఓపెన్'
@@ -4391,7 +4760,7 @@
         tip1: 'Keep your Aadhaar / DL ready in DigiLocker for quick hotel or lodge check-in.',
         tip2: 'For highway EV trips, look for CCS2 DC fast chargers (22–60+ kW).',
         tip3: 'Book state tourism rooms like APTDC Haritha only via official .gov.in portals.',
-        cats: { all: 'All', ev: '⚡ EV Charging', fuel: '⛽ Petrol & CNG', hotel: '🏨 Hotels', lodge: '🛏️ Lodges' },
+        cats: { all: 'All', toilets: '🚻 Toilets & Washrooms', ev: '⚡ EV Charging', fuel: '⛽ Petrol & CNG', hotel: '🏨 Hotels', lodge: '🛏️ Lodges' },
         stat: (n) => `${n} Nearby Searches`,
         openLabel: 'Google Maps',
         visitOfficial: 'Visit Portal'
@@ -4515,6 +4884,8 @@
     };
 
     const NEARBY_SERVICE_CARDS = [
+      { id: 'toilets_public', cat: 'toilets', icon: 'accessibility', accent: 'border-t-pink-500', bg: 'bg-pink-50 text-pink-700', query: 'public toilet washroom restroom women', te: 'పబ్లిక్ టాయిలెట్లు & మహిళల వాష్‌రూమ్‌లు', en: 'Public Toilets & Women Washrooms', descTe: 'ప్రయాణంలో మహిళలకు & కుటుంబాలకు దగ్గరలోని శుభ్రమైన వాష్‌రూమ్‌లు.', descEn: 'Clean public toilets, women restrooms & washrooms nearby.' },
+      { id: 'toilets_sulabh', cat: 'toilets', icon: 'shield-check', accent: 'border-t-rose-500', bg: 'bg-rose-50 text-rose-700', query: 'Sulabh toilet bus stand railway station washroom', te: 'బస్ స్టాండ్ / రైల్వే & సులభ్ టాయిలెట్లు', en: 'Sulabh / Bus & Railway Washrooms', descTe: 'సులభ్ కాంప్లెక్స్, హైవే పెట్రోల్ బంక్ & రైల్వే/బస్ స్టాండ్ టాయిలెట్లు.', descEn: 'Sulabh complexes, fuel station & transit washrooms.' },
       { id: 'ev_any', cat: 'ev', icon: 'zap', accent: 'border-t-emerald-500', bg: 'bg-emerald-50 text-emerald-700', query: 'EV charging station', te: 'EV ఛార్జింగ్ స్టేషన్లు', en: 'EV Charging Stations', descTe: 'సమీపంలోని కార్లు & బైక్‌ల EV ఛార్జింగ్ పాయింట్లు.', descEn: 'All public electric vehicle charging points nearby.' },
       { id: 'ev_fast', cat: 'ev', icon: 'battery-charging', accent: 'border-t-teal-500', bg: 'bg-teal-50 text-teal-700', query: 'DC fast EV charging station CCS2', te: 'ఫాస్ట్ EV ఛార్జర్లు (DC / CCS2)', en: 'DC Fast EV Chargers (CCS2)', descTe: 'హైవేలపై వేగంగా ఛార్జ్ చేసే DC ఫాస్ట్ స్టేషన్లు.', descEn: 'High-speed highway DC fast charging stations.' },
       { id: 'ev_tata', cat: 'ev', icon: 'plug-zap', accent: 'border-t-cyan-500', bg: 'bg-cyan-50 text-cyan-700', query: 'Tata Power EV charging station', te: 'Tata Power EZ Charge స్టేషన్లు', en: 'Tata Power EZ Charge Stations', descTe: 'Tata Power పబ్లిక్ ఛార్జింగ్ పాయింట్లు.', descEn: 'Locate nearest Tata Power EZ Charge points.' },
@@ -4587,7 +4958,7 @@
       const chipEl = document.getElementById('active-filter-chip');
       if (chipEl) { chipEl.classList.add('hidden'); chipEl.classList.remove('flex'); }
 
-      const catKeys = ['all', 'ev', 'fuel', 'hotel', 'lodge'];
+      const catKeys = ['all', 'toilets', 'ev', 'fuel', 'hotel', 'lodge'];
       const catChipsHtml = catKeys.map((k) => {
         const active = state.nearbyCat === k;
         const cls = active
@@ -4763,7 +5134,8 @@
       const gpsBtn = document.getElementById('nearby-gps-btn');
       if (gpsBtn) {
         gpsBtn.addEventListener('click', () => {
-          const catLabel = state.nearbyCat === 'ev' ? 'EV charging station'
+          const catLabel = state.nearbyCat === 'toilets' ? 'public toilet women washroom'
+            : state.nearbyCat === 'ev' ? 'EV charging station'
             : (state.nearbyCat === 'fuel' ? 'petrol pump'
             : (state.nearbyCat === 'hotel' ? 'hotels'
             : (state.nearbyCat === 'lodge' ? 'lodge guest house' : 'EV charging station petrol pump hotel')));
@@ -4816,6 +5188,38 @@
         if (window.lucide) lucide.createIcons();
         return;
       }
+      const hlS_all = document.getElementById('health-section');
+      if (hlS_all && state.mode !== 'health') hlS_all.classList.add('hidden');
+      if (state.mode === 'health') {
+        ['cards-grid', 'officers-grid', 'empty-state', 'budget-section', 'leaders-section', 'central-section', 'bus-section', 'tourist-section', 'nearby-section', 'softwars-section', 'gov-scope-bar'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+        const tw = document.getElementById('category-tabs');
+        if (tw && tw.parentElement) tw.parentElement.classList.add('hidden');
+        const rb = document.getElementById('reset-filters-btn');
+        if (rb) rb.classList.add('hidden');
+        if (hlS_all) hlS_all.classList.remove('hidden');
+        renderHealthTab();
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      const swS_all = document.getElementById('softwars-section');
+      if (swS_all && state.mode !== 'softwars') swS_all.classList.add('hidden');
+      if (state.mode === 'softwars') {
+        ['cards-grid', 'officers-grid', 'empty-state', 'budget-section', 'leaders-section', 'central-section', 'bus-section', 'tourist-section', 'nearby-section', 'health-section', 'gov-scope-bar'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+        const tw = document.getElementById('category-tabs');
+        if (tw && tw.parentElement) tw.parentElement.classList.add('hidden');
+        const rb = document.getElementById('reset-filters-btn');
+        if (rb) rb.classList.add('hidden');
+        if (swS_all) swS_all.classList.remove('hidden');
+        renderSoftwarsTab();
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
       const nbS_all = document.getElementById('nearby-section');
       const gBar_all = document.getElementById('gov-scope-bar');
       if (nbS_all && state.mode !== 'nearby') nbS_all.classList.add('hidden');
@@ -4834,7 +5238,7 @@
         if (window.lucide) lucide.createIcons();
         return;
       }
-      if (state.mode === 'tourist') {
+      if (state.mode === 'tourist' || state.mode === 'temples') {
         if (bSec) bSec.classList.add('hidden');
         if (lSec) lSec.classList.add('hidden');
         const busS = document.getElementById('bus-section');
@@ -4909,6 +5313,15 @@
       }
     });
 
+    document.getElementById('mode-temples-btn').addEventListener('click', () => {
+      if (state.mode !== 'temples') {
+        state.mode = 'temples';
+        state.search = '';
+        document.getElementById('search-input').value = '';
+        render();
+      }
+    });
+
     document.getElementById('mode-tourist-btn').addEventListener('click', () => {
       if (state.mode !== 'tourist') {
         state.mode = 'tourist';
@@ -4957,9 +5370,8 @@
       render();
     });
 
-    document.getElementById('primary-add-btn').addEventListener('click', () => {
+    document.getElementById('primary-add-btn')?.addEventListener('click', () => {
       if (state.mode === 'portals') openAddModal();
-      else openAddOfficerModal();
     });
 
     document.getElementById('manamitra-quick-btn').addEventListener('click', () => {
@@ -4971,7 +5383,7 @@
       state.search = e.target.value;
       if (state.mode === 'nearby') renderNearbyTab();
       else if (state.mode === 'leaders') renderLeaders();
-      else if (state.mode === 'tourist') renderTouristTab();
+      else if (state.mode === 'tourist' || state.mode === 'temples') renderTouristTab();
       else renderContent();
       if (window.lucide) lucide.createIcons();
     });
@@ -5051,13 +5463,13 @@
     });
 
     const BUS_I18N = {
-      te: { tab: 'బస్ టికెట్లు', title: 'రాష్ట్ర & దేశవ్యాప్త బస్ టికెట్ బుకింగ్', sub: 'ప్రభుత్వ RTC మరియు ప్రైవేట్ బస్ టికెట్లను యాప్ లోపలే Desktop View లో బుక్ చేసుకోండి.', openBtn: 'బుక్ చేయండి / తెరవండి', browserBtn: 'బ్రౌజర్', helpline: 'హెల్ప్‌లైన్', count: 'బస్ బుకింగ్ పోర్టళ్లు', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'యాప్ & అన్ని వెబ్‌సైట్లు Desktop View లో సెట్ అయ్యాయి', toastOff: 'యాప్ Mobile View లోకి మార్చబడింది' },
-      en: { tab: 'Bus Tickets', title: 'State & All-India Bus Ticket Booking', sub: 'Book government RTC and private bus tickets right inside the app in Desktop View.', openBtn: 'Book / Open in App', browserBtn: 'Browser', helpline: 'Helpline', count: 'Bus Booking Portals', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View enabled for app & all websites', toastOff: 'Switched to Mobile View' },
-      hi: { tab: 'बस टिकट', title: 'राज्य और अखिल भारतीय बस टिकट बुकिंग', sub: 'ऐप के अंदर ही Desktop View में सरकारी RTC और निजी बस टिकट बुक करें।', openBtn: 'बुक करें / खोलें', browserBtn: 'ब्राउज़र', helpline: 'हेल्पलाइन', count: 'बस बुकिंग पोर्टल', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'ऐप और सभी साइटों के लिए Desktop View चालू', toastOff: 'Mobile View चालू' },
-      ta: { tab: 'பேருந்து டிக்கெட்', title: 'மாநில & அகில இந்திய பேருந்து டிக்கெட் முன்பதிவு', sub: 'ஆப்பில் Desktop View-இல் அரசு RTC மற்றும் தனியார் பேருந்து டிக்கெட்டுகளை முன்பதிவு செய்யுங்கள்.', openBtn: 'முன்பதிவு / திற', browserBtn: 'உலாவி', helpline: 'உதவி எண்', count: 'பேருந்து போர்டல்கள்', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View இயக்கப்பட்டது', toastOff: 'Mobile View மாற்றப்பட்டது' },
-      kn: { tab: 'ಬಸ್ ಟಿಕೆಟ್', title: 'ರಾಜ್ಯ & ಭಾರತದಾದ್ಯಂತ ಬಸ್ ಟಿಕೆಟ್ ಬುಕಿಂಗ್', sub: 'ಆ್ಯಪ್ ಒಳಗೆ Desktop View ನಲ್ಲಿ ಸರ್ಕಾರಿ RTC ಮತ್ತು ಖಾಸಗಿ ಬಸ್ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿ.', openBtn: 'ಬುಕ್ / ತೆರೆಯಿರಿ', browserBtn: 'ಬ್ರೌಸರ್', helpline: 'ಸಹಾಯವಾಣಿ', count: 'ಬಸ್ ಪೋರ್ಟಲ್‌ಗಳು', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View ಸಕ್ರಿಯವಾಗಿದೆ', toastOff: 'Mobile View ಬದಲಾಯಿಸಲಾಗಿದೆ' },
-      ml: { tab: 'ബസ് ടിക്കറ്റ്', title: 'സംസ്ഥാന & അഖിലേന്ത്യാ ബസ് ടിക്കറ്റ് ബുക്കിംഗ്', sub: 'ആപ്പിനുള്ളിൽ തന്നെ Desktop View-ൽ സർക്കാർ RTC, സ്വകാര്യ ബസ് ടിക്കറ്റുകൾ ബുക്ക് ചെയ്യാം.', openBtn: 'ബുക്ക് / തുറക്കുക', browserBtn: 'ബ്രൗസർ', helpline: 'ഹെൽപ്പ്‌ലൈൻ', count: 'ബസ് പോർട്ടലുകൾ', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View ഓണാക്കി', toastOff: 'Mobile View ആക്കി' },
-      mr: { tab: 'बस तिकिटे', title: 'राज्य व देशव्यापी बस तिकीट बुकिंग', sub: 'अ‍ॅपमध्येच Desktop View मध्ये सरकारी RTC आणि खाजगी बस तिकिटे बुक करा.', openBtn: 'बुक / उघडा', browserBtn: 'ब्राउझर', helpline: 'हेल्पलाइन', count: 'बस पोर्टल्स', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View चालू झाले', toastOff: 'Mobile View चालू झाले' }
+      te: { tab: 'బస్ టికెట్లు', title: 'రాష్ట్ర & దేశవ్యాప్త బస్ టికెట్ బుకింగ్', sub: 'ప్రభుత్వ RTC మరియు ప్రైవేట్ బస్ టికెట్లను యాప్ లోపలే సులభంగా బుక్ చేసుకోండి.', openBtn: 'బుక్ చేయండి / తెరవండి', browserBtn: 'బ్రౌజర్', helpline: 'హెల్ప్‌లైన్', count: 'బస్ బుకింగ్ పోర్టళ్లు', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'యాప్ & అన్ని వెబ్‌సైట్లు Desktop View లో సెట్ అయ్యాయి', toastOff: 'యాప్ Mobile View లోకి మార్చబడింది' },
+      en: { tab: 'Bus Tickets', title: 'State & All-India Bus Ticket Booking', sub: 'Book government RTC and private bus tickets right inside the app smoothly.', openBtn: 'Book / Open in App', browserBtn: 'Browser', helpline: 'Helpline', count: 'Bus Booking Portals', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View enabled for app & all websites', toastOff: 'Switched to Mobile View' },
+      hi: { tab: 'बस टिकट', title: 'राज्य और अखिल भारतीय बस टिकट बुकिंग', sub: 'ऐप के अंदर ही आसानी से सरकारी RTC और निजी बस टिकट बुक करें।', openBtn: 'बुक करें / खोलें', browserBtn: 'ब्राउज़र', helpline: 'हेल्पलाइन', count: 'बस बुकिंग पोर्टल', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'ऐप और सभी साइटों के लिए Desktop View चालू', toastOff: 'Mobile View चालू' },
+      ta: { tab: 'பேருந்து டிக்கெட்', title: 'மாநில & அகில இந்திய பேருந்து டிக்கெட் முன்பதிவு', sub: 'ஆப்பிலேயே எளிதாக அரசு RTC மற்றும் தனியார் பேருந்து டிக்கெட்டுகளை முன்பதிவு செய்யுங்கள்.', openBtn: 'முன்பதிவு / திற', browserBtn: 'உலாவி', helpline: 'உதவி எண்', count: 'பேருந்து போர்டல்கள்', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View இயக்கப்பட்டது', toastOff: 'Mobile View மாற்றப்பட்டது' },
+      kn: { tab: 'ಬಸ್ ಟಿಕೆಟ್', title: 'ರಾಜ್ಯ & ಭಾರತದಾದ್ಯಂತ ಬಸ್ ಟಿಕೆಟ್ ಬುಕಿಂಗ್', sub: 'ಆ್ಯಪ್ ಒಳಗೆ ಸುಲಭವಾಗಿ ಸರ್ಕಾರಿ RTC ಮತ್ತು ಖಾಸಗಿ ಬಸ್ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿ.', openBtn: 'ಬುಕ್ / ತೆರೆಯಿರಿ', browserBtn: 'ಬ್ರೌಸರ್', helpline: 'ಸಹಾಯವಾಣಿ', count: 'ಬಸ್ ಪೋರ್ಟಲ್‌ಗಳು', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View ಸಕ್ರಿಯವಾಗಿದೆ', toastOff: 'Mobile View ಬದಲಾಯಿಸಲಾಗಿದೆ' },
+      ml: { tab: 'ബസ് ടിക്കറ്റ്', title: 'സംസ്ഥാന & അഖിലേന്ത്യാ ബസ് ടിക്കറ്റ് ബുക്കിംഗ്', sub: 'ആപ്പിനുള്ളിൽ തന്നെ എളുപ്പത്തിൽ സർക്കാർ RTC, സ്വകാര്യ ബസ് ടിക്കറ്റുകൾ ബുക്ക് ചെയ്യാം.', openBtn: 'ബുക്ക് / തുറക്കുക', browserBtn: 'ബ്രൗസർ', helpline: 'ഹെൽപ്പ്‌ലൈൻ', count: 'ബസ് പോർട്ടലുകൾ', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View ഓണാക്കി', toastOff: 'Mobile View ആക്കി' },
+      mr: { tab: 'बस तिकिटे', title: 'राज्य व देशव्यापी बस तिकीट बुकिंग', sub: 'अ‍ॅपमध्येच सहजपणे सरकारी RTC आणि खाजगी बस तिकिटे बुक करा.', openBtn: 'बुक / उघडा', browserBtn: 'ब्राउझर', helpline: 'हेल्पलाइन', count: 'बस पोर्टल्स', desktopOn: 'Desktop', desktopOff: 'Mobile', toastOn: 'Desktop View चालू झाले', toastOff: 'Mobile View चालू झाले' }
     };
 
     const BUS_PORTAL_IDS = ['apsrtc', 'apsrtc_live', 'tgsrtc', 'ksrtc_ka', 'tnstc', 'ksrtc_kl', 'gsrtc', 'upsrtc', 'irctc_bus', 'abhibus', 'ixigo_buses'];
@@ -5109,7 +5521,7 @@
               <p class="text-xs sm:text-sm text-pink-100 mt-1.5 leading-relaxed">${escapeHtml(bT.sub)}</p>
             </div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 text-xs font-bold border border-white/25">
-              <i data-lucide="monitor" class="w-3.5 h-3.5"></i> Desktop View
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Live Booking
             </span>
           </div>
         </div>
@@ -5171,10 +5583,9 @@
     }
 
     // Desktop View Scaling (Default ON for app & all websites opened inside viewer/Android APK)
-    let viewerDesktopMode = true;
+    let viewerDesktopMode = false;
     try {
-      const savedDm = localStorage.getItem('ap_hub_desktop_mode');
-      if (savedDm === '0') viewerDesktopMode = false;
+      viewerDesktopMode = false;
     } catch (_) {}
 
     function syncAppDesktopButton() {
@@ -5208,7 +5619,7 @@
       showToast(viewerDesktopMode ? bT.toastOn : bT.toastOff);
     }
 
-    document.getElementById('app-desktop-btn').addEventListener('click', toggleDesktopMode);
+    /* Desktop toggle removed */
     syncAppDesktopButton();
 
     // Open Mode: 'ask' (prompt every time), 'app' (always in-app viewer), 'browser' (always external browser)
@@ -5373,7 +5784,7 @@
     });
 
     // In-App Viewer controls
-    document.getElementById('viewer-desktop-btn').addEventListener('click', toggleDesktopMode);
+    /* Viewer desktop toggle removed */
     document.getElementById('viewer-back-btn').addEventListener('click', closeInAppViewer);
     document.getElementById('viewer-reload-btn').addEventListener('click', () => {
       if (!state.viewerUrl) return;
@@ -5465,13 +5876,13 @@
     });
 
     // Add Officer Modal Events
-    document.getElementById('officer-modal-close-btn').addEventListener('click', closeAddOfficerModal);
-    document.getElementById('off-cancel-btn').addEventListener('click', closeAddOfficerModal);
-    document.getElementById('add-officer-modal').addEventListener('click', (e) => {
+    document.getElementById('officer-modal-close-btn')?.addEventListener('click', closeAddOfficerModal);
+    document.getElementById('off-cancel-btn')?.addEventListener('click', closeAddOfficerModal);
+    document.getElementById('add-officer-modal')?.addEventListener('click', (e) => {
       if (e.target.id === 'add-officer-modal') closeAddOfficerModal();
     });
 
-    document.getElementById('add-officer-form').addEventListener('submit', (e) => {
+    document.getElementById('add-officer-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const role = document.getElementById('off-role').value.trim();
       const dept = document.getElementById('off-dept').value;
@@ -5570,7 +5981,10 @@
         { name: 'Coorg (Kodagu) Coffee Hills', district: 'Kodagu', type: 'Hill Station', desc: 'Misty hills, Abbey Falls, Dubare Elephant Camp, and coffee estates.' },
         { name: 'Jog Falls', district: 'Shivamogga', type: 'Waterfall', desc: 'One of India’s tallest plunge waterfalls along the Sharavathi river.' },
         { name: 'Gokarna Beaches', district: 'Uttara Kannada', type: 'Beach & Temple', desc: 'Serene beaches like Om Beach alongside the ancient Mahabaleshwar Temple.' },
-        { name: 'Chikmagalur Mullayanagiri', district: 'Chikkamagaluru', type: 'Hill Station', desc: 'Highest peak in Karnataka with coffee trails and misty vistas.' }
+        { name: 'Chikmagalur Mullayanagiri', district: 'Chikkamagaluru', type: 'Hill Station', desc: 'Highest peak in Karnataka with coffee trails and misty vistas.' },
+        { name: 'Udupi Sri Krishna Matha', district: 'Udupi', type: 'Temple / Math', desc: 'Famous 13th-century Krishna temple where deities are viewed through the Navagraha Kindi.' },
+        { name: 'Murudeshwar Shiva Temple', district: 'Uttara Kannada', type: 'Temple', desc: 'Coastal temple featuring the world\'s second-tallest Lord Shiva statue and 20-story gopuram.' },
+        { name: 'Sringeri Sharada Peetham', district: 'Chikkamagaluru', type: 'Temple / Math', desc: 'First Advaita Vedanta monastery established by Adi Shankaracharya on the Tunga River.' }
       ],
       TN: [
         { name: 'Meenakshi Amman Temple', district: 'Madurai', type: 'Temple', desc: 'Towering Dravidian temple famed for colourful gopurams and sculpture halls.' },
@@ -5578,33 +5992,46 @@
         { name: 'Kodaikanal', district: 'Dindigul', type: 'Hill Station', desc: 'Cool lakeside hill resort with pine forests and Coaker’s Walk.' },
         { name: 'Mahabalipuram (UNESCO)', district: 'Chengalpattu', type: 'UNESCO Heritage', desc: 'Shore Temple and rock-cut Pallava monuments along the Bay of Bengal.' },
         { name: 'Rameswaram Ramanathaswamy Temple', district: 'Ramanathapuram', type: 'Temple', desc: 'Char Dham island shrine with iconic long carved corridors.' },
-        { name: 'Kanyakumari Vivekananda Rock', district: 'Kanniyakumari', type: 'Coastal / Heritage', desc: 'Southernmost tip of mainland India where three seas meet.' }
+        { name: 'Kanyakumari Vivekananda Rock', district: 'Kanniyakumari', type: 'Coastal / Heritage', desc: 'Southernmost tip of mainland India where three seas meet.' },
+        { name: 'Ramanathaswamy Temple', district: 'Rameswaram', type: 'Jyotirlinga Temple', desc: 'Sacred Char Dham Jyotirlinga famed for the longest pillared temple corridor in the world.' },
+        { name: 'Brihadeeswarar Temple (UNESCO)', district: 'Thanjavur', type: 'UNESCO Temple', desc: '11th-century Chola architectural masterpiece dedicated to Lord Shiva in Thanjavur.' }
       ],
       KL: [
         { name: 'Munnar Tea Gardens', district: 'Idukki', type: 'Hill Station', desc: 'Rolling emerald tea plantations, Eravikulam National Park, and cool climate.' },
         { name: 'Alleppey (Alappuzha) Backwaters', district: 'Alappuzha', type: 'Backwaters', desc: 'Iconic houseboat cruises across tranquil lagoons and palm-lined canals.' },
         { name: 'Kovalam Beach', district: 'Thiruvananthapuram', type: 'Beach', desc: 'Crescent sandy beaches with the classic red-and-white lighthouse.' },
         { name: 'Wayanad Hills & Edakkal Caves', district: 'Wayanad', type: 'Nature / Heritage', desc: 'Lush rainforests, waterfalls, and prehistoric rock carvings.' },
-        { name: 'Fort Kochi', district: 'Ernakulam', type: 'Heritage', desc: 'Historic Chinese fishing nets, colonial streets, and waterfront cafés.' }
+        { name: 'Fort Kochi', district: 'Ernakulam', type: 'Heritage', desc: 'Historic Chinese fishing nets, colonial streets, and waterfront cafés.' },
+        { name: 'Sabarimala Ayyappa Temple', district: 'Pathanamthitta', type: 'Temple', desc: 'Sacred hilltop pilgrimage shrine of Lord Ayyappa inside Periyar Tiger Reserve.' },
+        { name: 'Sree Padmanabhaswamy Temple', district: 'Thiruvananthapuram', type: 'Temple', desc: 'Iconic Dravidian-Kerala style temple dedicated to Lord Vishnu in Anantha Shayanam posture.' },
+        { name: 'Guruvayur Sri Krishna Temple', district: 'Thrissur', type: 'Temple', desc: 'Historic temple dedicated to Guruvayurappan, known as Bhuloka Vaikunta.' }
       ],
       MH: [
         { name: 'Gateway of India & Marine Drive', district: 'Mumbai', type: 'Heritage', desc: 'Iconic seafront arch and crescent bay promenade.' },
         { name: 'Ajanta & Ellora Caves (UNESCO)', district: 'Chhatrapati Sambhajinagar', type: 'UNESCO Heritage', desc: 'World-renowned Buddhist, Hindu, and Jain rock-cut temples.' },
         { name: 'Shirdi Sai Baba Temple', district: 'Ahilyanagar', type: 'Temple', desc: 'One of India’s most visited spiritual pilgrimage centres.' },
         { name: 'Lonavala & Khandala', district: 'Pune', type: 'Hill Station', desc: 'Monsoon valleys, waterfalls, forts, and Bhushi Dam.' },
-        { name: 'Mahabaleshwar', district: 'Satara', type: 'Hill Station', desc: 'Strawberry farms, misty viewpoints, and Pratapgad Fort.' }
+        { name: 'Mahabaleshwar', district: 'Satara', type: 'Hill Station', desc: 'Strawberry farms, misty viewpoints, and Pratapgad Fort.' },
+        { name: 'Siddhivinayak Temple', district: 'Mumbai', type: 'Temple', desc: 'Revered 1801 temple dedicated to Lord Ganesha in Prabhadevi, Mumbai.' },
+        { name: 'Trimbakeshwar Shiva Temple', district: 'Nashik', type: 'Jyotirlinga Temple', desc: 'Ancient Jyotirlinga shrine near the origin of the sacred Godavari River.' }
       ],
       GA: [
         { name: 'Baga & Calangute Beaches', district: 'North Goa', type: 'Beach', desc: 'Lively coastline with water sports, shacks, and nightlife.' },
         { name: 'Basilica of Bom Jesus (UNESCO)', district: 'Old Goa', type: 'UNESCO Heritage', desc: '16th-century Baroque church holding historic relics.' },
         { name: 'Dudhsagar Falls', district: 'South Goa', type: 'Waterfall', desc: 'Dramatic four-tiered white waterfall on the Mandovi river.' },
-        { name: 'Palolem Beach', district: 'South Goa', type: 'Beach', desc: 'Calm crescent beach surrounded by coconut palms.' }
+        { name: 'Palolem Beach', district: 'South Goa', type: 'Beach', desc: 'Calm crescent beach surrounded by coconut palms.' },
+        { name: 'Shri Mangeshi Temple', district: 'Ponda', type: 'Temple', desc: 'Classic Goan-style temple dedicated to Lord Shiva with a seven-story lamp tower (Deepstambha).' },
+        { name: 'Shantadurga Temple', district: 'Ponda', type: 'Temple', desc: 'Renowned temple dedicated to Goddess Shantadurga in Kavlem surrounded by lush greenery.' }
       ],
       RJ: [
         { name: 'Hawa Mahal & Amber Fort', district: 'Jaipur', type: 'Heritage & Fort', desc: 'Pink City landmarks with mirror halls and hilltop courtyards.' },
         { name: 'City Palace & Lake Pichola', district: 'Udaipur', type: 'Palace & Lake', desc: 'Romantic white lakes and marble palaces.' },
         { name: 'Mehrangarh Fort', district: 'Jodhpur', type: 'Fort', desc: 'Imposing fort rising high above the Blue City.' },
-        { name: 'Jaisalmer Golden Fort & Thar Desert', district: 'Jaisalmer', type: 'Desert & Fort', desc: 'Living sandstone fort and Sam Sand Dunes camel safaris.' }
+        { name: 'Jaisalmer Golden Fort & Thar Desert', district: 'Jaisalmer', type: 'Desert & Fort', desc: 'Living sandstone fort and Sam Sand Dunes camel safaris.' },
+        { name: 'Brahma Temple Pushkar', district: 'Ajmer', type: 'Temple', desc: 'Rare and sacred temple dedicated to Lord Brahma beside the holy Pushkar Lake.' },
+        { name: 'Dilwara Jain Temples', district: 'Sirohi (Mount Abu)', type: 'Temple', desc: 'Exquisite 11th–13th century marble Jain temples celebrated for intricate carvings.' },
+        { name: 'Karni Mata Temple', district: 'Bikaner', type: 'Temple', desc: 'Famous historic temple in Deshnoke dedicated to Karni Mata, an incarnation of Goddess Durga.' },
+        { name: 'Ajmer Sharif Dargah', district: 'Ajmer', type: 'Dargah', desc: 'Revered Sufi shrine of Khwaja Moinuddin Chishti visited by pilgrims from all faiths.' }
       ],
       UP: [
         { name: 'Taj Mahal (UNESCO)', district: 'Agra', type: 'UNESCO Wonder', desc: 'Iconic white-marble mausoleum along the Yamuna river.' },
@@ -5622,12 +6049,17 @@
         { name: 'Statue of Unity', district: 'Narmada (Kevadia)', type: 'Monument', desc: 'World’s tallest statue (182 m) honouring Sardar Vallabhbhai Patel.' },
         { name: 'Rann of Kutch', district: 'Kutch', type: 'Desert / Nature', desc: 'Vast surreal white salt desert famous for Rann Utsav.' },
         { name: 'Gir National Park', district: 'Junagadh', type: 'Wildlife', desc: 'Only natural habitat of the Asiatic lion in the world.' },
-        { name: 'Somnath Temple', district: 'Gir Somnath', type: 'Temple', desc: 'First among the twelve sacred Jyotirlingas beside the Arabian Sea.' }
+        { name: 'Somnath Temple', district: 'Gir Somnath', type: 'Temple', desc: 'First among the twelve sacred Jyotirlingas beside the Arabian Sea.' },
+        { name: 'Somnath Jyotirlinga Temple', district: 'Gir Somnath', type: 'Jyotirlinga Temple', desc: 'First of the twelve sacred Jyotirlingas standing majestically by the Arabian Sea.' },
+        { name: 'Dwarkadhish Temple', district: 'Devbhumi Dwarka', type: 'Temple', desc: 'Historic Char Dham temple dedicated to Lord Krishna, also known as Jagat Mandir.' }
       ],
       HP: [
         { name: 'Manali & Solang Valley', district: 'Kullu', type: 'Hill Station', desc: 'Snow-capped peaks, adventure sports, and Atal Tunnel gateway.' },
         { name: 'Shimla Ridge & Mall Road', district: 'Shimla', type: 'Hill Station', desc: 'Classic Himalayan hill town and toy train route.' },
-        { name: 'Dharamshala & McLeod Ganj', district: 'Kangra', type: 'Hill Station', desc: 'Mountain retreat overlooking Dhauladhar peaks and Tibetan monasteries.' }
+        { name: 'Dharamshala & McLeod Ganj', district: 'Kangra', type: 'Hill Station', desc: 'Mountain retreat overlooking Dhauladhar peaks and Tibetan monasteries.' },
+        { name: 'Hadimba Devi Temple', district: 'Kullu (Manali)', type: 'Temple', desc: 'Ancient pagoda-style wooden cave temple nestled inside cedar deodar forests.' },
+        { name: 'Jakhu Hanuman Temple', district: 'Shimla', type: 'Temple', desc: 'Hilltop temple on Shimla\'s highest peak featuring a towering statue of Lord Hanuman.' },
+        { name: 'Jwala Ji Temple', district: 'Kangra', type: 'Temple', desc: 'Shakti Peetha shrine revered for its eternal natural blue flames emerging from rock fissures.' }
       ],
       UK: [
         { name: 'Kedarnath Temple', district: 'Rudraprayag', type: 'Temple', desc: 'Sacred Himalayan Jyotirlinga shrine surrounded by snow peaks.' },
@@ -5638,16 +6070,21 @@
       JK: [
         { name: 'Dal Lake & Shikara Rides', district: 'Srinagar', type: 'Lake & Hills', desc: 'Floating gardens, wooden houseboats, and Mughal gardens.' },
         { name: 'Gulmarg Gondola', district: 'Baramulla', type: 'Hill Station', desc: 'Alpine meadows and one of the world’s highest cable cars.' },
-        { name: 'Mata Vaishno Devi Temple', district: 'Reasi (Katra)', type: 'Temple', desc: 'Sacred mountain pilgrimage shrine in Trikuta hills.' }
+        { name: 'Mata Vaishno Devi Temple', district: 'Reasi (Katra)', type: 'Temple', desc: 'Sacred mountain pilgrimage shrine in Trikuta hills.' },
+        { name: 'Amarnath Cave Temple', district: 'Anantnag', type: 'Temple', desc: 'Sacred high-altitude Himalayan cave shrine featuring the natural ice Shiva Lingam.' }
       ],
       WB: [
         { name: 'Victoria Memorial & Howrah Bridge', district: 'Kolkata', type: 'Heritage', desc: 'Iconic marble museum and cantilever river bridge.' },
         { name: 'Darjeeling Tiger Hill & Tea Estates', district: 'Darjeeling', type: 'Hill Station', desc: 'Sunrise views of Kanchenjunga and UNESCO Himalayan railway.' },
-        { name: 'Sundarbans National Park', district: 'South 24 Parganas', type: 'Wildlife', desc: 'Largest tidal mangrove forest and Royal Bengal Tiger reserve.' }
+        { name: 'Sundarbans National Park', district: 'South 24 Parganas', type: 'Wildlife', desc: 'Largest tidal mangrove forest and Royal Bengal Tiger reserve.' },
+        { name: 'Kalighat Kali Temple', district: 'Kolkata', type: 'Temple', desc: 'Ancient Shakti Peetha on the banks of the Adi Ganga dedicated to Goddess Kali.' },
+        { name: 'Dakshineswar Kali Temple', district: 'North 24 Parganas', type: 'Temple', desc: 'Navaratna-style riverside temple closely associated with Sri Ramakrishna Paramahamsa.' },
+        { name: 'Belur Math', district: 'Howrah', type: 'Math / Spiritual', desc: 'Headquarters of the Ramakrishna Math and Mission founded by Swami Vivekananda.' }
       ],
       PB: [
         { name: 'Golden Temple (Sri Harmandir Sahib)', district: 'Amritsar', type: 'Spiritual', desc: 'Revered gleaming golden Sikh shrine surrounded by the sacred Sarovar.' },
-        { name: 'Wagah Border Ceremony', district: 'Amritsar', type: 'Heritage', desc: 'Daily patriotic lowering-of-the-flags ceremony.' }
+        { name: 'Wagah Border Ceremony', district: 'Amritsar', type: 'Heritage', desc: 'Daily patriotic lowering-of-the-flags ceremony.' },
+        { name: 'Durgiana Temple', district: 'Amritsar', type: 'Temple', desc: 'Historic Hindu temple in Amritsar built in the style of the Golden Temple amidst a sarovar.' }
       ],
       OD: [
         { name: 'Jagannath Temple & Puri Beach', district: 'Puri', type: 'Temple & Beach', desc: 'Char Dham shrine famed for the annual Rath Yatra.' },
@@ -5657,68 +6094,102 @@
       MP: [
         { name: 'Khajuraho Group of Monuments', district: 'Chhatarpur', type: 'UNESCO Heritage', desc: 'Exquisite medieval stone temples known for detailed carvings.' },
         { name: 'Mahakaleshwar Temple', district: 'Ujjain', type: 'Temple', desc: 'Sacred Jyotirlinga temple renowned for Bhasma Aarti.' },
-        { name: 'Kanha & Bandhavgarh Tiger Reserves', district: 'Mandla / Umaria', type: 'Wildlife', desc: 'Premier tiger safari parks in central India.' }
+        { name: 'Kanha & Bandhavgarh Tiger Reserves', district: 'Mandla / Umaria', type: 'Wildlife', desc: 'Premier tiger safari parks in central India.' },
+        { name: 'Omkareshwar Jyotirlinga', district: 'Khandwa', type: 'Jyotirlinga Temple', desc: 'Sacred island temple on the Narmada River shaped like the symbol Om.' }
       ],
       BR: [
         { name: 'Mahabodhi Temple (UNESCO)', district: 'Bodh Gaya', type: 'UNESCO Heritage', desc: 'Sacred site where Gautama Buddha attained enlightenment.' },
-        { name: 'Nalanda University Ruins', district: 'Nalanda', type: 'UNESCO Heritage', desc: 'Remains of the ancient global centre of learning.' }
+        { name: 'Nalanda University Ruins', district: 'Nalanda', type: 'UNESCO Heritage', desc: 'Remains of the ancient global centre of learning.' },
+        { name: 'Vishnupad Temple', district: 'Gaya', type: 'Temple', desc: 'Ancient temple along the Phalgu River dedicated to Lord Vishnu\'s footprint.' }
       ],
       AS: [
         { name: 'Kaziranga National Park (UNESCO)', district: 'Golaghat / Nagaon', type: 'Wildlife', desc: 'Home to the world’s largest population of one-horned rhinoceros.' },
-        { name: 'Kamakhya Temple', district: 'Kamrup (Guwahati)', type: 'Temple', desc: 'Revered hilltop Shakti Peetham overlooking the Brahmaputra.' }
+        { name: 'Kamakhya Temple', district: 'Kamrup (Guwahati)', type: 'Temple', desc: 'Revered hilltop Shakti Peetham overlooking the Brahmaputra.' },
+        { name: 'Umananda Temple', district: 'Guwahati', type: 'Temple', desc: 'Historic Shiva temple on Peacock Island in the middle of the Brahmaputra River.' }
       ],
       AR: [
         { name: 'Tawang Monastery', district: 'Tawang', type: 'Heritage / Hills', desc: 'Largest monastery in India set amid high Himalayan peaks.' },
-        { name: 'Ziro Valley', district: 'Lower Subansiri', type: 'Nature', desc: 'Lush pine-clad valley famous for Apatani heritage and music festival.' }
+        { name: 'Ziro Valley', district: 'Lower Subansiri', type: 'Nature', desc: 'Lush pine-clad valley famous for Apatani heritage and music festival.' },
+        { name: 'Parshuram Kund', district: 'Lohit', type: 'Temple / Pilgrimage', desc: 'Revered Hindu pilgrimage site on the Brahmaputra plateau amidst Eastern Himalayan hills.' }
       ],
       ML: [
         { name: 'Cherrapunji & Double Decker Root Bridge', district: 'East Khasi Hills', type: 'Nature / Waterfall', desc: 'Living tree-root bridges and misty Nohkalikai Falls.' },
-        { name: 'Dawki Umngot River', district: 'West Jaintia Hills', type: 'River / Nature', desc: 'Crystal-clear emerald river known for boat visibility.' }
+        { name: 'Dawki Umngot River', district: 'West Jaintia Hills', type: 'River / Nature', desc: 'Crystal-clear emerald river known for boat visibility.' },
+        { name: 'Nartiang Durga Temple', district: 'West Jaintia Hills', type: 'Temple', desc: 'Historic 500-year-old Shakti Peetha shrine reflecting Jaintia heritage.' },
+        { name: 'Mawphlang Sacred Grove & Shillong Peak', district: 'East Khasi Hills', type: 'Sacred Forest & Heritage', desc: 'Ancient protected Khasi sacred grove and highest viewpoint overlooking Shillong.' }
       ],
       SK: [
-        { name: 'Tsomgo Lake & Nathula Pass', district: 'East Sikkim', type: 'Mountain Lake', desc: 'High-altitude glacial lake and Himalayan mountain pass near Gangtok.' }
+        { name: 'Tsomgo Lake & Nathula Pass', district: 'East Sikkim', type: 'Mountain Lake', desc: 'High-altitude glacial lake and Himalayan mountain pass near Gangtok.' },
+        { name: 'Rumtek Monastery', district: 'Gangtok', type: 'Monastery', desc: 'Grand Tibetan Buddhist monastery and seat of the Karma Kagyu lineage in Sikkim.' },
+        { name: 'Kirateshwar Mahadev Temple', district: 'Namchi (Legship)', type: 'Temple', desc: 'Revered ancient Shiva temple on the banks of the Rangit River linked to the Mahabharata.' }
       ],
       NL: [
-        { name: 'Dzukou Valley & Kohima', district: 'Kohima', type: 'Nature / Trek', desc: 'Rolling green hills and seasonal valley of flowers.' }
+        { name: 'Dzukou Valley & Kohima', district: 'Kohima', type: 'Nature / Trek', desc: 'Rolling green hills and seasonal valley of flowers.' },
+        { name: 'Kalibari Temple Dimapur', district: 'Dimapur', type: 'Temple', desc: 'Prominent historic temple dedicated to Goddess Kali in Nagaland\'s commercial hub.' },
+        { name: 'Kohima Catholic Cathedral', district: 'Kohima', type: 'Church', desc: 'Striking modern cathedral perched on Aradura Hill overlooking Kohima.' }
       ],
       MZ: [
-        { name: 'Reiek Tlang & Aizawl', district: 'Aizawl', type: 'Hill Station', desc: 'Panoramic misty hills and Mizo cultural heritage village.' }
+        { name: 'Reiek Tlang & Aizawl', district: 'Aizawl', type: 'Hill Station', desc: 'Panoramic misty hills and Mizo cultural heritage village.' },
+        { name: 'Solomon\'s Temple Aizawl', district: 'Aizawl', type: 'Temple / Church', desc: 'Grand white marble worship complex and major landmark in Aizawl.' },
+        { name: 'Vantawng Falls', district: 'Serchhip', type: 'Waterfall', desc: 'Highest uninterrupted waterfall in Mizoram surrounded by dense bamboo forests.' }
       ],
       MN: [
-        { name: 'Loktak Lake & Keibul Lamjao', district: 'Bishnupur', type: 'Lake & Wildlife', desc: 'World’s only floating national park with circular phumdis.' }
+        { name: 'Loktak Lake & Keibul Lamjao', district: 'Bishnupur', type: 'Lake & Wildlife', desc: 'World’s only floating national park with circular phumdis.' },
+        { name: 'Shri Govindajee Temple', district: 'Imphal East', type: 'Temple', desc: 'Historic Vaishnavite temple adjacent to the former Kangla Palace complex.' },
+        { name: 'Kangla Fort', district: 'Imphal', type: 'Fort / Heritage', desc: 'Ancient royal palace and cultural heartland of Manipur along the Imphal River.' }
       ],
       TR: [
-        { name: 'Ujjayanta Palace & Neermahal', district: 'West Tripura / Sepahijala', type: 'Heritage', desc: 'Graceful white royal palace and water palace on Rudrasagar Lake.' }
+        { name: 'Ujjayanta Palace & Neermahal', district: 'West Tripura / Sepahijala', type: 'Heritage', desc: 'Graceful white royal palace and water palace on Rudrasagar Lake.' },
+        { name: 'Tripura Sundari Temple', district: 'Gomati (Udaipur)', type: 'Temple', desc: 'One of the 51 Shakti Peethas, built in 1501 beside the Kalyan Sagar Lake.' },
+        { name: 'Unakoti Rock Carvings', district: 'Unakoti', type: 'Heritage & Temple', desc: 'Ancient Shaivite pilgrimage site featuring colossal bas-relief rock carvings.' }
       ],
       CG: [
-        { name: 'Chitrakote Falls', district: 'Bastar', type: 'Waterfall', desc: 'Widest waterfall in India on the Indravati river, nicknamed Niagara of India.' }
+        { name: 'Chitrakote Falls', district: 'Bastar', type: 'Waterfall', desc: 'Widest waterfall in India on the Indravati river, nicknamed Niagara of India.' },
+        { name: 'Bhoramdeo Temple', district: 'Kabirdham', type: 'Temple', desc: '11th-century Nagara-style Shiva temple set against the scenic Maikal Hills.' },
+        { name: 'Danteshwari Temple', district: 'Dantewada', type: 'Temple', desc: 'Ancient Shakti Peetha dedicated to Goddess Danteshwari, presiding deity of Bastar.' }
       ],
       JH: [
-        { name: 'Hundru Falls & Baidyanath Dham', district: 'Ranchi / Deoghar', type: 'Waterfall & Temple', desc: 'Scenic 98-metre waterfall and sacred Jyotirlinga pilgrimage site.' }
+        { name: 'Hundru Falls & Baidyanath Dham', district: 'Ranchi / Deoghar', type: 'Waterfall & Temple', desc: 'Scenic 98-metre waterfall and sacred Jyotirlinga pilgrimage site.' },
+        { name: 'Baidyanath Dham (Deoghar)', district: 'Deoghar', type: 'Jyotirlinga Temple', desc: 'One of the twelve sacred Jyotirlingas of Lord Shiva in Jharkhand.' },
+        { name: 'Patratu Valley & Dam', district: 'Ramgarh', type: 'Hill & Lake', desc: 'Scenic winding ghat roads overlooking the expansive Patratu reservoir.' }
       ],
       HR: [
         { name: 'Kurukshetra Brahma Sarovar', district: 'Kurukshetra', type: 'Heritage / Spiritual', desc: 'Sacred historic water tank linked to the Mahabharata.' },
-        { name: 'Sultanpur National Park', district: 'Gurugram', type: 'Wildlife', desc: 'Popular wetland sanctuary for migratory birds.' }
+        { name: 'Sultanpur National Park', district: 'Gurugram', type: 'Wildlife', desc: 'Popular wetland sanctuary for migratory birds.' },
+        { name: 'Jyotisar Bhagavad Gita Site', district: 'Kurukshetra', type: 'Temple & Heritage', desc: 'Sacred site where Lord Krishna is revered to have delivered the Bhagavad Gita.' },
+        { name: 'Mansa Devi Temple Panchkula', district: 'Panchkula', type: 'Temple', desc: 'Major Shakti Peetha foothills temple complex near Chandigarh.' }
       ],
       AN: [
         { name: 'Radhanagar Beach (Swaraj Dweep)', district: 'South Andaman', type: 'Beach', desc: 'Turquoise lagoon and silky white sands rated among Asia’s finest beaches.' },
-        { name: 'Cellular Jail National Memorial', district: 'Port Blair', type: 'Heritage', desc: 'Historic colonial prison and evening light-and-sound show.' }
+        { name: 'Cellular Jail National Memorial', district: 'Port Blair', type: 'Heritage', desc: 'Historic colonial prison and evening light-and-sound show.' },
+        { name: 'Ross Island & North Bay Coral Reef', district: 'South Andaman', type: 'Island / Heritage', desc: 'Historic colonial ruins and vibrant coral snorkeling lagoon near Port Blair.' },
+        { name: 'Sri Vetrimalai Murugan Temple', district: 'Port Blair', type: 'Temple', desc: 'Revered Dravidian-style hilltop temple dedicated to Lord Murugan in Port Blair.' }
       ],
       PY: [
-        { name: 'Promenade Beach & French Quarter', district: 'Puducherry', type: 'Beach & Heritage', desc: 'Pastel colonial villas, seaside walk, and Sri Aurobindo Ashram.' }
+        { name: 'Promenade Beach & French Quarter', district: 'Puducherry', type: 'Beach & Heritage', desc: 'Pastel colonial villas, seaside walk, and Sri Aurobindo Ashram.' },
+        { name: 'Manakula Vinayagar Temple', district: 'Puducherry', type: 'Temple', desc: 'Ancient colorful temple dedicated to Lord Ganesha with golden spire in the French Quarter.' },
+        { name: 'Auroville Matrimandir', district: 'Viluppuram / Puducherry', type: 'Spiritual / Heritage', desc: 'Iconic golden geodesic sphere designed for quiet concentration and unity.' }
       ],
       LA: [
         { name: 'Pangong Tso Lake', district: 'Leh', type: 'Mountain Lake', desc: 'Color-changing high-altitude Himalayan lake stretching across Ladakh.' },
-        { name: 'Nubra Valley & Khardung La', district: 'Leh', type: 'Mountain Pass', desc: 'Cold desert sand dunes, double-humped camels, and Buddhist monasteries.' }
+        { name: 'Nubra Valley & Khardung La', district: 'Leh', type: 'Mountain Pass', desc: 'Cold desert sand dunes, double-humped camels, and Buddhist monasteries.' },
+        { name: 'Hemis Monastery', district: 'Leh', type: 'Monastery', desc: 'Largest and wealthiest Drukpa Buddhist monastery in Ladakh, famed for the Hemis Festival.' },
+        { name: 'Thiksey Monastery', district: 'Leh', type: 'Monastery', desc: '12-story hilltop Tibetan Buddhist complex featuring a giant Maitreya Buddha statue.' }
       ],
       CH: [
-        { name: 'Rock Garden & Sukhna Lake', district: 'Chandigarh', type: 'Park & Lake', desc: 'Artistic recycled-material sculpture garden and peaceful promenade.' }
+        { name: 'Rock Garden & Sukhna Lake', district: 'Chandigarh', type: 'Park & Lake', desc: 'Artistic recycled-material sculpture garden and peaceful promenade.' },
+        { name: 'ISKCON Temple Chandigarh', district: 'Sector 36, Chandigarh', type: 'Temple', desc: 'Peaceful Radha Madhav temple complex known for devotional music and architecture.' },
+        { name: 'Chandi Mandir', district: 'Panchkula / Chandigarh', type: 'Temple', desc: 'Ancient temple of Goddess Chandi that gave Chandigarh its name.' }
       ],
       LD: [
-        { name: 'Agatti & Bangaram Coral Islands', district: 'Lakshadweep', type: 'Island & Beach', desc: 'Crystal-clear turquoise lagoons ideal for snorkelling and reef views.' }
+        { name: 'Agatti & Bangaram Coral Islands', district: 'Lakshadweep', type: 'Island & Beach', desc: 'Crystal-clear turquoise lagoons ideal for snorkelling and reef views.' },
+        { name: 'Ujra Mosque Kavaratti', district: 'Kavaratti', type: 'Mosque / Heritage', desc: 'Historic 17th-century coral-stone mosque known for intricate carved wooden pillars.' },
+        { name: 'Kavaratti Marine Aquarium & Lagoon', district: 'Kavaratti', type: 'Island & Marine', desc: 'Turquoise coral lagoon ideal for scuba diving, kayaking, and marine life viewing.' }
       ],
       DN: [
-        { name: 'Diu Fort & Nagoa Beach', district: 'Diu', type: 'Fort & Beach', desc: '16th-century coastal Portuguese fortress and calm sandy beach.' }
+        { name: 'Diu Fort & Nagoa Beach', district: 'Diu', type: 'Fort & Beach', desc: '16th-century coastal Portuguese fortress and calm sandy beach.' },
+        { name: 'Gangeshwar Mahadev Temple', district: 'Diu', type: 'Temple', desc: 'Unique seaside cave temple where five Shiva lingams are washed by Arabian Sea waves.' },
+        { name: 'Swaminarayan Temple Silvassa', district: 'Silvassa', type: 'Temple', desc: 'Serene intricately carved stone temple along the banks of the Daman Ganga River.' }
       ]
     };
 
@@ -5833,12 +6304,497 @@
       const trainPerPerson = Math.max(45, Math.round(oneWayKm * 0.65)) * (state.tripRound ? 2 : 1);
 
       const options = [
-        { key: 'train', label: state.lang === 'te' ? 'రైలు' : 'Train', icon: '🚆', perPerson: trainPerPerson },
-        { key: 'bus', label: state.lang === 'te' ? 'బస్సు' : 'Bus', icon: '🚌', perPerson: busPerPerson },
-        { key: 'car', label: state.lang === 'te' ? 'కారు (షేర్)' : 'Car (shared)', icon: '🚗', perPerson: carPerPerson }
+        { key: 'train', label: ({te:'రైలు',en:'Train',hi:'ट्रेन',ta:'ரயில்',kn:'ರೈಲು',ml:'ട്രെയിൻ',mr:'रेल्वे'}[state.lang]||'Train'), icon: '🚆', perPerson: trainPerPerson },
+        { key: 'bus', label: ({te:'బస్సు',en:'Bus',hi:'बस',ta:'பேருந்து',kn:'ಬಸ್',ml:'ബസ്',mr:'बस'}[state.lang]||'Bus'), icon: '🚌', perPerson: busPerPerson },
+        { key: 'car', label: ({te:'కారు (షేర్)',en:'Car (shared)',hi:'कार (शेयर)',ta:'கார் (பகிர்வு)',kn:'ಕಾರ್ (ಶೇರ್)',ml:'കാർ (ഷെയർ)',mr:'कार (शेअर)'}[state.lang]||'Car (shared)'), icon: '🚗', perPerson: carPerPerson }
       ];
       options.sort((a, b) => a.perPerson - b.perPerson);
       return { oneWayKm, totalKm, people, carTotal, carPerPerson, busPerPerson, trainPerPerson, cheapest: options[0] };
+    }
+
+    const TOURIST_PLACE_WIKI = {
+      'Tirumala Sri Venkateswara Temple': { en: 'Venkateswara_Temple,_Tirumala', te: 'తిరుమల_వేంకటేశ్వరస్వామి_దేవాలయం' },
+      'Srisailam Mallikarjuna Temple & Dam': { en: 'Mallikarjuna_Temple,_Srisailam', te: 'శ్రీశైలం' },
+      'Mahanandi Temple': { en: 'Mahanandi', te: 'మహానంది' },
+      'Ahobilam (Nava Narasimha Temples)': { en: 'Ahobilam', te: 'అహోబిలం' },
+      'Belum Caves': { en: 'Belum_Caves', te: 'బెలూం_గుహలు' },
+      'Yaganti Uma Maheswara Temple': { en: 'Yaganti', te: 'యాగంటి' },
+      'Orvakallu Rock Garden': { en: 'Orvakallu', te: 'ఓర్వకల్లు_రాక్_గార్డెన్' },
+      'Mantralayam Sri Raghavendra Swamy Math': { en: 'Mantralayam', te: 'మంత్రాలయం' },
+      'Araku Valley': { en: 'Araku_Valley', te: 'అరకు_లోయ' },
+      'Borra Caves': { en: 'Borra_Caves', te: 'బొర్రా_గుహలు' },
+      'Lambasingi': { en: 'Lambasingi', te: 'లంబసింగి' },
+      'RK Beach & INS Kurusura Submarine Museum': { en: 'INS_Kurusura_(S20)', te: 'రామకృష్ణ_బీచ్' },
+      'Kailasagiri Hill Park': { en: 'Kailasagiri', te: 'కైలాసగిరి' },
+      'Simhachalam Varaha Lakshmi Narasimha Temple': { en: 'Simhachalam_Temple', te: 'సింహాచలం' },
+      'Kanaka Durga Temple': { en: 'Kanaka_Durga_Temple', te: 'కనకదుర్గ_దేవాలయం_(విజయవాడ)' },
+      'Prakasam Barrage & Bhavani Island': { en: 'Prakasam_Barrage', te: 'ప్రకాశం_బ్యారేజీ' },
+      'Undavalli Caves': { en: 'Undavalli_Caves', te: 'ఉండవల్లి_గుహలు' },
+      'Amaravati Stupa & Dhyana Buddha': { en: 'Amaravati_Stupa', te: 'అమరావతి_స్థూపం' },
+      'Gandikota Fort & Grand Canyon of India': { en: 'Gandikota', te: 'గండికోట' },
+      'Lepakshi Veerabhadra Temple': { en: 'Lepakshi', te: 'లేపాక్షి' },
+      'Horsley Hills': { en: 'Horsley_Hills', te: 'హార్స్‌లీ_హిల్స్' },
+      'Papi Hills (Papikondalu)': { en: 'Papikondalu', te: 'పాపికొండలు' },
+      'Coringa Wildlife Sanctuary': { en: 'Coringa_Wildlife_Sanctuary', te: 'కోరింగ_వన్యప్రాణి_అభయారణ్యం' },
+      'Suryalanka Beach': { en: 'Suryalanka_Beach', te: 'సూర్యలంక_బీచ్' },
+      'Arasavalli Sun Temple': { en: 'Arasavalli_Sun_Temple', te: 'అరసవల్లి' },
+      'Charminar & Laad Bazaar': { en: 'Charminar', te: 'చార్మినార్' },
+      'Golconda Fort': { en: 'Golconda', te: 'గోల్కొండ_కోట' },
+      'Hussain Sagar Lake & Buddha Statue': { en: 'Hussain_Sagar', te: 'హుస్సేన్_సాగర్' },
+      'Ramoji Film City': { en: 'Ramoji_Film_City', te: 'రామోజీ_ఫిల్మ్_సిటీ' },
+      'Yadagirigutta (Yadadri) Temple': { en: 'Yadadri_Bhuvanagiri_temple', te: 'యాదగిరిగుట్ట' },
+      'Bhadrachalam Sri Rama Temple': { en: 'Bhadrachalam_Temple', te: 'భద్రాచలం' },
+      'Thousand Pillar Temple': { en: 'Thousand_Pillar_Temple', te: 'వేయి_స్తంభాల_గుడి' },
+      'Ramappa Temple (UNESCO)': { en: 'Ramappa_Temple', te: 'రామప్ప_దేవాలయం' },
+      'Nagarjuna Sagar Dam': { en: 'Nagarjuna_Sagar_Dam', te: 'నాగార్జున_సాగర్' },
+      'Bogatha Waterfall': { en: 'Bogatha_Waterfall', te: 'బొగత_జలపాతం' },
+      'Hampi (UNESCO)': { en: 'Hampi', te: 'హంపి' },
+      'Mysore Palace': { en: 'Mysore_Palace', te: 'మైసూర్_ప్యాలెస్' },
+      'Coorg (Kodagu) Coffee Hills': { en: 'Kodagu_district' },
+      'Gokarna Om Beach': { en: 'Gokarna,_Karnataka' },
+      'Jog Falls': { en: 'Jog_Falls' },
+      'Dharmasthala Manjunatha Temple': { en: 'Dharmasthala_Temple' },
+      'Udupi Sri Krishna Matha': { en: 'Udupi_Sri_Krishna_Matha' },
+      'Murudeshwar Shiva Temple': { en: 'Murudeshwar' },
+      'Sringeri Sharada Peetham': { en: 'Sringeri_Sharada_Peetham' },
+      'Meenakshi Amman Temple': { en: 'Meenakshi_Temple', te: 'మీనాక్షి_అమ్మవారి_దేవాలయం' },
+      'Ooty (Udhagamandalam)': { en: 'Ooty' },
+      'Kodaikanal': { en: 'Kodaikanal' },
+      'Kanyakumari Vivekananda Rock': { en: 'Vivekananda_Rock_Memorial' },
+      'Mahabalipuram (UNESCO)': { en: 'Mahabalipuram' },
+      'Rameswaram & Dhanushkodi': { en: 'Rameswaram', te: 'రామేశ్వరం' },
+      'Ramanathaswamy Temple': { en: 'Ramanathaswamy_Temple', te: 'రామేశ్వరం' },
+      'Brihadeeswarar Temple (UNESCO)': { en: 'Brihadisvara_Temple' },
+      'Munnar Tea Gardens': { en: 'Munnar' },
+      'Alleppey (Alappuzha) Backwaters': { en: 'Alappuzha' },
+      'Kovalam Beach': { en: 'Kovalam' },
+      'Wayanad Hills & Caves': { en: 'Wayanad_district' },
+      'Fort Kochi & Chinese Fishing Nets': { en: 'Fort_Kochi' },
+      'Sabarimala Ayyappa Temple': { en: 'Sabarimala', te: 'శబరిమల' },
+      'Sree Padmanabhaswamy Temple': { en: 'Padmanabhaswamy_Temple', te: 'పద్మనాభస్వామి_దేవాలయం' },
+      'Guruvayur Sri Krishna Temple': { en: 'Guruvayur_Temple' },
+      'Gateway of India & Marine Drive': { en: 'Gateway_of_India' },
+      'Ajanta & Ellora Caves (UNESCO)': { en: 'Ajanta_Caves' },
+      'Shirdi Sai Baba Temple': { en: 'Sai_Baba_of_Shirdi', te: 'షిర్డీ' },
+      'Lonavala & Khandala': { en: 'Lonavala' },
+      'Mahabaleshwar': { en: 'Mahabaleshwar' },
+      'Siddhivinayak Temple': { en: 'Siddhivinayak_Temple,_Mumbai' },
+      'Trimbakeshwar Shiva Temple': { en: 'Trimbakeshwar_Shiva_Temple' },
+      'Baga & Calangute Beaches': { en: 'Baga,_Goa' },
+      'Basilica of Bom Jesus (UNESCO)': { en: 'Basilica_of_Bom_Jesus' },
+      'Dudhsagar Falls': { en: 'Dudhsagar_Falls' },
+      'Palolem Beach': { en: 'Palolem_Beach' },
+      'Shri Mangeshi Temple': { en: 'Mangeshi_Temple' },
+      'Shantadurga Temple': { en: 'Shantadurga_Temple' },
+      'Hawa Mahal & Amber Fort': { en: 'Hawa_Mahal' },
+      'City Palace & Lake Pichola': { en: 'City_Palace,_Udaipur' },
+      'Mehrangarh Fort': { en: 'Mehrangarh' },
+      'Jaisalmer Fort & Sam Sand Dunes': { en: 'Jaisalmer_Fort' },
+      'Brahma Temple Pushkar': { en: 'Brahma_Temple,_Pushkar' },
+      'Dilwara Jain Temples': { en: 'Dilwara_Temples' },
+      'Karni Mata Temple': { en: 'Karni_Mata_Temple' },
+      'Ajmer Sharif Dargah': { en: 'Ajmer_Sharif_Dargah' },
+      'Taj Mahal (UNESCO)': { en: 'Taj_Mahal', te: 'తాజ్_మహల్' },
+      'Shri Ram Janmabhoomi Temple': { en: 'Ram_Mandir', te: 'అయోధ్య_రామమందిరం' },
+      'Kashi Vishwanath Temple & Ghats': { en: 'Kashi_Vishwanath_Temple', te: 'కాశీ_విశ్వనాథ_దేవాలయం' },
+      'Fatehpur Sikri (UNESCO)': { en: 'Fatehpur_Sikri' },
+      'India Gate & Kartavya Path': { en: 'India_Gate' },
+      'Red Fort (UNESCO)': { en: 'Red_Fort' },
+      'Qutub Minar (UNESCO)': { en: 'Qutb_Minar' },
+      'Akshardham Temple': { en: 'Swaminarayan_Akshardham_(Delhi)' },
+      'Statue of Unity': { en: 'Statue_of_Unity' },
+      'Rann of Kutch': { en: 'Rann_of_Kutch' },
+      'Gir National Park': { en: 'Gir_National_Park' },
+      'Dwarka & Somnath Temples': { en: 'Somnath_temple' },
+      'Somnath Jyotirlinga Temple': { en: 'Somnath_temple' },
+      'Dwarkadhish Temple': { en: 'Dwarkadhish_Temple' },
+      'Manali & Solang Valley': { en: 'Manali,_Himachal_Pradesh' },
+      'Shimla Ridge & Mall Road': { en: 'Shimla' },
+      'Dharamshala & McLeod Ganj': { en: 'McLeod_Ganj' },
+      'Hadimba Devi Temple': { en: 'Hidimba_Devi_Temple' },
+      'Jakhu Hanuman Temple': { en: 'Jakhu_Temple' },
+      'Jwala Ji Temple': { en: 'Jwalamukhi_temple' },
+      'Kedarnath Temple': { en: 'Kedarnath_Temple', te: 'కేదార్‌నాథ్' },
+      'Badrinath Temple': { en: 'Badrinath_Temple', te: 'బద్రీనాథ్' },
+      'Rishikesh Laxman Jhula & Ganga Aarti': { en: 'Rishikesh' },
+      'Nainital Lake & Mall Road': { en: 'Nainital' },
+      'Dal Lake & Shikara Rides': { en: 'Dal_Lake' },
+      'Gulmarg Gondola': { en: 'Gulmarg' },
+      'Mata Vaishno Devi Temple': { en: 'Vaishno_Devi' },
+      'Amarnath Cave Temple': { en: 'Amarnath_Temple' },
+      'Victoria Memorial & Howrah Bridge': { en: 'Victoria_Memorial,_Kolkata' },
+      'Darjeeling Tiger Hill & Tea Estates': { en: 'Darjeeling' },
+      'Sundarbans National Park': { en: 'Sundarbans' },
+      'Kalighat Kali Temple': { en: 'Kalighat_Kali_Temple' },
+      'Dakshineswar Kali Temple': { en: 'Dakshineswar_Kali_Temple' },
+      'Belur Math': { en: 'Belur_Math' },
+      'Golden Temple (Sri Harmandir Sahib)': { en: 'Golden_Temple', te: 'స్వర్ణ_దేవాలయం' },
+      'Wagah Border Ceremony': { en: 'Attari%E2%80%93Wagah_border_ceremony' },
+      'Durgiana Temple': { en: 'Durgiana_Temple' },
+      'Jagannath Temple & Puri Beach': { en: 'Jagannath_Temple,_Puri', te: 'పూరి_జగన్నాథ_ఆలయం' },
+      'Konark Sun Temple (UNESCO)': { en: 'Konark_Sun_Temple', te: 'కోణార్క్_సూర్య_దేవాలయం' },
+      'Chilika Lake': { en: 'Chilika_Lake' },
+      'Khajuraho Group of Monuments': { en: 'Khajuraho_Group_of_Monuments' },
+      'Mahakaleshwar Temple': { en: 'Mahakaleshwar_Jyotirlinga' },
+      'Kanha & Bandhavgarh Tiger Reserves': { en: 'Bandhavgarh_National_Park' },
+      'Omkareshwar Jyotirlinga': { en: 'Omkareshwar_Temple' },
+      'Mahabodhi Temple (UNESCO)': { en: 'Mahabodhi_Temple' },
+      'Nalanda University Ruins': { en: 'Nalanda_mahavihara' },
+      'Vishnupad Temple': { en: 'Vishnupad_Temple,_Gaya' },
+      'Kaziranga National Park (UNESCO)': { en: 'Kaziranga_National_Park' },
+      'Kamakhya Temple': { en: 'Kamakhya_Temple' },
+      'Umananda Temple': { en: 'Umananda_Temple' },
+      'Tawang Monastery': { en: 'Tawang_Monastery' },
+      'Ziro Valley': { en: 'Ziro' },
+      'Parshuram Kund': { en: 'Parshuram_Kund' },
+      'Cherrapunji & Double Decker Root Bridge': { en: 'Cherrapunji' },
+      'Dawki Umngot River': { en: 'Dawki' },
+      'Nartiang Durga Temple': { en: 'Nartiang_Durga_Temple' },
+      'Mawphlang Sacred Grove & Shillong Peak': { en: 'Mawphlang' },
+      'Tsomgo Lake & Nathula Pass': { en: 'Lake_Tsomgo' },
+      'Rumtek Monastery': { en: 'Rumtek_Monastery' },
+      'Kirateshwar Mahadev Temple': { en: 'Kirateshwar_Mahadev_Temple' },
+      'Dzukou Valley & Kohima': { en: 'Dz%C3%BCko_Valley' },
+      'Kalibari Temple Dimapur': { en: 'Dimapur' },
+      'Kohima Catholic Cathedral': { en: 'Mary_Help_of_Christians_Cathedral,_Kohima' },
+      'Reiek Tlang & Aizawl': { en: 'Reiek' },
+      'Solomon\'s Temple Aizawl': { en: 'Solomon%27s_Temple,_Aizawl' },
+      'Vantawng Falls': { en: 'Vantawng_Falls' },
+      'Loktak Lake & Keibul Lamjao': { en: 'Loktak_Lake' },
+      'Shri Govindajee Temple': { en: 'Shree_Govindajee_Temple' },
+      'Kangla Fort': { en: 'Kangla_Fort' },
+      'Ujjayanta Palace & Neermahal': { en: 'Ujjayanta_Palace' },
+      'Tripura Sundari Temple': { en: 'Tripura_Sundari_Temple' },
+      'Unakoti Rock Carvings': { en: 'Unakoti' },
+      'Chitrakote Falls': { en: 'Chitrakote_Falls' },
+      'Bhoramdeo Temple': { en: 'Bhoramdeo_Temple' },
+      'Danteshwari Temple': { en: 'Danteshwari_Temple' },
+      'Hundru Falls & Baidyanath Dham': { en: 'Baidyanath_Temple' },
+      'Baidyanath Dham (Deoghar)': { en: 'Baidyanath_Temple' },
+      'Patratu Valley & Dam': { en: 'Patratu' },
+      'Kurukshetra Brahma Sarovar': { en: 'Brahma_Sarovar' },
+      'Sultanpur National Park': { en: 'Sultanpur_National_Park' },
+      'Jyotisar Bhagavad Gita Site': { en: 'Jyotisar' },
+      'Mansa Devi Temple Panchkula': { en: 'Mata_Mansa_Devi_Mandir' },
+      'Radhanagar Beach (Swaraj Dweep)': { en: 'Havelock_Island' },
+      'Cellular Jail National Memorial': { en: 'Cellular_Jail' },
+      'Ross Island & North Bay Coral Reef': { en: 'Netaji_Subhas_Chandra_Bose_Island' },
+      'Sri Vetrimalai Murugan Temple': { en: 'Port_Blair' },
+      'Promenade Beach & French Quarter': { en: 'Promenade_Beach' },
+      'Manakula Vinayagar Temple': { en: 'Manakula_Vinayagar_Temple' },
+      'Auroville Matrimandir': { en: 'Matrimandir' },
+      'Pangong Tso Lake': { en: 'Pangong_Tso' },
+      'Nubra Valley & Khardung La': { en: 'Nubra_Valley' },
+      'Hemis Monastery': { en: 'Hemis_Monastery' },
+      'Thiksey Monastery': { en: 'Thikse_Monastery' },
+      'Rock Garden & Sukhna Lake': { en: 'Rock_Garden_of_Chandigarh' },
+      'ISKCON Temple Chandigarh': { en: 'Chandigarh' },
+      'Chandi Mandir': { en: 'Chandi_Mandir' },
+      'Agatti & Bangaram Coral Islands': { en: 'Agatti_Island' },
+      'Ujra Mosque Kavaratti': { en: 'Kavaratti' },
+      'Kavaratti Marine Aquarium & Lagoon': { en: 'Kavaratti' },
+      'Diu Fort & Nagoa Beach': { en: 'Diu_Fort' },
+      'Gangeshwar Mahadev Temple': { en: 'Gangeshwar_Mahadev_Temple' },
+      'Swaminarayan Temple Silvassa': { en: 'Silvassa' },
+      'Yadadri Sri Lakshmi Narasimha Temple': { en: 'Yadadri_Bhuvanagiri_temple', te: 'యాదగిరిగుట్ట' },
+      'Thousand Pillar Temple & Warangal Fort': { en: 'Thousand_Pillar_Temple', te: 'వేయి_స్తంభాల_గుడి' },
+      'Nagarjuna Sagar Dam & Ethipothala Falls': { en: 'Nagarjuna_Sagar_Dam', te: 'నాగార్జున_సాగర్' },
+      'Kuntala Waterfall': { en: 'Kuntala_Waterfall', te: 'కుంతల_జలపాతం' },
+      'Gokarna Beaches': { en: 'Gokarna,_Karnataka' },
+      'Chikmagalur Mullayanagiri': { en: 'Mullayanagiri' },
+      'Rameswaram Ramanathaswamy Temple': { en: 'Ramanathaswamy_Temple', te: 'రామేశ్వరం' },
+      'Wayanad Hills & Edakkal Caves': { en: 'Edakkal_Caves' },
+      'Jaisalmer Golden Fort & Thar Desert': { en: 'Jaisalmer_Fort' },
+      'Triveni Sangam': { en: 'Triveni_Sangam' }
+    };
+
+    const _placeWikiCache = {};
+
+    async function fetchPlaceWikiSummary(lang, title) {
+      const key = lang + ':' + title;
+      if (_placeWikiCache[key]) return _placeWikiCache[key];
+      const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('wiki_' + res.status);
+      const data = await res.json();
+      _placeWikiCache[key] = data;
+      return data;
+    }
+
+    async function loadTouristPlaceMediaAndHistory(pl, heroWrap, galleryWrap, storyWrap) {
+      const isTe = state.lang === 'te';
+      const mapped = TOURIST_PLACE_WIKI[pl.name];
+      const enTitle = mapped ? mapped.en : pl.name.split('(')[0].split('&')[0].trim().replace(/\s+/g, '_');
+      const teTitle = mapped ? mapped.te : '';
+
+      let enData = null;
+      let teData = null;
+
+      try {
+        if (isTe && teTitle) {
+          teData = await fetchPlaceWikiSummary('te', teTitle);
+        }
+      } catch (e) {}
+
+      try {
+        enData = await fetchPlaceWikiSummary('en', enTitle);
+      } catch (e) {}
+
+      const bestHero = (enData && (enData.originalimage?.source || enData.thumbnail?.source))
+        || (teData && (teData.originalimage?.source || teData.thumbnail?.source))
+        || '';
+
+      if (heroWrap && bestHero) {
+        heroWrap.innerHTML = `<img src="${escapeHtml(bestHero)}" alt="${escapeHtml(pl.name)}" class="w-full h-52 sm:h-64 object-cover rounded-2xl shadow-md" />`;
+      } else if (heroWrap) {
+        heroWrap.classList.add('hidden');
+      }
+
+      if (storyWrap) {
+        const chosen = (isTe && teData && teData.extract && teData.extract.length > 60) ? teData : enData;
+        if (chosen && chosen.extract) {
+          const readUrl = chosen.content_urls?.desktop?.page || `https://${chosen === teData ? 'te' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(chosen === teData ? teTitle : enTitle)}`;
+          const srcLabel = chosen === teData ? 'తెలుగు వికీపీడియా' : 'Wikipedia';
+          storyWrap.innerHTML = `
+            <h4 class="text-sm font-extrabold text-indigo-950 flex items-center gap-1.5">
+              <span>📜</span><span>${isTe ? 'స్థల పురాణం & పూర్తి చరిత్ర' : 'History, Legend & Overview'}</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(chosen.extract)}</p>
+            <button type="button" data-tdm-url="${escapeHtml(readUrl)}" class="tdm-ext-btn inline-flex items-center gap-1 text-xs font-bold text-indigo-700 hover:underline pt-1">
+              <span>${isTe ? `${srcLabel}లో పూర్తి చరిత్ర చదవండి` : `Read full article on ${srcLabel}`} →</span>
+            </button>
+          `;
+          storyWrap.querySelectorAll('.tdm-ext-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const url = btn.getAttribute('data-tdm-url');
+              if (window.openExternalUrl) window.openExternalUrl(url);
+              else window.open(url, '_blank', 'noopener,noreferrer');
+            });
+          });
+        } else {
+          storyWrap.innerHTML = `
+            <h4 class="text-sm font-extrabold text-indigo-950">📜 ${isTe ? 'స్థల పురాణం & పూర్తి చరిత్ర' : 'History, Legend & Overview'}</h4>
+            <p class="text-xs text-slate-600">${isTe ? 'లైవ్ ఇంటర్నెట్ అందుబాటులో ఉన్నప్పుడు ఈ ప్రదేశం పూర్తి చరిత్ర & ఫోటోలు లోడ్ అవుతాయి.' : 'Connect to internet to load full history and photo gallery.'}</p>
+          `;
+        }
+      }
+
+      // Load multiple gallery photos from Wikipedia Media List API
+      if (galleryWrap && enTitle) {
+        try {
+          const mRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/media-list/${encodeURIComponent(enTitle)}`);
+          if (mRes.ok) {
+            const mData = await mRes.json();
+            const imgs = (mData.items || [])
+              .filter((it) => it.type === 'image' && it.srcset && it.srcset.length && !/flag|icon|logo|map|commons-logo|svg/i.test(it.title || ''))
+              .map((it) => {
+                const src = it.srcset[0].src;
+                return src.startsWith('//') ? 'https:' + src : src;
+              })
+              .filter((src) => !/\.svg($|\?)/i.test(src))
+              .slice(0, 6);
+            if (imgs.length > 0) {
+              galleryWrap.classList.remove('hidden');
+              galleryWrap.innerHTML = `
+                <h4 class="text-xs font-extrabold text-slate-700 mb-2">📸 ${isTe ? 'ఈ ప్రదేశం ఫోటోలు (Gallery)' : 'Photo Gallery'}</h4>
+                <div class="flex gap-2 overflow-x-auto pb-1">
+                  ${imgs.map((src) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(pl.name)}" loading="lazy" class="tdm-gal-img w-32 h-24 sm:w-40 sm:h-28 object-cover rounded-xl border border-slate-200 shrink-0 cursor-pointer hover:opacity-90 transition" />`).join('')}
+                </div>
+              `;
+              galleryWrap.querySelectorAll('.tdm-gal-img').forEach((imgEl) => {
+                imgEl.addEventListener('click', () => {
+                  if (heroWrap) {
+                    heroWrap.classList.remove('hidden');
+                    heroWrap.innerHTML = `<img src="${escapeHtml(imgEl.src)}" alt="${escapeHtml(pl.name)}" class="w-full h-52 sm:h-64 object-cover rounded-2xl shadow-md" />`;
+                  }
+                });
+              });
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    function getTouristGuide(pl) {
+      const isTe = state.lang === 'te';
+      const tp = (pl.type || '').toLowerCase();
+      if (tp.includes('temple') || tp.includes('shrine') || tp.includes('pilgrim')) {
+        return {
+          bestTime: isTe ? 'అక్టోబర్ – మార్చి (ఉదయం దర్శనం ప్రశాంతంగా ఉంటుంది)' : 'October – March (early morning visits are quieter)',
+          tips: isTe
+            ? ['సాంప్రదాయ వస్త్రాలు ధరించడం మంచిది; కొన్ని దేవాలయాల్లో ప్రత్యేక డ్రెస్ కోడ్ ఉంటుంది.', 'ఆలయ ప్రాంగణం దగ్గర లాకర్లు, త్రాగునీరు & మహిళల వాష్‌రూమ్‌లు అందుబాటులో ఉంటాయి.', 'దర్శనం / సేవా సమయాలు పండుగలను బట్టి మారతాయి — బయలుదేరే ముందు అధికారిక పోర్టల్ చెక్ చేయండి.']
+            : ['Traditional attire is recommended; check official rules for specific temple dress codes.', 'Use designated footwear counters, drinking water & women’s restroom blocks near the complex.', 'Darshan and seva timings vary on festivals — verify on the official portal before leaving.']
+        };
+      }
+      if (tp.includes('cave')) {
+        return {
+          bestTime: isTe ? 'అక్టోబర్ – ఫిబ్రవరి (వేడి తక్కువగా ఉంటుంది)' : 'October – February (pleasant weather)',
+          tips: isTe
+            ? ['మంచి గ్రిప్ ఉన్న షూస్ / చెప్పులు, వాటర్ బాటిల్, టార్చ్/ఫోన్ ఫ్లాష్ సిద్ధంగా ఉంచుకోండి.', 'గుహల లోపల తడి/జారే ప్రదేశాలు ఉండవచ్చు; చిన్న పిల్లలు & వృద్ధులతో జాగ్రత్తగా నడవండి.', 'లోపలికి వెళ్లే ముందే బయట ప్రవేశ ద్వారం దగ్గరి వాష్‌రూమ్‌లను ఉపయోగించుకోండి.']
+            : ['Wear good-grip footwear and carry drinking water.', 'Floors inside caves can be damp or uneven — walk carefully with children & elders.', 'Use restrooms at the main entrance complex before entering the caves.']
+        };
+      }
+      if (tp.includes('hill') || tp.includes('nature') || tp.includes('waterfall') || tp.includes('wildlife')) {
+        return {
+          bestTime: isTe ? 'సెప్టెంబర్ – మార్చి (మంచు & పచ్చదనం అందంగా ఉంటుంది)' : 'September – March (lush greenery & cool weather)',
+          tips: isTe
+            ? ['సాయంత్రం చలి ఎక్కువగా ఉంటుంది — తేలికపాటి జాకెట్/స్వెటర్ తీసుకువెళ్లండి.', 'ఘాట్ రోడ్లలో పగటిపూట ప్రయాణించడం సురక్షితం; ఇంధనం / EV ఛార్జ్ ముందే నింపుకోండి.', 'కొన్ని అటవీ ప్రాంతాల్లో మొబైల్ సిగ్నల్ తక్కువగా ఉంటుంది — Google Maps ఆఫ్‌లైన్ సేవ్ చేసుకోండి.']
+            : ['Carry a light jacket for cool morning/evening weather.', 'Prefer daytime driving on ghat roads and fuel/charge up in the nearest town.', 'Download offline maps beforehand since signal may be weak in forest stretches.']
+        };
+      }
+      if (tp.includes('beach')) {
+        return {
+          bestTime: isTe ? 'నవంబర్ – ఫిబ్రవరి (సూర్యోదయం / సూర్యాస్తమయ సమయాలు ఉత్తమం)' : 'November – February (sunrise / sunset hours are best)',
+          tips: isTe
+            ? ['సన్ స్క్రీన్, క్యాప్, అదనపు దుస్తులు మరియు వాటర్ బాటిల్ తీసుకువెళ్లండి.', 'సముద్రంలో ఎక్కువ లోతుకు వెళ్లకుండా హెచ్చరిక బోర్డులను పాటించండి.', 'బీచ్ రోడ్ ప్రముఖ పాయింట్ల వద్ద పబ్లిక్ వాష్‌రూమ్‌లు & ఛేంజింగ్ రూమ్‌ల కోసం కింద Maps బటన్ వాడండి.']
+            : ['Carry sunscreen, sunglasses, drinking water, and a spare set of clothes.', 'Follow lifeguard warning flags and avoid deep water.', 'Use the Toilets button below to locate public washrooms/changing rooms along the beach road.']
+        };
+      }
+      return {
+        bestTime: isTe ? 'అక్టోబర్ – మార్చి (సాధారణంగా ఆహ్లాదకర వాతావరణం)' : 'October – March (pleasant sightseeing season)',
+        tips: isTe
+          ? ['ఉదయం త్వరగా బయలుదేరితే రద్దీ & ఎండ తక్కువగా ఉంటాయి.', 'ప్రయాణంలో ఐడీ ప్రూఫ్ కోసం DigiLocker సిద్ధంగా ఉంచుకోండి.', 'సమీప టాయిలెట్లు, పెట్రోల్ / EV ఛార్జింగ్ & హోటళ్ల కోసం కింది క్విక్ బటన్లు వాడండి.']
+          : ['Start early to beat heat and peak crowds.', 'Keep your ID ready in DigiLocker for quick entry/hotel check-in.', 'Use the quick buttons below for nearby washrooms, fuel/EV charging & stays.']
+      };
+    }
+
+    function openTouristDetail(pl, trip, originParam) {
+      const modal = document.getElementById('tourist-detail-modal');
+      const body = document.getElementById('tourist-detail-body');
+      if (!modal || !body) return;
+      const isTe = state.lang === 'te';
+      const guide = getTouristGuide(pl);
+      const qPlace = `${pl.name}, ${pl.district}, India`;
+      const routeUrl = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${encodeURIComponent(qPlace)}`;
+      const toiletUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('public toilet women washroom near ' + qPlace)}`;
+      const fuelUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('petrol pump EV charging station near ' + qPlace)}`;
+      const stayUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('hotels lodge near ' + qPlace)}`;
+
+      const budgetBlock = trip ? `
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-emerald-950">💰 ${isTe ? `దూరం & బడ్జెట్ (${state.tripOriginName} నుండి)` : `Distance & Budget (from ${state.tripOriginName})`}</h4>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-600 text-white">~${trip.oneWayKm} km${state.tripRound ? ` (${trip.totalKm} km R/T)` : ''}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl p-2.5 bg-white border ${trip.cheapest.key === 'train' ? 'border-emerald-500 ring-1 ring-emerald-400' : 'border-slate-200'}">
+              <div class="text-xs font-bold text-slate-500">🚆 ${isTe ? 'రైలు' : 'Train'}</div>
+              <div class="text-base font-extrabold text-slate-900">~₹${trip.trainPerPerson}</div>
+              <div class="text-[10px] text-slate-500">${isTe ? 'మనిషికి (అంచనా)' : '/person (est.)'}</div>
+            </div>
+            <div class="rounded-xl p-2.5 bg-white border ${trip.cheapest.key === 'bus' ? 'border-emerald-500 ring-1 ring-emerald-400' : 'border-slate-200'}">
+              <div class="text-xs font-bold text-slate-500">🚌 ${isTe ? 'బస్సు' : 'Bus'}</div>
+              <div class="text-base font-extrabold text-slate-900">~₹${trip.busPerPerson}</div>
+              <div class="text-[10px] text-slate-500">${isTe ? 'మనిషికి (అంచనా)' : '/person (est.)'}</div>
+            </div>
+            <div class="rounded-xl p-2.5 bg-white border ${trip.cheapest.key === 'car' ? 'border-emerald-500 ring-1 ring-emerald-400' : 'border-slate-200'}">
+              <div class="text-xs font-bold text-slate-500">🚗 ${isTe ? 'కారు' : 'Car'}</div>
+              <div class="text-base font-extrabold text-slate-900">~₹${trip.carPerPerson}</div>
+              <div class="text-[10px] text-slate-500">${isTe ? `మొత్తం ₹${trip.carTotal} (${trip.people} మంది)` : `Total ₹${trip.carTotal} (${trip.people} ppl)`}</div>
+            </div>
+          </div>
+          <p class="text-xs font-bold text-teal-900">🏆 ${isTe ? `తక్కువ ఖర్చు మార్గం: ${trip.cheapest.label} (~₹${trip.cheapest.perPerson}/మనిషి)` : `Cheapest Option: ${trip.cheapest.label} (~₹${trip.cheapest.perPerson}/person)`}</p>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">📍 ${escapeHtml(pl.district)}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">${escapeHtml(pl.type)}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">${escapeHtml(pl.name)}</h3>
+          </div>
+          <button id="tdm-close-btn" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0" aria-label="Close">✕</button>
+        </div>
+
+        <div id="tdm-hero-wrap" class="w-full">
+          <div class="w-full h-44 sm:h-52 rounded-2xl bg-gradient-to-br from-emerald-100 via-teal-100 to-indigo-100 flex items-center justify-center text-teal-800 text-xs font-bold animate-pulse">
+            📸 ${isTe ? 'ప్రదేశం ఫోటో లోడ్ అవుతోంది...' : 'Loading real photo...'}
+          </div>
+        </div>
+
+        <div id="tdm-gallery-wrap" class="hidden"></div>
+
+        <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-200">${escapeHtml(pl.desc)}</p>
+
+        <div id="tdm-story-wrap" class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 space-y-2">
+          <h4 class="text-sm font-extrabold text-indigo-950">📜 ${isTe ? 'స్థల పురాణం & పూర్తి చరిత్ర' : 'History, Legend & Overview'}</h4>
+          <p class="text-xs text-indigo-900/80 animate-pulse">${isTe ? 'వికీపీడియా నుండి స్థల పురాణం & చరిత్ర లోడ్ అవుతోంది...' : 'Loading history & legend from Wikipedia...'}</p>
+        </div>
+
+        ${budgetBlock}
+
+        <div class="rounded-2xl bg-pink-50 border border-pink-200 p-4 space-y-2">
+          <h4 class="text-sm font-extrabold text-pink-900 flex items-center gap-1.5">
+            <span>🚻</span><span>${isTe ? 'మహిళల టాయిలెట్లు & ప్రయాణ భద్రత' : 'Women-Friendly Toilets & Safety'}</span>
+          </h4>
+          <p class="text-xs text-pink-950/90 leading-relaxed">${isTe ? 'ఈ ప్రదేశానికి వెళ్లేటప్పుడు లేదా అక్కడ ఉన్నప్పుడు దగ్గరలోని శుభ్రమైన పబ్లిక్ టాయిలెట్లు & మహిళల వాష్‌రూమ్‌లను Google Mapsలో ఒక్క ట్యాప్‌తో కనుగొనండి.' : 'Find nearby public toilets and women’s washrooms around this destination with one tap on Google Maps.'}</p>
+          <button type="button" data-tdm-url="${escapeHtml(toiletUrl)}" class="tdm-ext-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+            <span>🚻 ${isTe ? 'సమీప టాయిలెట్లు & వాష్‌రూమ్‌లు (Google Maps)' : 'Find Nearby Toilets & Washrooms'}</span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2">
+          <h4 class="text-sm font-extrabold text-amber-950">🗓️ ${isTe ? 'సందర్శనకు ఉత్తమ సమయం' : 'Best Time to Visit'}</h4>
+          <p class="text-xs text-amber-900 font-semibold">${escapeHtml(guide.bestTime)}</p>
+          <h4 class="text-sm font-extrabold text-amber-950 pt-1">💡 ${isTe ? 'ముఖ్యమైన చిట్కాలు' : 'Visitor Tips'}</h4>
+          <ul class="text-xs text-amber-950/90 space-y-1 list-disc pl-5">
+            ${guide.tips.map((tp) => `<li>${escapeHtml(tp)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-tdm-url="${escapeHtml(routeUrl)}" class="tdm-ext-btn px-3 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 text-white text-xs font-bold shadow-sm">🧭 ${isTe ? 'ఖచ్చితమైన రూట్' : 'Exact Route'}</button>
+          <button type="button" data-tdm-url="${escapeHtml(fuelUrl)}" class="tdm-ext-btn px-3 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold shadow-sm">⛽ ${isTe ? 'పెట్రోల్ / EV' : 'Fuel / EV'}</button>
+          <button type="button" data-tdm-url="${escapeHtml(stayUrl)}" class="tdm-ext-btn px-3 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-sm">🏨 ${isTe ? 'హోటల్ / లాడ్జ్' : 'Hotels / Lodge'}</button>
+          <button type="button" data-tdm-url="https://www.irctc.co.in/" class="tdm-ext-btn px-3 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-sm">🚆 IRCTC</button>
+        </div>
+
+        <div class="rounded-2xl bg-red-50 border border-red-200 p-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-red-900">🚨 ${isTe ? 'అత్యవసర & మహిళా భద్రత నంబర్లు:' : 'Emergency & Women Safety:'}</span>
+          <div class="flex flex-wrap gap-1.5">
+            <a href="tel:181" class="px-2.5 py-1 rounded-lg bg-pink-600 text-white text-[11px] font-bold">👩 181</a>
+            <a href="tel:112" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">🚨 112</a>
+            <a href="tel:100" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold">👮 100</a>
+            <a href="tel:108" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">🚑 108</a>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      const closeBtn = document.getElementById('tdm-close-btn');
+      if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+      modal.onclick = (e) => { if (e.target === modal) modal.classList.add('hidden'); };
+      body.querySelectorAll('.tdm-ext-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-tdm-url');
+          if (window.openExternalUrl) window.openExternalUrl(url);
+          else window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      });
+      loadTouristPlaceMediaAndHistory(
+        pl,
+        document.getElementById('tdm-hero-wrap'),
+        document.getElementById('tdm-gallery-wrap'),
+        document.getElementById('tdm-story-wrap')
+      );
+    }
+
+    const TEMPLES_I18N = {
+      te: { tab: 'దేవాలయాలు', title: 'దేవాలయాలు & పుణ్యక్షేత్రాలు', sub: 'మీరు ఎంచుకున్న రాష్ట్రంలోని ప్రముఖ దేవాలయాల స్థల పురాణం, ఫోటోలు, దూరం (KM), బడ్జెట్ & ఆ రాష్ట్ర దేవాదాయ శాఖ బుకింగ్ లింకులు.', count: 'దేవాలయాలు', ph: 'దేవాలయం లేదా జిల్లా పేరు రాయండి...', officialHdr: 'ఈ రాష్ట్ర అధికారిక దేవాదాయ శాఖ (Endowments) బుకింగ్ పోర్టళ్లు' },
+      en: { tab: 'Temples', title: 'Temples & Sacred Shrines', sub: 'State-wise temples with Sthala Puranam, real photo gallery, distance, travel budget, and official Endowments booking portals.', count: 'Temples', ph: 'Search temple or district...', officialHdr: 'Official State Endowments / Devaswom Booking Portals' },
+      hi: { tab: 'मंदिर', title: 'मंदिर और तीर्थ स्थल', sub: 'अपने राज्य के प्रमुख मंदिरों का इतिहास, फोटो, दूरी, बजट और आधिकारिक बुकिंग पोर्टल।', count: 'मंदिर', ph: 'मंदिर या जिला खोजें...', officialHdr: 'राज्य आधिकारिक देवस्थान / बंदोबस्त पोर्टल' },
+      ta: { tab: 'கோவில்கள்', title: 'கோவில்கள் & புண்ணிய தலங்கள்', sub: 'உங்கள் மாநிலத்தின் பிரபல கோவில்கள், தல வரலாறு, புகைப்படங்கள், தூரம் & முன்பதிவு தளங்கள்.', count: 'கோவில்கள்', ph: 'கோவில் அல்லது மாவட்டம் தேடு...', officialHdr: 'மாநில அதிகாரப்பூர்வ அறநிலையத்துறை தளங்கள்' },
+      kn: { tab: 'ದೇವಾಲಯಗಳು', title: 'ದೇವಾಲಯಗಳು & ಪುಣ್ಯಕ್ಷೇತ್ರಗಳು', sub: 'ನಿಮ್ಮ ರಾಜ್ಯದ ಪ್ರಮುಖ ದೇವಾಲಯಗಳ ಸ್ಥಳ ಪುರಾಣ, ಫೋಟೋಗಳು, ದೂರ & ಮುಜರಾಯಿ ಬುಕಿಂಗ್.', count: 'ದೇವಾಲಯಗಳು', ph: 'ದೇವಾಲಯ ಅಥವಾ ಜಿಲ್ಲೆ ಹುಡುಕಿ...', officialHdr: 'ರಾಜ್ಯ ಅಧಿಕೃತ ಮುಜರಾಯಿ / ದೇವಾಲಯ ಪೋರ್ಟಲ್‌ಗಳು' },
+      ml: { tab: 'ക്ഷേത്രങ്ങൾ', title: 'ക്ഷേത്രങ്ങളും തീർത്ഥാടന കേന്ദ്രങ്ങളും', sub: 'സംസ്ഥാനത്തെ പ്രധാന ക്ഷേത്രങ്ങളുടെ ചരിത്രം, ഫോട്ടോകൾ, ദൂരം & ദേവസ്വം ബുക്കിംഗ്.', count: 'ക്ഷേത്രങ്ങൾ', ph: 'ക്ഷേത്രം അല്ലെങ്കിൽ ജില്ല തിരയുക...', officialHdr: 'സംസ്ഥാന ഔദ്യോഗിക ദേവസ്വം ബോർഡ് പോർട്ടലുകൾ' },
+      mr: { tab: 'मंदिरे', title: 'मंदिरे व तीर्थक्षेत्रे', sub: 'तुमच्या राज्यातील प्रमुख मंदिरांचा इतिहास, फोटो, अंतर, बजेट व बुकिंग पोर्टल.', count: 'मंदिरे', ph: 'मंदिर किंवा जिल्हा शोधा...', officialHdr: 'राज्य अधिकृत देवस्थान पोर्टल' }
+    };
+
+    function isTemplePlace(pl) {
+      const txt = `${pl.type || ''} ${pl.name || ''}`.toLowerCase();
+      return /temple|shrine|pilgrim|math|jyotirlinga|church|mosque|dargah|gurudwara|stupa|monastery|devasthanam|tirumala|srisailam|mahanandi|ahobilam|yaganti|mantralayam|simhachalam|kanaka durga|lepakshi|arasavalli/.test(txt);
     }
 
     function renderTouristTab() {
@@ -5865,7 +6821,7 @@
       if (lSec) lSec.classList.add('hidden');
       if (busSec) busSec.classList.add('hidden');
       if (cSec) cSec.classList.add('hidden');
-      if (nbSec) nbSec.classList.add('hidden');
+      if (nbSec) nbSec.classList.add('hidden'); const _swH = document.getElementById('softwars-section'); if (_swH) _swH.classList.add('hidden'); const _hlH = document.getElementById('health-section'); if (_hlH) _hlH.classList.add('hidden');
       if (gBar) gBar.classList.add('hidden');
       if (tabsWrap && tabsWrap.parentElement) tabsWrap.parentElement.classList.add('hidden');
       tourSec.classList.remove('hidden');
@@ -5876,7 +6832,10 @@
       const q = (state.search || '').trim().toLowerCase();
       if (resetBtn) resetBtn.classList.toggle('hidden', !q);
 
-      const allPlaces = getTouristPlacesForState(selId);
+      const isTempleMode = state.mode === 'temples';
+      const tmI = TEMPLES_I18N[state.lang] || TEMPLES_I18N.en;
+      const allPlacesRaw = getTouristPlacesForState(selId);
+      const allPlaces = allPlacesRaw.filter((pl) => isTempleMode ? isTemplePlace(pl) : !isTemplePlace(pl));
       const filtered = allPlaces
         .map((pl) => ({ pl, trip: calcTripBudget(pl) }))
         .filter(({ pl }) => {
@@ -5891,7 +6850,7 @@
         return 0;
       });
 
-      document.getElementById('results-count').textContent = `${filtered.length} / ${allPlaces.length} ${tT.count} • ${isTe ? 'దూరం & బడ్జెట్' : 'From'} ${state.tripOriginName}`;
+      document.getElementById('results-count').textContent = `${filtered.length} / ${allPlaces.length} ${isTempleMode ? tmI.count : tT.count} • ${isTe ? 'దూరం & బడ్జెట్' : 'From'} ${state.tripOriginName}`;
 
       const gradients = [
         'from-emerald-500 to-teal-600',
@@ -5908,15 +6867,20 @@
       const originParam = state.tripOriginCoords ? `${state.tripOriginCoords[0].toFixed(5)},${state.tripOriginCoords[1].toFixed(5)}` : encodeURIComponent(state.tripOriginName);
 
       tourSec.innerHTML = `
-        <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#065f46] via-[#0e7490] to-[#1d4ed8] text-white shadow-xl border border-emerald-300/35 space-y-4">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold">${escapeHtml(tT.title)} — ${escapeHtml(stateTitle)}</h2>
-              <p class="text-xs sm:text-sm text-emerald-50/90 mt-1">${isTe ? 'మీ ప్రస్తుత లొకేషన్ నుండి దూరం (KM), కారు/రైలు/బస్సు ఖర్చు, ఒక్కొక్కరికి ఎంత పడుతుందో మరియు ఏది చౌకో వెంటనే చూడండి.' : 'Live distance (km), Car/Train/Bus budget per person, and cheapest travel option from your present location.'}</p>
+        <div class="rounded-3xl p-5 sm:p-6 ${isTempleMode ? 'bg-gradient-to-r from-[#9a3412] via-[#b45309] to-[#7c2d12] border-amber-300/45' : 'bg-gradient-to-r from-[#065f46] via-[#0e7490] to-[#1d4ed8] border-emerald-300/35'} text-white shadow-xl border space-y-4">
+          <div class="flex flex-col gap-3 w-full min-w-0">
+            <div class="min-w-0 flex-1">
+              <h2 class="text-xl sm:text-2xl font-extrabold">${isTempleMode ? '🛕 ' + escapeHtml(tmI.title) : '🏞️ ' + escapeHtml(tT.title)} — ${escapeHtml(stateTitle)}</h2>
+              <p class="text-xs sm:text-sm text-amber-50/95 mt-1">${isTempleMode ? escapeHtml(tmI.sub) : (isTe ? 'మీ ప్రస్తుత లొకేషన్ నుండి దూరం (KM), కారు/రైలు/బస్సు ఖర్చు, ఒక్కొక్కరికి ఎంత పడుతుందో మరియు ఏది చౌకో వెంటనే చూడండి.' : 'Live distance (km), Car/Train/Bus budget per person, and cheapest travel option from your present location.')}</p>
             </div>
-            <button id="trip-gps-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition shrink-0">
-              <span>📍 ${isTe ? 'నా ప్రస్తుత లొకేషన్ (GPS)' : 'Use Live GPS'}</span>
-            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full min-w-0" style="width:100%;max-width:100%;">
+              <button id="trip-gps-btn" type="button" style="width:100%;max-width:100%;white-space:normal;" class="flex items-center justify-center text-center gap-2 px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition leading-snug">
+                <span>📍 ${isTe ? 'నా ప్రస్తుత లొకేషన్ (GPS)' : 'Use Live GPS'}</span>
+              </button>
+              <button id="trip-toilets-gps-btn" type="button" style="width:100%;max-width:100%;white-space:normal;" class="flex items-center justify-center text-center gap-2 px-4 py-3 rounded-2xl bg-pink-600 hover:bg-pink-500 text-white font-extrabold text-xs sm:text-sm shadow-md transition leading-snug">
+                <span>🚻 ${isTe ? 'సమీప టాయిలెట్లు (మహిళలు)' : 'Nearby Toilets (Women)'}</span>
+              </button>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
@@ -5951,6 +6915,25 @@
           </p>
         </div>
 
+        ${isTempleMode ? (() => {
+          const endPortals = selId === 'AP'
+            ? DEFAULT_PORTALS.filter((p) => p.cat === 'temples' && p.stateCode === 'AP')
+            : (STATE_ENDOWMENT_PORTALS[selId] || []);
+          if (!endPortals.length) return '';
+          return `
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2.5">
+              <h3 class="text-sm font-extrabold text-amber-950 flex items-center gap-1.5"><span>🙏</span><span>${escapeHtml(tmI.officialHdr)}</span></h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                ${endPortals.map((ep) => `
+                  <button type="button" data-route-url="${escapeHtml(ep.url)}" class="tour-route-btn text-left bg-white hover:bg-amber-100/60 border border-amber-200 rounded-xl p-3 transition shadow-sm">
+                    <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(isTe ? ep.te : ep.en)}</div>
+                    <div class="text-[10px] font-semibold text-amber-800 mt-1">🔗 ${isTe ? 'అధికారిక పోర్టల్ ఓపెన్' : 'Open Official Portal'} →</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        })() : ''}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           ${filtered.map(({ pl, trip }, idx) => {
             const grad = gradients[idx % gradients.length];
@@ -5993,6 +6976,16 @@
               <article class="card-hover bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between">
                 <div>
                   <div class="h-1.5 bg-gradient-to-r ${grad}"></div>
+                  <div class="relative w-full h-36 bg-gradient-to-br ${grad} overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center text-white/85 font-bold text-xs px-3 text-center">
+                      <span>${escapeHtml(pl.type)} • ${escapeHtml(pl.district)}</span>
+                    </div>
+                    ${(() => {
+                      const m = TOURIST_PLACE_WIKI[pl.name];
+                      const wSlug = m ? m.en : pl.name.split('(')[0].split('&')[0].trim().replace(/\s+/g, '_');
+                      return `<img data-wiki="${escapeHtml(wSlug)}" alt="${escapeHtml(pl.name)}" loading="lazy" class="opacity-0 absolute inset-0 w-full h-full object-cover transition-opacity duration-300" />`;
+                    })()}
+                  </div>
                   <div class="p-4">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                       <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">📍 ${escapeHtml(pl.district)}</span>
@@ -6003,14 +6996,21 @@
                     ${budgetHtml}
                   </div>
                 </div>
-                <div class="px-4 pb-4 flex items-center gap-2">
-                  <button type="button" data-route-url="${escapeHtml(routeUrl)}" class="tour-route-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white text-xs font-bold transition shadow-sm">
-                    <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-                    <span>${isTe ? 'ఖచ్చితమైన రూట్' : 'Exact Route'}</span>
+                <div class="px-4 pb-4 space-y-2">
+                  <button type="button" data-place-idx="${idx}" class="tour-detail-btn w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold transition shadow-sm">
+                    <span>📖 ${isTe ? 'స్థల పురాణం, ఫోటోలు & పూర్తి వివరాలు' : 'History, Photos & Full Guide'}</span>
                   </button>
-                  <button type="button" data-route-url="https://www.irctc.co.in/" class="tour-route-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-bold transition">
-                    🚆 IRCTC
-                  </button>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-route-url="${escapeHtml(routeUrl)}" class="tour-route-btn flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white text-[11px] font-bold transition shadow-sm">
+                      <span>🧭 ${isTe ? 'రూట్' : 'Route'}</span>
+                    </button>
+                    <button type="button" data-route-url="${escapeHtml('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('public toilet women washroom near ' + pl.name + ', ' + pl.district))}" class="tour-route-btn flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-[11px] font-bold transition shadow-sm">
+                      <span>🚻 ${isTe ? 'టాయిలెట్లు' : 'Toilets'}</span>
+                    </button>
+                    <button type="button" data-route-url="https://www.irctc.co.in/" class="tour-route-btn px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-[11px] font-bold transition">
+                      🚆
+                    </button>
+                  </div>
                 </div>
               </article>
             `;
@@ -6065,6 +7065,43 @@
       const rndBtn = document.getElementById('trip-round-btn');
       if (rndBtn) rndBtn.addEventListener('click', () => { state.tripRound = !state.tripRound; renderTouristTab(); if (window.lucide) lucide.createIcons(); });
 
+      const toiletsGpsBtn = document.getElementById('trip-toilets-gps-btn');
+      if (toiletsGpsBtn) {
+        toiletsGpsBtn.addEventListener('click', () => {
+          const fallbackUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('public toilet women washroom in ' + state.tripOriginName);
+          if (!navigator.geolocation) {
+            if (window.openExternalUrl) window.openExternalUrl(fallbackUrl);
+            else window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          toiletsGpsBtn.disabled = true;
+          showToast(isTe ? 'సమీప టాయిలెట్లు వెతుకుతోంది...' : 'Finding nearby toilets...');
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              toiletsGpsBtn.disabled = false;
+              const lat = pos.coords.latitude.toFixed(5);
+              const lng = pos.coords.longitude.toFixed(5);
+              const url = `https://www.google.com/maps/search/${encodeURIComponent('public toilet women washroom')}/@${lat},${lng},15z`;
+              if (window.openExternalUrl) window.openExternalUrl(url);
+              else window.open(url, '_blank', 'noopener,noreferrer');
+            },
+            () => {
+              toiletsGpsBtn.disabled = false;
+              if (window.openExternalUrl) window.openExternalUrl(fallbackUrl);
+              else window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+            },
+            { timeout: 8000, enableHighAccuracy: true }
+          );
+        });
+      }
+
+      tourSec.querySelectorAll('.tour-detail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = filtered[Number(btn.getAttribute('data-place-idx'))];
+          if (item) openTouristDetail(item.pl, item.trip, originParam);
+        });
+      });
+
       tourSec.querySelectorAll('.tour-route-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const url = btn.getAttribute('data-route-url');
@@ -6072,6 +7109,7 @@
           else window.open(url, '_blank', 'noopener,noreferrer');
         });
       });
+      loadWikiPortraits(tourSec);
     }
 
         // Mobile Number OTP Login (Demo Mode + ready hook for Firebase Phone Auth)
@@ -6156,7 +7194,7 @@
       startOtpTimer();
     }
 
-    function openAuthModal() {
+    function openAuthModal() { return; /* OTP removed */
       const hdrLogo = document.querySelector('header img.logo-3d');
       const aLogo = document.getElementById('auth-logo-img');
       if (hdrLogo && aLogo && !aLogo.src) aLogo.src = hdrLogo.src;
@@ -6181,7 +7219,7 @@
       document.getElementById('auth-modal').classList.add('hidden');
     }
 
-    document.getElementById('app-auth-btn').addEventListener('click', openAuthModal);
+    document.getElementById('app-auth-btn')?.addEventListener('click', openAuthModal);
     document.getElementById('auth-close-btn').addEventListener('click', closeAuthModal);
     document.getElementById('auth-skip-btn').addEventListener('click', closeAuthModal);
     document.getElementById('auth-modal').addEventListener('click', (e) => {
@@ -6245,6 +7283,11 @@
         // Unified Back Navigation Handler (used by Android Back button & Escape key)
     window.handleAppBack = function () {
       try {
+        const tdm = document.getElementById('tourist-detail-modal');
+        if (tdm && !tdm.classList.contains('hidden')) {
+          tdm.classList.add('hidden');
+          return true;
+        }
         const aum = document.getElementById('auth-modal');
         if (aum && !aum.classList.contains('hidden')) {
           closeAuthModal();
@@ -6265,11 +7308,7 @@
           closeAddModal();
           return true;
         }
-        const aom = document.getElementById('add-officer-modal');
-        if (aom && !aom.classList.contains('hidden')) {
-          closeAddOfficerModal();
-          return true;
-        }
+
         const iv = document.getElementById('inapp-viewer');
         if (iv && !iv.classList.contains('hidden')) {
           closeInAppViewer();
@@ -6324,6 +7363,1093 @@
     })();
   </script>
 
+  <script>
+    (function () {
+      // Enable smooth mouse-wheel horizontal scrolling & click-drag scrolling on all tab/chip bars
+      function bindHorizontalScroll(el) {
+        if (!el || el.dataset.hscrollBound) return;
+        el.dataset.hscrollBound = '1';
+        el.addEventListener('wheel', function (e) {
+          if (el.scrollWidth <= el.clientWidth) return;
+          if (Math.abs(e.deltaX) > 0) { return; }
+          if (el.matches('#category-tabs, #gov-scope-bar') && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            el.scrollLeft += e.deltaY * 0.9;
+          }
+        }, { passive: false });
 
+        let isDown = false, startX = 0, scrollStart = 0;
+        el.addEventListener('mousedown', function (e) {
+          if (e.target.closest('button, a, select, input')) return;
+          isDown = true;
+          startX = e.pageX - el.offsetLeft;
+          scrollStart = el.scrollLeft;
+        });
+        window.addEventListener('mouseup', function () { isDown = false; });
+        el.addEventListener('mousemove', function (e) {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - el.offsetLeft;
+          el.scrollLeft = scrollStart - (x - startX) * 1.2;
+        });
+      }
+
+      function scanBars() {
+        document.querySelectorAll('.no-scrollbar, #category-tabs, #gov-scope-bar').forEach(bindHorizontalScroll);
+      }
+      window.addEventListener('DOMContentLoaded', scanBars);
+      document.addEventListener('click', () => setTimeout(scanBars, 80), true);
+      setTimeout(scanBars, 120);
+    })();
+  </script>
+
+  <script>
+    const SOFTWARS_I18N = {
+      te: {
+        tab: 'Softwars',
+        title: 'అధికారిక ప్రభుత్వ యాప్‌లు (Official Govt Apps)',
+        sub: 'కేంద్ర మరియు రాష్ట్ర ప్రభుత్వాల అధికారిక Android యాప్‌లను సురక్షితంగా డౌన్‌లోడ్ చేసుకోండి. ప్రతి రాష్ట్ర యాప్‌లు ఆ రాష్ట్రంలోనే మరియు కేంద్ర ప్రభుత్వ యాప్‌లు వేరుగా ఉంటాయి.',
+        all: 'అన్నీ (All)',
+        stateOnly: '🏛️ రాష్ట్ర ప్రభుత్వ యాప్‌లు',
+        centralOnly: '🇮🇳 కేంద్ర ప్రభుత్వ యాప్‌లు',
+        download: 'డౌన్‌లోడ్ (Play Store)',
+        openPortal: 'అధికారిక పోర్టల్',
+        verifyNote: 'గమనిక: నకిలీ యాప్‌ల బారిన పడకుండా ఎల్లప్పుడూ Google Play Store లేదా apps.gov.in అధికారిక లింకుల నుంచే డౌన్‌లోడ్ చేసుకోండి.',
+        centralHeading: '🇮🇳 భారత కేంద్ర ప్రభుత్వ అధికారిక యాప్‌లు',
+        stateHeading: 'రాష్ట్ర ప్రభుత్వ అధికారిక యాప్‌లు & డైరెక్టరీ',
+        allStatesBadge: 'భారతదేశం మొత్తం',
+        playBadge: 'Google Play',
+        officialBadge: 'Official Gov'
+      },
+      en: {
+        tab: 'Softwars',
+        title: 'Official Government Apps (Softwars)',
+        sub: 'Download verified Central and State Government Android apps safely. State apps are strictly separated by selected state and Central apps are listed separately.',
+        all: 'All',
+        stateOnly: '🏛️ State Govt Apps',
+        centralOnly: '🇮🇳 Central Govt Apps',
+        download: 'Download (Play Store)',
+        openPortal: 'Official Portal',
+        verifyNote: 'Note: Always install official apps from verified Google Play Store links or apps.gov.in to avoid impostor apps.',
+        centralHeading: '🇮🇳 Central Government Official Apps',
+        stateHeading: 'State Government Official Apps & Directory',
+        allStatesBadge: 'All India',
+        playBadge: 'Google Play',
+        officialBadge: 'Official Gov'
+      },
+      hi: {
+        tab: 'Softwars',
+        title: 'आधिकारिक सरकारी ऐप्स (Official Govt Apps)',
+        sub: 'केंद्र और राज्य सरकार के सत्यापित Android ऐप्स सुरक्षित रूप से डाउनलोड करें। राज्य और केंद्र के ऐप्स अलग-अलग दिखाए गए हैं।',
+        all: 'सभी (All)',
+        stateOnly: '🏛️ राज्य सरकार ऐप्स',
+        centralOnly: '🇮🇳 केंद्र सरकार ऐप्स',
+        download: 'डाउनलोड (Play Store)',
+        openPortal: 'आधिकारिक पोर्टल',
+        verifyNote: 'नोट: हमेशा Google Play Store या apps.gov.in के आधिकारिक लिंक से ही ऐप डाउनलोड करें।',
+        centralHeading: '🇮🇳 भारत केंद्र सरकार के आधिकारिक ऐप्स',
+        stateHeading: 'राज्य सरकार के आधिकारिक ऐप्स',
+        allStatesBadge: 'अखिल भारत',
+        playBadge: 'Google Play',
+        officialBadge: 'Official Gov'
+      },
+      ta: {
+        tab: 'Softwars',
+        title: 'அதிகாரப்பூர்வ அரசு செயலிகள் (Softwars)',
+        sub: 'மத்திய மற்றும் மாநில அரசு Android செயலிகளை பாதுகாப்பாக பதிவிறக்கம் செய்யுங்கள்.',
+        all: 'அனைத்தும்',
+        stateOnly: '🏛️ மாநில அரசு செயலிகள்',
+        centralOnly: '🇮🇳 மத்திய அரசு செயலிகள்',
+        download: 'பதிவிறக்கம்',
+        openPortal: 'அதிகாரப்பூர்வ தளம்',
+        verifyNote: 'குறிப்பு: எப்போதும் Google Play Store அல்லது apps.gov.in வழியாக மட்டுமே பதிவிறக்கவும்.',
+        centralHeading: '🇮🇳 மத்திய அரசு அதிகாரப்பூர்வ செயலிகள்',
+        stateHeading: 'மாநில அரசு அதிகாரப்பூர்வ செயலிகள்',
+        allStatesBadge: 'அனைத்து இந்தியா',
+        playBadge: 'Google Play',
+        officialBadge: 'Official Gov'
+      },
+      kn: {
+        tab: 'Softwars',
+        title: 'ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಆ್ಯಪ್‌ಗಳು (Softwars)',
+        sub: 'ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸರ್ಕಾರದ ಅಧಿಕೃತ Android ಆ್ಯಪ್‌ಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.',
+        all: 'ಎಲ್ಲಾ',
+        stateOnly: '🏛️ ರಾಜ್ಯ ಸರ್ಕಾರದ ಆ್ಯಪ್‌ಗಳು',
+        centralOnly: '🇮🇳 ಕೇಂದ್ರ ಸರ್ಕಾರದ ಆ್ಯಪ್‌ಗಳು',
+        download: 'ಡೌನ್‌ಲೋಡ್',
+        openPortal: 'ಅಧಿಕೃತ ಪೋರ್ಟಲ್',
+        verifyNote: 'ಗಮನಿಸಿ: ಯಾವಾಗಲೂ Google Play Store ಅಥವಾ apps.gov.in ಮೂಲಕವೇ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.',
+        centralHeading: '🇮🇳 ಕೇಂದ್ರ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಆ್ಯಪ್‌ಗಳು',
+        stateHeading: 'ರಾಜ್ಯ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಆ್ಯಪ್‌ಗಳು',
+        allStatesBadge: 'ಅಖಿಲ ಭಾರತ',
+        playBadge: 'Google Play',
+        officialBadge: 'Official Gov'
+      },
+      ml: {
+        tab: 'Softwars',
+        title: 'ഔദ്യോഗിക സർക്കാർ ആപ്പുകൾ (Softwars)',
+        sub: 'കേന്ദ്ര, സംസ്ഥാന സർക്കാരുകളുടെ ഔദ്യോഗിക Android ആപ്പുകൾ സുരക്ഷിതമായി ഡൗൺലോഡ് ചെയ്യുക.',
+        all: 'എല്ലാം',
+        stateOnly: '🏛️ സംസ്ഥാന സർക്കാർ ആപ്പുകൾ',
+        centralOnly: '🇮🇳 കേന്ദ്ര സർക്കാർ ആപ്പുകൾ',
+        download: 'ഡൗൺലോഡ്',
+        openPortal: 'ഔദ്യോഗിക പോർട്ടൽ',
+        verifyNote: 'കുറിപ്പ്: എപ്പോഴും Google Play Store അല്ലെങ്കിൽ apps.gov.in വഴി മാത്രം ഡൗൺലോഡ് ചെയ്യുക.',
+        centralHeading: '🇮🇳 കേന്ദ്ര സർക്കാർ ഔദ്യോഗിക ആപ്പുകൾ',
+        stateHeading: 'സംസ്ഥാന സർക്കാർ ഔദ്യോഗിക ആപ്പുകൾ',
+        allStatesBadge: 'അഖിലേന്ത്യ',
+        playBadge: 'Google Play',
+        officialBadge: 'Official Gov'
+      },
+      mr: {
+        tab: 'Softwars',
+        title: 'अधिकृत सरकारी अ‍ॅप्स (Softwars)',
+        sub: 'केंद्र आणि राज्य सरकारची अधिकृत Android अ‍ॅप्स सुरक्षितपणे डाउनलोड करा.',
+        all: 'सर्व',
+        stateOnly: '🏛️ राज्य सरकार अ‍ॅप्स',
+        centralOnly: '🇮🇳 केंद्र सरकार अ‍ॅप्स',
+        download: 'डाउनलोड',
+        openPortal: 'अधिकृत पोर्टल',
+        verifyNote: 'टीप: नेहमी Google Play Store किंवा apps.gov.in वरूनच अ‍ॅप डाउनलोड करा.',
+        centralHeading: '🇮🇳 भारत केंद्र सरकारची अधिकृत अ‍ॅप्स',
+        stateHeading: 'राज्य सरकारची अधिकृत अ‍ॅप्स',
+        allStatesBadge: 'संपूर्ण भारत',
+        playBadge: 'Google Play',
+        officialBadge: 'Official Gov'
+      }
+    };
+
+    // Verified Central Govt Official Apps (Google Play Store / Official Gov.in AppStore)
+    const CENTRAL_GOVT_APPS = [
+      {
+        name: 'DigiLocker',
+        dept: 'NeGD, MeitY — Govt of India',
+        cat: 'Documents',
+        icon: '📁',
+        isPlay: true,
+        url: 'https://play.google.com/store/apps/details?id=com.digilocker.android',
+        descTe: 'ఆధార్, డ్రైవింగ్ లైసెన్స్, RC, మార్క్స్ మెమోలు & ప్రభుత్వ సర్టిఫికెట్ల అధికారిక డిజిటల్ వాలెట్.',
+        descEn: 'Official digital wallet for Aadhaar, Driving Licence, RC, marks memos & issued certificates.'
+      },
+      {
+        name: 'UMANG',
+        dept: 'MeitY — Govt of India',
+        cat: 'All Services',
+        icon: '🇮🇳',
+        isPlay: true,
+        url: 'https://play.google.com/store/apps/details?id=in.gov.umang.negd.g2c',
+        descTe: 'కేంద్ర & రాష్ట్ర ప్రభుత్వాల EPFO, పెన్షన్, పాస్‌పోర్ట్, ఆరోగ్యం, వ్యవసాయ సేవలన్నీ ఒకే యాప్‌లో.',
+        descEn: 'Unified mobile app for Central & State services: EPFO, pension, healthcare, agriculture & utilities.'
+      },
+      {
+        name: 'NextGen mParivahan',
+        dept: 'NIC — Ministry of Road Transport',
+        cat: 'Transport',
+        icon: '🚗',
+        isPlay: true,
+        url: 'https://play.google.com/store/apps/details?id=com.nic.mparivahan',
+        descTe: 'వర్చువల్ RC, డ్రైవింగ్ లైసెన్స్, వాహన వివరాలు, ఇన్సూరెన్స్/ఫిట్‌నెస్ చెక్ & చలాన్ సేవలు.',
+        descEn: 'Virtual RC & Driving Licence, vehicle owner search, insurance/fitness validity & RTO services.'
+      },
+      {
+        name: 'RailOne (Indian Railways)',
+        dept: 'CRIS — Indian Railways',
+        cat: 'Railways',
+        icon: '🚆',
+        isPlay: true,
+        url: 'https://play.google.com/store/apps/details?id=org.cris.aikyam',
+        descTe: 'రైల్వే రిజర్వుడ్/అన్‌రిజర్వుడ్ టికెట్లు, PNR, లైవ్ ట్రైన్ ట్రాకింగ్, కోచ్ పొజిషన్ & Rail Madad అన్నీ ఒకే యాప్‌లో.',
+        descEn: 'All-in-one Indian Railways app: UTS/reserved tickets, live train tracking, PNR, coach position & Rail Madad.'
+      },
+      {
+        name: 'myScheme',
+        dept: 'NeGD — Govt of India',
+        cat: 'Welfare',
+        icon: '🎯',
+        isPlay: true,
+        url: 'https://play.google.com/store/apps/details?id=in.gov.negd.myscheme',
+        descTe: 'మీ వయస్సు, వృత్తి, ఆదాయానికి అర్హత ఉన్న కేంద్ర & రాష్ట్ర ప్రభుత్వ సంక్షేమ పథకాల జాబితా.',
+        descEn: 'Discover Central & State government welfare schemes matched to your eligibility.'
+      },
+      {
+        name: 'Voter Helpline App',
+        dept: 'Election Commission of India (ECI)',
+        cat: 'Elections',
+        icon: '🗳️',
+        isPlay: true,
+        url: 'https://play.google.com/store/apps/details?id=com.eci.citizen',
+        descTe: 'కొత్త ఓటర్ రిజిస్ట్రేషన్, ఓటర్ లిస్ట్‌లో పేరు వెతుకుట, e-EPIC & పోలింగ్ బూత్ వివరాలు.',
+        descEn: 'Voter registration (Form 6/8), electoral roll search, e-EPIC, polling booth & election results.'
+      },
+      {
+        name: 'Know Your Candidate (KYC)',
+        dept: 'Election Commission of India (ECI)',
+        cat: 'Elections',
+        icon: '🔍',
+        isPlay: true,
+        url: 'https://play.google.com/store/apps/details?id=com.eci.ksa',
+        descTe: 'ఎన్నికల్లో పోటీ చేసే అభ్యర్థుల అఫిడవిట్లు మరియు నేర చరిత్ర వివరాలు తెలుసుకోవడానికి అధికారిక యాప్.',
+        descEn: 'Official ECI app to view candidate affidavits and background details before voting.'
+      },
+      {
+        name: 'Voter Turnout App',
+        dept: 'Election Commission of India (ECI)',
+        cat: 'Elections',
+        icon: '📊',
+        isPlay: true,
+        url: 'https://play.google.com/store/apps/details?id=in.gov.eci.pollturnout',
+        descTe: 'ఎన్నికల రోజు రాష్ట్రాల వారీగా & నియోజకవర్గాల వారీగా లైవ్ పోలింగ్ శాతం వివరాలు.',
+        descEn: 'Official live voter turnout percentage updates by state and constituency.'
+      },
+      {
+        name: 'Gov.in AppStore (All Official Apps)',
+        dept: 'NeGD, MeitY — Govt of India',
+        cat: 'Directory',
+        icon: '🏛️',
+        isPlay: false,
+        url: 'https://apps.gov.in/apps',
+        descTe: 'భారత ప్రభుత్వ అధికారిక యాప్ స్టోర్ — రాష్ట్రం & శాఖల వారీగా వందలాది వెరిఫైడ్ ప్రభుత్వ యాప్‌లను డౌన్‌లోడ్ చేయండి.',
+        descEn: 'Official Government of India AppStore to browse and download verified Central & State govt apps.'
+      }
+    ];
+
+    // State-wise Official Apps & Portals (strictly isolated by state code!)
+    const STATE_GOVT_APPS = {
+      AP: [
+        {
+          name: 'APSRTC Official App',
+          dept: 'APSRTC — Govt of Andhra Pradesh',
+          cat: 'Transport',
+          icon: '🚌',
+          isPlay: true,
+          url: 'https://play.google.com/store/apps/details?id=com.apsrtc.online',
+          descTe: 'APSRTC ఆన్‌లైన్ టికెట్ బుకింగ్, రద్దు, మరియు సిటీ/లాంగ్ జర్నీ బస్సుల లైవ్ ట్రాకింగ్.',
+          descEn: 'Official APSRTC ticket booking, cancellation, and live tracking for city & long-journey buses.'
+        },
+        {
+          name: 'APSRTC Live Track & QR Portal',
+          dept: 'APSRTC — Govt of Andhra Pradesh',
+          cat: 'Transport',
+          icon: '📍',
+          isPlay: false,
+          url: 'https://apsrtc.ap.gov.in/',
+          descTe: 'అధికారిక APSRTC పోర్టల్ నుండి లైవ్ ట్రాకింగ్ & పాసింజర్ యాప్ QR డౌన్‌లోడ్ లింకులు.',
+          descEn: 'Official APSRTC portal with verified live-tracking and passenger app QR links.'
+        },
+        {
+          name: 'GSWS / Grama Ward Sachivalayam',
+          dept: 'Govt of Andhra Pradesh',
+          cat: 'Citizen Services',
+          icon: '🏢',
+          isPlay: false,
+          url: 'https://gramawardsachivalayam.ap.gov.in/',
+          descTe: 'గ్రామ/వార్డు సచివాలయ సేవలు, అప్లికేషన్ స్టేటస్ & ప్రభుత్వ పథకాల అధికారిక పోర్టల్.',
+          descEn: 'Official portal for Grama/Ward Sachivalayam services, forms, and application status.'
+        },
+        {
+          name: 'MeeBhoomi AP Land Records',
+          dept: 'Revenue Dept — Govt of AP',
+          cat: 'Land Records',
+          icon: '🌾',
+          isPlay: false,
+          url: 'https://meebhoomi.ap.gov.in/',
+          descTe: 'మీభూమి 1B, అడంగల్, ఎఫ్‌ఎంబి, పాస్‌బుక్ & భూమి రికార్డుల అధికారిక పోర్టల్.',
+          descEn: 'Official AP land records portal for Adangal, 1B, FMB, and e-passbook verification.'
+        },
+        {
+          name: 'APSPDCL (Southern Power)',
+          dept: 'APSPDCL — Govt of AP',
+          cat: 'Electricity',
+          icon: '⚡',
+          isPlay: false,
+          url: 'https://apspdcl.in/',
+          descTe: 'దక్షిణ ఆంధ్రప్రదేశ్ విద్యుత్ బిల్లు చెల్లింపు, కొత్త కనెక్షన్ & ఫిర్యాదుల పోర్టల్.',
+          descEn: 'Official electricity billing, complaints, and services portal for Southern AP.'
+        },
+        {
+          name: 'APEPDCL (Eastern Power)',
+          dept: 'APEPDCL — Govt of AP',
+          cat: 'Electricity',
+          icon: '⚡',
+          isPlay: false,
+          url: 'https://www.apeasternpower.com/',
+          descTe: 'తూర్పు ఆంధ్రప్రదేశ్ విద్యుత్ బిల్లు చెల్లింపు & సేవల అధికారిక పోర్టల్.',
+          descEn: 'Official electricity billing and consumer services portal for Eastern AP.'
+        },
+        {
+          name: 'APCPDCL (Central Power)',
+          dept: 'APCPDCL — Govt of AP',
+          cat: 'Electricity',
+          icon: '⚡',
+          isPlay: false,
+          url: 'https://apcpdcl.in/',
+          descTe: 'మధ్య ఆంధ్రప్రదేశ్ విద్యుత్ బిల్లు చెల్లింపు & సేవల అధికారిక పోర్టల్.',
+          descEn: 'Official electricity billing and consumer services portal for Central AP.'
+        },
+        {
+          name: 'AP Official Apps on Gov.in AppStore',
+          dept: 'MeitY / Govt of AP',
+          cat: 'Directory',
+          icon: '📱',
+          isPlay: false,
+          url: 'https://apps.gov.in/apps',
+          descTe: 'ఆంధ్రప్రదేశ్ ప్రభుత్వ అన్ని వెరిఫైడ్ మొబైల్ యాప్‌లను apps.gov.in ద్వారా కనుగొనండి.',
+          descEn: 'Browse all verified Andhra Pradesh government mobile apps on Gov.in AppStore.'
+        }
+      ],
+      TS: [
+        {
+          name: 'MeeSeva / T App Folio',
+          dept: 'ITE&C Dept — Govt of Telangana',
+          cat: 'Citizen Services',
+          icon: '🏛️',
+          isPlay: true,
+          url: 'https://play.google.com/store/apps/details/T_App_Folio?id=com.tfolio.telangana.gov',
+          descTe: '270+ తెలంగాణ ప్రభుత్వ సేవలు: ఆదాయం/కులం/నివాస సర్టిఫికెట్లు, బిల్లు చెల్లింపులు & అప్లికేషన్ స్టేటస్.',
+          descEn: '270+ official Telangana citizen services, certificates, utility bills & status tracking.'
+        },
+        {
+          name: 'Govt of Telangana Official Play Store',
+          dept: 'Official Mobile Apps — Govt of TS',
+          cat: 'Directory',
+          icon: '📲',
+          isPlay: true,
+          url: 'https://play.google.com/store/apps/dev?id=5663518248278213907',
+          descTe: 'తెలంగాణ ప్రభుత్వ అధికారిక డెవలపర్ పేజీ — రాష్ట్ర ప్రభుత్వ అన్ని Play Store యాప్‌లు ఒకే చోట.',
+          descEn: 'Official Google Play developer page listing Government of Telangana mobile apps.'
+        }
+      ]
+    };
+
+    let softwarsFilter = 'all';
+
+    function renderSoftwarsTab() {
+      const sec = document.getElementById('softwars-section');
+      if (!sec) return;
+      const t = SOFTWARS_I18N[state.lang] || SOFTWARS_I18N.en;
+      const isTe = state.lang === 'te';
+      const stCode = state.selectedState || 'AP';
+      const stObj = (typeof INDIA_STATES !== 'undefined' ? INDIA_STATES.find(x => x.code === stCode) : null);
+      const stLabel = stCode === 'IN-ALL' ? t.allStatesBadge : (stObj ? (isTe && stObj.te ? stObj.te : stObj.en) : stCode);
+
+      // Build state apps strictly for selected state
+      let stateApps = [];
+      if (stCode === 'IN-ALL') {
+        Object.entries(STATE_GOVT_APPS).forEach(([code, arr]) => {
+          arr.forEach(a => stateApps.push({ ...a, stateTag: code }));
+        });
+      } else if (STATE_GOVT_APPS[stCode]) {
+        stateApps = STATE_GOVT_APPS[stCode].map(a => ({ ...a, stateTag: stCode }));
+      } else {
+        // Guaranteed official directory entry for every other Indian State/UT
+        stateApps = [
+          {
+            name: `${stLabel} — Official Apps Directory`,
+            dept: `Govt of ${stLabel} / NeGD MeitY`,
+            cat: 'Directory',
+            icon: '📱',
+            isPlay: false,
+            url: 'https://apps.gov.in/apps',
+            descTe: `${stLabel} రాష్ట్రానికి సంబంధించిన అధికారిక ప్రభుత్వ యాప్‌లను apps.gov.in స్టోర్‌లో State & UT ఫిల్టర్ ద్వారా డౌన్‌లోడ్ చేసుకోండి.`,
+            descEn: `Find and install verified official mobile apps for ${stLabel} via the Gov.in AppStore State & UT filter.`,
+            stateTag: stCode
+          }
+        ];
+      }
+
+      const renderAppCard = (app, isCentral) => {
+        const badgeCls = isCentral
+          ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+          : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        const btnCls = app.isPlay
+          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+          : 'bg-sky-600 hover:bg-sky-700 text-white';
+        const badgeTxt = isCentral ? '🇮🇳 Central' : `🏛️ ${escapeHtml(app.stateTag || stCode)}`;
+        const desc = isTe ? (app.descTe || app.descEn) : (app.descEn || app.descTe);
+        return `
+          <article class="card-hover rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-11 h-11 rounded-2xl bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-2xl shrink-0">${app.icon || '📱'}</div>
+                  <div class="min-w-0">
+                    <h4 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${escapeHtml(app.name)}</h4>
+                    <p class="text-[11px] font-semibold text-slate-500 leading-tight mt-0.5">${escapeHtml(app.dept)}</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border shrink-0 ${badgeCls}">${badgeTxt}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(desc)}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600">${app.isPlay ? t.playBadge : t.officialBadge} • ${escapeHtml(app.cat)}</span>
+              <a href="${app.url}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition ${btnCls}">
+                <i data-lucide="${app.isPlay ? 'download' : 'external-link'}" class="w-3.5 h-3.5"></i>
+                <span>${app.isPlay ? t.download : t.openPortal}</span>
+              </a>
+            </div>
+          </article>
+        `;
+      };
+
+      const pillCls = (active) => active
+        ? 'bg-white text-slate-900 shadow-md border-white font-extrabold'
+        : 'bg-white/15 text-white hover:bg-white/25 border-white/25 font-bold';
+
+      sec.innerHTML = `
+        <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-indigo-900 via-sky-800 to-emerald-800 text-white shadow-xl border border-sky-300/30 space-y-4">
+          <div class="space-y-1.5">
+            <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">📲 ${escapeHtml(t.title)}</h2>
+            <p class="text-xs sm:text-sm text-sky-100/95 leading-relaxed">${escapeHtml(t.sub)}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sw-filter="all" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm border transition ${pillCls(softwarsFilter === 'all')}">${escapeHtml(t.all)} (${stateApps.length + CENTRAL_GOVT_APPS.length})</button>
+            <button type="button" data-sw-filter="state" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm border transition ${pillCls(softwarsFilter === 'state')}">${escapeHtml(t.stateOnly)} (${stateApps.length})</button>
+            <button type="button" data-sw-filter="central" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm border transition ${pillCls(softwarsFilter === 'central')}">${escapeHtml(t.centralOnly)} (${CENTRAL_GOVT_APPS.length})</button>
+          </div>
+          <p class="text-[11px] bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-amber-100 leading-relaxed">🛡️ ${escapeHtml(t.verifyNote)}</p>
+        </div>
+
+        ${(softwarsFilter === 'all' || softwarsFilter === 'state') ? `
+          <div class="space-y-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">🏛️ ${escapeHtml(stLabel)} — ${escapeHtml(t.stateHeading)}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${stateApps.map(a => renderAppCard(a, false)).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${(softwarsFilter === 'all' || softwarsFilter === 'central') ? `
+          <div class="space-y-3 pt-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">${escapeHtml(t.centralHeading)}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${CENTRAL_GOVT_APPS.map(a => renderAppCard(a, true)).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      sec.querySelectorAll('[data-sw-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          softwarsFilter = btn.getAttribute('data-sw-filter') || 'all';
+          renderSoftwarsTab();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+    }
+
+    document.getElementById('mode-softwars-btn')?.addEventListener('click', () => {
+      if (state.mode !== 'softwars') {
+        state.mode = 'softwars';
+        state.search = '';
+        const si = document.getElementById('search-input');
+        if (si) si.value = '';
+        render();
+      }
+    });
+  </script>
+
+  <script>
+    const HEALTH_I18N = {
+      te: {
+        tab: 'హాస్పిటల్స్ & మెడికల్',
+        title: 'సమీప హాస్పిటల్స్ & మెడికల్ షాప్స్',
+        sub: 'మీ ప్రస్తుత లొకేషన్ (GPS) లేదా నగరం ఆధారంగా దగ్గరలోని హాస్పిటల్స్, క్లినిక్‌లు మరియు మెడికల్ షాప్స్ / ఫార్మసీలను దూరం (KM) మరియు మ్యాప్‌తో సహా చూడండి.',
+        gpsBtn: '📍 నా ప్రస్తుత లొకేషన్ (GPS)',
+        all: 'అన్నీ',
+        hospital: '🏥 హాస్పిటల్స్',
+        clinic: '🩺 క్లినిక్‌లు',
+        pharmacy: '💊 మెడికల్ షాప్స్',
+        loading: 'మీకు దగ్గరలోని హాస్పిటల్స్ & మెడికల్ షాప్స్ వెతుకుతున్నాము...',
+        noGps: 'ఖచ్చితమైన GPS సిగ్నల్ రాలేదు — దయచేసి ఫోన్ Location (GPS) ON చేసి బయట/కిటికీ దగ్గర మళ్ళీ నొక్కండి, లేదా పైన మీ నగరం టైప్ చేయండి.',
+        noResults: 'ఈ పరిధిలో OpenStreetMap డేటాలో ఫలితాలు దొరకలేదు. పరిధిని (10 km) పెంచండి లేదా Google Maps లైవ్ సెర్చ్ నొక్కండి.',
+        fetchErr: 'లైవ్ డేటా లోడ్ కాలేదు (ఇంటర్నెట్ చెక్ చేయండి). కింద Google Maps బటన్ ద్వారా నేరుగా దగ్గరలోని హాస్పిటల్స్/మెడికల్ షాప్స్ చూడవచ్చు.',
+        directions: 'దారి (Maps)',
+        callBtn: 'కాల్',
+        mapBtn: 'పెద్ద మ్యాప్‌లో చూడండి',
+        gmapHosp: 'Google Maps: హాస్పిటల్స్',
+        gmapPharm: 'Google Maps: మెడికల్ షాప్స్',
+        gmap24x7: '24×7 మెడికల్ షాప్స్',
+        estKm: 'కి.మీ దూరం (అంచనా)',
+        emergencyBar: 'అత్యవసర వైద్య సహాయం',
+        searchCityPlaceholder: 'నగరం / ఏరియా పేరు (ఉదా: Nandyal, Kurnool)...',
+        searchBtn: 'వెతకండి'
+      },
+      en: {
+        tab: 'Hospitals & Medical',
+        title: 'Nearby Hospitals & Medical Shops',
+        sub: 'Find hospitals, clinics, and pharmacies near your live GPS location or selected city with exact distance (km) and an interactive map.',
+        gpsBtn: '📍 Use Live GPS',
+        all: 'All',
+        hospital: '🏥 Hospitals',
+        clinic: '🩺 Clinics',
+        pharmacy: '💊 Medical Shops',
+        loading: 'Finding nearby hospitals & medical shops...',
+        noGps: 'Could not get an accurate GPS fix. Please turn ON device Location (High Accuracy GPS) and retry, or enter your city above.',
+        noResults: 'No OpenStreetMap entries found in this radius. Try expanding to 10 km or open Google Maps live search.',
+        fetchErr: 'Could not reach live Overpass map data. Use the Google Maps buttons below for instant live results.',
+        directions: 'Directions',
+        callBtn: 'Call',
+        mapBtn: 'Open Full Map',
+        gmapHosp: 'Google Maps: Hospitals',
+        gmapPharm: 'Google Maps: Medical Shops',
+        gmap24x7: '24×7 Pharmacies',
+        estKm: 'km away (est. road)',
+        emergencyBar: 'Emergency Medical Helplines',
+        searchCityPlaceholder: 'City / Area (e.g. Nandyal, Kurnool)...',
+        searchBtn: 'Search'
+      },
+      hi: {
+        tab: 'अस्पताल और मेडिकल',
+        title: 'नज़दीकी अस्पताल और मेडिकल शॉप',
+        sub: 'अपने लाइव GPS लोकेशन के पास अस्पताल, क्लिनिक और फार्मेसी दूरी (KM) और मैप के साथ खोजें।',
+        gpsBtn: '📍 लाइव GPS लोकेशन',
+        all: 'सभी',
+        hospital: '🏥 अस्पताल',
+        clinic: '🩺 क्लिनिक',
+        pharmacy: '💊 मेडिकल शॉप',
+        loading: 'नज़दीकी अस्पताल और मेडिकल शॉप खोज रहे हैं...',
+        noGps: 'GPS उपलब्ध नहीं — नीचे शहर चुनें या Google Maps बटन दबाएँ।',
+        noResults: 'इस दायरे में परिणाम नहीं मिले। 10 km चुनें या Google Maps खोलें।',
+        fetchErr: 'लाइव डेटा लोड नहीं हुआ। नीचे Google Maps से सीधे देखें।',
+        directions: 'रास्ता (Maps)',
+        callBtn: 'कॉल',
+        mapBtn: 'बड़ा मैप खोलें',
+        gmapHosp: 'Google Maps: अस्पताल',
+        gmapPharm: 'Google Maps: मेडिकल शॉप',
+        gmap24x7: '24×7 फार्मेसी',
+        estKm: 'किमी दूर',
+        emergencyBar: 'आपातकालीन चिकित्सा हेल्पलाइन',
+        searchCityPlaceholder: 'शहर / क्षेत्र (जैसे: Nandyal)...',
+        searchBtn: 'खोजें'
+      },
+      ta: {
+        tab: 'மருத்துவமனை & மருந்து',
+        title: 'அருகிலுள்ள மருத்துவமனை & மருந்தகங்கள்',
+        sub: 'உங்கள் GPS இருப்பிடத்திற்கு அருகிலுள்ள மருத்துவமனைகள் மற்றும் மருந்தகங்களை தூரம் (KM) & வரைபடத்துடன் காண்க.',
+        gpsBtn: '📍 நேரடி GPS',
+        all: 'அனைத்தும்',
+        hospital: '🏥 மருத்துவமனைகள்',
+        clinic: '🩺 கிளினிக்குகள்',
+        pharmacy: '💊 மருந்தகங்கள்',
+        loading: 'தேடுகிறோம்...',
+        noGps: 'GPS கிடைக்கவில்லை — நகரத்தைத் தேர்ந்தெடுக்கவும்.',
+        noResults: 'முடிவுகள் இல்லை — 10 km தேர்வு செய்யவும் அல்லது Google Maps திறக்கவும்.',
+        fetchErr: 'தரவைப் பெற முடியவில்லை — Google Maps பயன்படுத்தவும்.',
+        directions: 'வழி (Maps)',
+        callBtn: 'அழை',
+        mapBtn: 'முழு வரைபடம்',
+        gmapHosp: 'Google Maps: மருத்துவமனை',
+        gmapPharm: 'Google Maps: மருந்தகம்',
+        gmap24x7: '24×7 மருந்தகம்',
+        estKm: 'கி.மீ தூரம்',
+        emergencyBar: 'அவசர மருத்துவ உதவி எண்கள்',
+        searchCityPlaceholder: 'நகரம் (எ.கா: Nandyal)...',
+        searchBtn: 'தேடு'
+      },
+      kn: {
+        tab: 'ಆಸ್ಪತ್ರೆ & ಮೆಡಿಕಲ್',
+        title: 'ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗಳು ಮತ್ತು ಮೆಡಿಕಲ್ ಶಾಪ್‌ಗಳು',
+        sub: 'ನಿಮ್ಮ GPS ಸ್ಥಳದ ಸಮೀಪದ ಆಸ್ಪತ್ರೆಗಳು, ಕ್ಲಿನಿಕ್ ಮತ್ತು ಮೆಡಿಕಲ್ ಶಾಪ್‌ಗಳನ್ನು ದೂರ (KM) & ಮ್ಯಾಪ್ ಸಹಿತ ನೋಡಿ.',
+        gpsBtn: '📍 ಲೈವ್ GPS',
+        all: 'ಎಲ್ಲಾ',
+        hospital: '🏥 ಆಸ್ಪತ್ರೆಗಳು',
+        clinic: '🩺 ಕ್ಲಿನಿಕ್‌ಗಳು',
+        pharmacy: '💊 ಮೆಡಿಕಲ್ ಶಾಪ್',
+        loading: 'ಹುಡುಕಲಾಗುತ್ತಿದೆ...',
+        noGps: 'GPS ಲಭ್ಯವಿಲ್ಲ — ನಗರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
+        noResults: 'ಫಲಿತಾಂಶಗಳಿಲ್ಲ — 10 km ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ Google Maps ತೆರೆಯಿರಿ.',
+        fetchErr: 'ಲೈವ್ ಡೇಟಾ ಲೋಡ್ ಆಗಲಿಲ್ಲ — Google Maps ಬಳಸಿ.',
+        directions: 'ದಾರಿ (Maps)',
+        callBtn: 'ಕರೆ',
+        mapBtn: 'ಪೂರ್ಣ ಮ್ಯಾಪ್',
+        gmapHosp: 'Google Maps: ಆಸ್ಪತ್ರೆ',
+        gmapPharm: 'Google Maps: ಮೆಡಿಕಲ್',
+        gmap24x7: '24×7 ಫಾರ್ಮಸಿ',
+        estKm: 'ಕಿ.ಮೀ ದೂರ',
+        emergencyBar: 'ತುರ್ತು ವೈದ್ಯಕೀಯ ಸಹಾಯವಾಣಿ',
+        searchCityPlaceholder: 'ನಗರ (ಉದಾ: Nandyal)...',
+        searchBtn: 'ಹುಡುಕಿ'
+      },
+      ml: {
+        tab: 'ആശുപത്രി & മെഡിക്കൽ',
+        title: 'സമീപത്തെ ആശുപത്രികളും മെഡിക്കൽ ഷോപ്പുകളും',
+        sub: 'നിങ്ങളുടെ GPS ലൊക്കേഷന് അടുത്തുള്ള ആശുപത്രികളും ഫാർമസികളും ദൂരവും (KM) മാപ്പും സഹിതം കാണുക.',
+        gpsBtn: '📍 ലൈവ് GPS',
+        all: 'എല്ലാം',
+        hospital: '🏥 ആശുപത്രികൾ',
+        clinic: '🩺 ക്ലിനിക്കുകൾ',
+        pharmacy: '💊 മെഡിക്കൽ ഷോപ്പുകൾ',
+        loading: 'തിരയുന്നു...',
+        noGps: 'GPS ലഭ്യമല്ല — നഗരം തിരഞ്ഞെടുക്കുക.',
+        noResults: 'ഫലങ്ങൾ ലഭിച്ചില്ല — 10 km തിരഞ്ഞെടുക്കുകയോ Google Maps തുറക്കുകയോ ചെയ്യുക.',
+        fetchErr: 'ലൈവ് ഡാറ്റ ലഭിച്ചില്ല — Google Maps ഉപയോഗിക്കുക.',
+        directions: 'വഴി (Maps)',
+        callBtn: 'വിളിക്കുക',
+        mapBtn: 'പൂർണ്ണ മാപ്പ്',
+        gmapHosp: 'Google Maps: ആശുപത്രി',
+        gmapPharm: 'Google Maps: മെഡിക്കൽ',
+        gmap24x7: '24×7 ഫാർമസി',
+        estKm: 'കി.മീ അകലെ',
+        emergencyBar: 'അടിയന്തര വൈദ്യ സഹായം',
+        searchCityPlaceholder: 'നഗരം (ഉദാ: Nandyal)...',
+        searchBtn: 'തിരയുക'
+      },
+      mr: {
+        tab: 'रुग्णालये व मेडिकल',
+        title: 'जवळील रुग्णालये आणि मेडिकल स्टोअर्स',
+        sub: 'तुमच्या GPS लोकेशनजवळील रुग्णालये, क्लिनिक आणि मेडिकल स्टोअर्स अंतर (KM) व मॅपसह पहा.',
+        gpsBtn: '📍 लाइव्ह GPS',
+        all: 'सर्व',
+        hospital: '🏥 रुग्णालये',
+        clinic: '🩺 क्लिनिक',
+        pharmacy: '💊 मेडिकल स्टोअर्स',
+        loading: 'शोधत आहोत...',
+        noGps: 'GPS उपलब्ध नाही — शहर निवडा.',
+        noResults: 'या परिसरात माहिती आढळली नाही. 10 km निवडा किंवा Google Maps उघडा.',
+        fetchErr: 'लाइव्ह डेटा लोड झाला नाही. Google Maps वापरा.',
+        directions: 'मार्ग (Maps)',
+        callBtn: 'कॉल',
+        mapBtn: 'मोठा मॅप',
+        gmapHosp: 'Google Maps: रुग्णालये',
+        gmapPharm: 'Google Maps: मेडिकल',
+        gmap24x7: '24×7 फार्मसी',
+        estKm: 'किमी दूर',
+        emergencyBar: 'आपत्कालीन वैद्यकीय मदत',
+        searchCityPlaceholder: 'शहर / परिसर (उदा: Nandyal)...',
+        searchBtn: 'शोधा'
+      }
+    };
+
+    const HEALTH_CITY_PRESETS = [
+      { name: 'Nandyal', lat: 15.4780, lon: 78.4836 },
+      { name: 'Kurnool', lat: 15.8281, lon: 78.0373 },
+      { name: 'Tirupati', lat: 13.6288, lon: 79.4192 },
+      { name: 'Vijayawada', lat: 16.5062, lon: 80.6480 },
+      { name: 'Visakhapatnam', lat: 17.6868, lon: 83.2185 },
+      { name: 'Hyderabad', lat: 17.3850, lon: 78.4867 },
+      { name: 'Bengaluru', lat: 12.9716, lon: 77.5946 },
+      { name: 'Chennai', lat: 13.0827, lon: 80.2707 }
+    ];
+
+    let healthState = {
+      lat: 15.4780,
+      lon: 78.4836,
+      label: 'Nandyal',
+      filter: 'all',
+      radiusKm: 5,
+      loading: false,
+      error: '',
+      items: [],
+      loadedKey: ''
+    };
+
+    function haversineRoadKm(lat1, lon1, lat2, lon2) {
+      const toRad = (v) => (v * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      const straight = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.max(0.1, straight * 1.22);
+    }
+
+    async function fetchNearbyHealthPlaces(force) {
+      const key = `${healthState.lat.toFixed(3)},${healthState.lon.toFixed(3)},${healthState.radiusKm}`;
+      if (!force && healthState.loadedKey === key) return;
+      healthState.loading = true;
+      healthState.error = '';
+      renderHealthTab();
+
+      const radiusM = healthState.radiusKm * 1000;
+      const query = `[out:json][timeout:18];(node["amenity"~"^(hospital|clinic|pharmacy)$"](around:${radiusM},${healthState.lat},${healthState.lon});way["amenity"~"^(hospital|clinic|pharmacy)$"](around:${radiusM},${healthState.lat},${healthState.lon}););out center 80;`;
+
+      try {
+        const res = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: 'data=' + encodeURIComponent(query)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const seen = new Set();
+        const items = [];
+        for (const el of (data.elements || [])) {
+          const lat = el.lat ?? el.center?.lat;
+          const lon = el.lon ?? el.center?.lon;
+          const tags = el.tags || {};
+          const name = (tags.name || tags['name:te'] || tags['name:en'] || '').trim();
+          const type = tags.amenity || 'hospital';
+          if (lat == null || lon == null || !name) continue;
+          const dedup = `${type}|${name.toLowerCase()}`;
+          if (seen.has(dedup)) continue;
+          seen.add(dedup);
+          items.push({
+            name,
+            type,
+            lat,
+            lon,
+            phone: tags.phone || tags['contact:phone'] || '',
+            opening: tags.opening_hours || '',
+            addr: [tags['addr:street'], tags['addr:suburb'], tags['addr:city']].filter(Boolean).join(', '),
+            distKm: haversineRoadKm(healthState.lat, healthState.lon, lat, lon)
+          });
+        }
+        items.sort((a, b) => a.distKm - b.distKm);
+        healthState.items = items;
+        healthState.loadedKey = key;
+      } catch (err) {
+        healthState.items = [];
+        healthState.error = 'fetch';
+      } finally {
+        healthState.loading = false;
+        renderHealthTab();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function renderHealthTab() {
+      const sec = document.getElementById('health-section');
+      if (!sec) return;
+      const t = HEALTH_I18N[state.lang] || HEALTH_I18N.en;
+
+      const delta = healthState.radiusKm >= 10 ? 0.08 : (healthState.radiusKm >= 5 ? 0.045 : 0.025);
+      const bbox = `${(healthState.lon - delta).toFixed(4)},${(healthState.lat - delta).toFixed(4)},${(healthState.lon + delta).toFixed(4)},${(healthState.lat + delta).toFixed(4)}`;
+      const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${healthState.lat.toFixed(5)},${healthState.lon.toFixed(5)}`;
+      const osmFullUrl = `https://www.openstreetmap.org/?mlat=${healthState.lat.toFixed(5)}&mlon=${healthState.lon.toFixed(5)}#map=14/${healthState.lat.toFixed(5)}/${healthState.lon.toFixed(5)}`;
+      const gHospUrl = `https://www.google.com/maps/search/hospitals/@${healthState.lat.toFixed(5)},${healthState.lon.toFixed(5)},14z`;
+      const gPharmUrl = `https://www.google.com/maps/search/medical+shops+pharmacy/@${healthState.lat.toFixed(5)},${healthState.lon.toFixed(5)},14z`;
+      const g24Url = `https://www.google.com/maps/search/24+hour+pharmacy/@${healthState.lat.toFixed(5)},${healthState.lon.toFixed(5)},14z`;
+
+      const filtered = healthState.items.filter((it) => healthState.filter === 'all' || it.type === healthState.filter);
+      const cntHosp = healthState.items.filter((it) => it.type === 'hospital').length;
+      const cntClin = healthState.items.filter((it) => it.type === 'clinic').length;
+      const cntPhar = healthState.items.filter((it) => it.type === 'pharmacy').length;
+
+      const pillCls = (active) => active
+        ? 'bg-white text-slate-900 shadow-md border-white font-extrabold'
+        : 'bg-white/15 text-white hover:bg-white/25 border-white/25 font-bold';
+
+      sec.innerHTML = `
+        <div class="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-rose-800 via-pink-700 to-teal-800 text-white shadow-xl border border-pink-300/35 space-y-4">
+          <div class="space-y-1.5">
+            <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">🏥 ${escapeHtml(t.title)}</h2>
+            <p class="text-xs sm:text-sm text-rose-50/95 leading-relaxed">${escapeHtml(t.sub)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="health-gps-btn" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
+              ${escapeHtml(t.gpsBtn)}
+            </button>
+            <div class="flex gap-2">
+              <input id="health-city-input" type="text" value="${escapeHtml(healthState.label)}" placeholder="${escapeHtml(t.searchCityPlaceholder)}" class="flex-1 min-w-0 px-3 py-2.5 rounded-2xl text-slate-900 text-xs sm:text-sm font-semibold bg-white/95 border border-white/60 focus:outline-none" />
+              <button id="health-city-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md transition shrink-0">${escapeHtml(t.searchBtn)}</button>
+            </div>
+          </div>
+
+          <div class="no-scrollbar flex gap-2 pb-1">
+            ${HEALTH_CITY_PRESETS.map(c => `
+              <button type="button" data-h-city="${c.name}" data-h-lat="${c.lat}" data-h-lon="${c.lon}"
+                class="px-3 py-1.5 rounded-full text-xs border transition ${healthState.label === c.name ? 'bg-amber-400 text-slate-900 border-amber-200 font-extrabold' : 'bg-white/15 text-white border-white/25 hover:bg-white/25 font-semibold'}">${escapeHtml(c.name)}</button>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-h-filter="all" class="px-3 py-1.5 rounded-xl text-xs border transition ${pillCls(healthState.filter === 'all')}">${escapeHtml(t.all)} (${healthState.items.length})</button>
+              <button type="button" data-h-filter="hospital" class="px-3 py-1.5 rounded-xl text-xs border transition ${pillCls(healthState.filter === 'hospital')}">${escapeHtml(t.hospital)} (${cntHosp})</button>
+              <button type="button" data-h-filter="clinic" class="px-3 py-1.5 rounded-xl text-xs border transition ${pillCls(healthState.filter === 'clinic')}">${escapeHtml(t.clinic)} (${cntClin})</button>
+              <button type="button" data-h-filter="pharmacy" class="px-3 py-1.5 rounded-xl text-xs border transition ${pillCls(healthState.filter === 'pharmacy')}">${escapeHtml(t.pharmacy)} (${cntPhar})</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${[3, 5, 10].map(r => `
+                <button type="button" data-h-rad="${r}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition ${healthState.radiusKm === r ? 'bg-amber-300 text-slate-900 border-amber-200' : 'bg-white/15 text-white border-white/25'}">${r} km</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <a href="${gHospUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/95 hover:bg-white text-rose-800 font-extrabold text-xs shadow-sm transition">🏥 ${escapeHtml(t.gmapHosp)}</a>
+            <a href="${gPharmUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/95 hover:bg-white text-emerald-800 font-extrabold text-xs shadow-sm transition">💊 ${escapeHtml(t.gmapPharm)}</a>
+            <a href="${g24Url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/95 hover:bg-white text-sky-800 font-extrabold text-xs shadow-sm transition">🕒 ${escapeHtml(t.gmap24x7)}</a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 bg-black/20 border border-white/15 rounded-2xl px-3 py-2 text-[11px]">
+            <span class="font-extrabold text-amber-200">🚨 ${escapeHtml(t.emergencyBar)}:</span>
+            <a href="tel:108" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-extrabold">108 Ambulance</a>
+            <a href="tel:104" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-extrabold">104 Health</a>
+            <a href="tel:112" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold">112 Emergency</a>
+            <a href="tel:102" class="px-2.5 py-1 rounded-lg bg-pink-600 hover:bg-pink-500 text-white font-extrabold">102 Maternal</a>
+          </div>
+        </div>
+
+        <!-- Embedded Interactive Map -->
+        <div class="card-hover rounded-3xl overflow-hidden border border-slate-200 shadow-md">
+          <div class="px-4 py-3 flex items-center justify-between gap-2 bg-white/90 border-b border-slate-100">
+            <div class="min-w-0">
+              <p class="text-sm font-extrabold text-slate-900 truncate">🗺️ ${escapeHtml(healthState.label)} (${healthState.lat.toFixed(4)}, ${healthState.lon.toFixed(4)})</p>
+            </div>
+            <a href="${osmFullUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0">${escapeHtml(t.mapBtn)}</a>
+          </div>
+          <iframe src="${osmEmbedUrl}" class="w-full h-64 sm:h-80 border-0" loading="lazy" title="Nearby Hospitals & Pharmacies Map"></iframe>
+        </div>
+
+        <!-- Live Results List -->
+        ${healthState.loading ? `
+          <div class="card-hover rounded-2xl p-6 text-center text-sm font-bold text-slate-700">⏳ ${escapeHtml(t.loading)}</div>
+        ` : healthState.error === 'fetch' ? `
+          <div class="card-hover rounded-2xl p-5 text-center text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50/90 border-amber-200">⚠️ ${escapeHtml(t.fetchErr)}</div>
+        ` : filtered.length === 0 ? `
+          <div class="card-hover rounded-2xl p-5 text-center text-xs sm:text-sm font-semibold text-slate-600">${escapeHtml(t.noResults)}</div>
+        ` : `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map(it => {
+              const isPh = it.type === 'pharmacy';
+              const isCl = it.type === 'clinic';
+              const badge = isPh ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : isCl ? 'bg-sky-100 text-sky-800 border-sky-200' : 'bg-rose-100 text-rose-800 border-rose-200';
+              const icon = isPh ? '💊' : isCl ? '🩺' : '🏥';
+              const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${healthState.lat.toFixed(5)},${healthState.lon.toFixed(5)}&destination=${it.lat.toFixed(5)},${it.lon.toFixed(5)}`;
+              return `
+                <article class="card-hover rounded-2xl p-4 flex flex-col justify-between gap-3">
+                  <div class="space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <h4 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug min-w-0">${icon} ${escapeHtml(it.name)}</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold border shrink-0 ${badge}">${it.distKm.toFixed(1)} km</span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-slate-500">${escapeHtml(it.addr || `${it.distKm.toFixed(1)} ${t.estKm}`)}</p>
+                    ${it.opening ? `<p class="text-[11px] text-emerald-700 font-semibold">🕒 ${escapeHtml(it.opening)}</p>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2 pt-1">
+                    <a href="${dirUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition">🧭 ${escapeHtml(t.directions)}</a>
+                    ${it.phone ? `<a href="tel:${escapeHtml(it.phone.replace(/[^0-9+]/g, ''))}" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">📞 ${escapeHtml(t.callBtn)}</a>` : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+
+      // Bind controls
+      document.getElementById('health-gps-btn')?.addEventListener('click', () => {
+        showToast(state.lang === 'te' ? 'లొకేషన్ గుర్తిస్తున్నాము...' : 'Detecting your location...');
+        window.getSmartLocation(
+          (lat, lon, label) => {
+            healthState.lat = lat;
+            healthState.lon = lon;
+            healthState.label = label;
+            showToast(label + ' ✓');
+            fetchNearbyHealthPlaces(true);
+          },
+          () => showToast(t.noGps)
+        );
+      });
+
+      document.getElementById('health-city-btn')?.addEventListener('click', async () => {
+        const inp = document.getElementById('health-city-input');
+        const q = (inp?.value || '').trim();
+        if (!q) return;
+        const preset = HEALTH_CITY_PRESETS.find(c => c.name.toLowerCase() === q.toLowerCase());
+        if (preset) {
+          healthState.lat = preset.lat; healthState.lon = preset.lon; healthState.label = preset.name;
+          fetchNearbyHealthPlaces(true); return;
+        }
+        try {
+          const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q + ', India')}`);
+          const d = await r.json();
+          if (d && d[0]) {
+            healthState.lat = parseFloat(d[0].lat);
+            healthState.lon = parseFloat(d[0].lon);
+            healthState.label = q;
+            fetchNearbyHealthPlaces(true);
+          } else {
+            showToast(t.noResults);
+          }
+        } catch (_) { showToast(t.fetchErr); }
+      });
+
+      sec.querySelectorAll('[data-h-city]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          healthState.label = btn.getAttribute('data-h-city');
+          healthState.lat = parseFloat(btn.getAttribute('data-h-lat'));
+          healthState.lon = parseFloat(btn.getAttribute('data-h-lon'));
+          fetchNearbyHealthPlaces(true);
+        });
+      });
+      sec.querySelectorAll('[data-h-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          healthState.filter = btn.getAttribute('data-h-filter') || 'all';
+          renderHealthTab();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+      sec.querySelectorAll('[data-h-rad]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          healthState.radiusKm = parseInt(btn.getAttribute('data-h-rad'), 10) || 5;
+          fetchNearbyHealthPlaces(true);
+        });
+      });
+
+      // Trigger first fetch cleanly if not yet loaded
+      if (!healthState.loading && !healthState.loadedKey && !healthState.error) {
+        fetchNearbyHealthPlaces(true);
+      }
+    }
+
+    document.getElementById('mode-health-btn')?.addEventListener('click', () => {
+      if (state.mode !== 'health') {
+        state.mode = 'health';
+        state.search = '';
+        const si = document.getElementById('search-input');
+        if (si) si.value = '';
+        render();
+      }
+    });
+  </script>
+
+  <script>
+    // High-Accuracy Live GPS Location Helper (NO inaccurate carrier-IP fallback!)
+    window.__pendingGpsCallbacks = null;
+    window.__onNativeGps = function (lat, lon, acc) {
+      if (isFinite(lat) && isFinite(lon) && window.__pendingGpsCallbacks) {
+        const cb = window.__pendingGpsCallbacks;
+        window.__pendingGpsCallbacks = null;
+        const accLabel = (isFinite(acc) && acc > 0) ? `Live GPS (±${Math.round(acc)}m)` : 'Live GPS';
+        cb.ok(lat, lon, accLabel);
+      }
+    };
+
+    window.getSmartLocation = function (onSuccess, onFail) {
+      // 1) Try native Android bridge first (requests FRESH GPS fix on Android APK!)
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.requestFreshLocation === 'function') {
+          window.__pendingGpsCallbacks = { ok: onSuccess, fail: onFail };
+          window.AndroidBridge.requestFreshLocation();
+          // Also race with WebView geolocation in case native takes longer
+          setTimeout(() => {
+            if (window.__pendingGpsCallbacks) {
+              const raw = (typeof window.AndroidBridge.getNativeLocation === 'function')
+                ? window.AndroidBridge.getNativeLocation() : '';
+              if (raw && raw.includes(',')) {
+                const p = raw.split(',');
+                const lat = parseFloat(p[0]), lon = parseFloat(p[1]);
+                if (isFinite(lat) && isFinite(lon)) {
+                  window.__onNativeGps(lat, lon, NaN);
+                }
+              }
+            }
+          }, 3500);
+          return;
+        }
+      } catch (_) {}
+
+      if (!navigator.geolocation) {
+        if (typeof onFail === 'function') onFail('no-geo');
+        return;
+      }
+
+      // 2) Real high-accuracy satellite GPS via watchPosition (takes best accuracy reading!)
+      let settled = false;
+      let best = null;
+      let watchId = null;
+
+      const finish = (pos) => {
+        if (settled) return;
+        settled = true;
+        if (watchId !== null) {
+          try { navigator.geolocation.clearWatch(watchId); } catch (_) {}
+        }
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const acc = Math.round(pos.coords.accuracy || 0);
+        onSuccess(lat, lon, acc > 0 ? `Live GPS (±${acc}m)` : 'Live GPS');
+      };
+
+      const fail = () => {
+        if (settled) return;
+        if (best) { finish(best); return; }
+        settled = true;
+        if (watchId !== null) {
+          try { navigator.geolocation.clearWatch(watchId); } catch (_) {}
+        }
+        if (typeof onFail === 'function') onFail('timeout');
+      };
+
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          if (!best || (pos.coords.accuracy && pos.coords.accuracy < best.coords.accuracy)) {
+            best = pos;
+          }
+          // As soon as we get an accurate fix (<= 60m), finish immediately!
+          if (pos.coords.accuracy && pos.coords.accuracy <= 60) {
+            finish(pos);
+          }
+        },
+        () => {
+          // If watchPosition errors immediately, do one strict high-accuracy getCurrentPosition retry
+          navigator.geolocation.getCurrentPosition(
+            (pos) => finish(pos),
+            () => fail(),
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+          );
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+
+      // Accept best reading we received after 9 seconds (or fail honestly if no GPS fix!)
+      setTimeout(() => {
+        if (settled) return;
+        if (best) finish(best);
+        else fail();
+      }, 9000);
+    };
+
+    // Strict Tab Isolation: ensure ONLY the active tab's section is ever visible!
+    window.enforceStrictTabIsolation = function () {
+      if (typeof state !== 'object' || !state) return;
+      const m = state.mode || 'portals';
+      const allMap = {
+        'cards-grid': m === 'portals',
+        'gov-scope-bar': m === 'portals',
+        'officers-grid': m === 'officers',
+        'budget-section': m === 'budget',
+        'leaders-section': m === 'leaders',
+        'central-section': m === 'central',
+        'bus-section': m === 'bus',
+        'tourist-section': m === 'tourist' || m === 'temples',
+        'nearby-section': m === 'nearby',
+        'softwars-section': m === 'softwars',
+        'health-section': m === 'health'
+      };
+      Object.entries(allMap).forEach(([id, show]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!show) el.classList.add('hidden');
+      });
+      // Hide category tabs & empty state on standalone section tabs
+      const isStandalone = ['budget', 'leaders', 'central', 'bus', 'temples', 'tourist', 'nearby', 'softwars', 'health'].includes(m);
+      if (isStandalone) {
+        const empty = document.getElementById('empty-state');
+        if (empty) empty.classList.add('hidden');
+        const tw = document.getElementById('category-tabs');
+        if (tw && tw.parentElement && !['temples', 'tourist'].includes(m)) {
+          tw.parentElement.classList.add('hidden');
+        }
+      }
+    };
+
+    // Run isolation after every render/click automatically
+    if (typeof window.render === 'function' && !window.__origRenderWrapped) {
+      window.__origRenderWrapped = true;
+      const _origRender = window.render;
+      window.render = function () {
+        const r = _origRender.apply(this, arguments);
+        window.enforceStrictTabIsolation();
+        return r;
+      };
+    }
+    document.addEventListener('click', () => setTimeout(() => window.enforceStrictTabIsolation(), 20), true);
+    window.addEventListener('DOMContentLoaded', () => setTimeout(() => window.enforceStrictTabIsolation(), 60));
+  </script>
 </body>
 </html>
